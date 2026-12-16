@@ -62,16 +62,23 @@ function place(){
     top:above?'auto':box.bottom+'px',bottom:above?(innerHeight-box.top)+'px':'auto',
     maxHeight:'min(16rem,'+room+'px)'});
 }
+function expose(option){
+  const el=option.getBoundingClientRect(), start=list.getBoundingClientRect().top+list.clientTop;
+  const adjustment=el.height>list.clientHeight ? el.top-start+(el.height-list.clientHeight)/2 :
+    el.top<start ? el.top-start : Math.max(0,el.bottom-start-list.clientHeight);
+  if(adjustment)list.scrollBy({top:adjustment,behavior:'instant'});
+}
+function reposition(event){
+  if(event.target===list||!proposed||!expanded)return;
+  place();
+  if(ids.length)expose(list.children[cursor]);
+}
 function paint(){
   const option=list.children[cursor];
   for(const child of list.children) child.classList.toggle('active',child===option&&!!ids.length);
   if(!ids.length){input.removeAttribute('aria-activedescendant');return;}
   input.setAttribute('aria-activedescendant',option.id);
-  if(proposed){
-    const el=option.getBoundingClientRect(), box=list.getBoundingClientRect();
-    const adjustment=el.top<box.top+1?el.top-box.top-1:Math.max(0,el.bottom-box.bottom+1);
-    if(adjustment)list.scrollBy({top:adjustment,behavior:'instant'});
-  }
+  if(proposed) expose(option);
   tell('候補　'+names[ids[cursor]]+'（'+(cursor+1)+' / '+ids.length+'）　確定した基準　'+names[base]);
 }
 function populate(typed){
@@ -124,10 +131,10 @@ input.addEventListener('keydown',e=>{
   }else if(e.key==='Enter'&&expanded&&ids.length){e.preventDefault();commit(ids[cursor]);}
   else if(e.key==='Escape'){e.preventDefault();closeList();}
 });
-window.addEventListener('scroll',place,{capture:true,passive:true});
-window.addEventListener('resize',place);
-window.visualViewport?.addEventListener('resize',place);
-window.visualViewport?.addEventListener('scroll',place);
+window.addEventListener('scroll',reposition,{capture:true,passive:true});
+window.addEventListener('resize',reposition);
+window.visualViewport?.addEventListener('resize',reposition);
+window.visualViewport?.addEventListener('scroll',reposition);
 region.addEventListener('focusin',e=>{
   const a=e.target.closest('a'); if(!a)return;
   tell('選択中のリンク　'+a.textContent+'　　Enterで詳細を開けます。');
