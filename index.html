@@ -1,9 +1,86 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sandbox</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮路の年代記 ｜ 年表の操作プレビュー</title>
+<style>
+*{box-sizing:border-box}
+:root{font:100%/1.65 system-ui,"Yu Gothic",sans-serif;--ink:#172d3d;--sub:#475f6e;--blue:#085574;--line:#c7d6db;--teal:#00675d;--paper:#fff;color:var(--ink)}
+body{margin:0;min-height:100vh;background:linear-gradient(175deg,#d9e9f4,#edf4f6 38%,#def0e7) fixed}
+header{background:#132f43;color:white}
+header div,main{max-width:72rem;margin:auto;padding:0 1.6rem}
+header div{display:flex;gap:.65rem;align-items:center;min-height:3.25rem;letter-spacing:.06em;font-size:.9rem}
+header svg{width:25px;height:25px}header span{margin-left:auto;letter-spacing:.04em;color:#c2e3e4;font-size:.8rem}
+main{padding-block:1.6rem 2.4rem}
+h1,h2,p{margin:0}h1{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:.04em;line-height:1.4}h2{font-size:1.1rem}
+button,input{font:inherit;color:inherit}
+button{background:var(--paper);border:1px solid #7e99a5;min-height:2.75rem;padding:.35rem .8rem;border-radius:.38rem;font-weight:600;cursor:pointer}
+button:hover,summary:hover{background:#eaf5f7}
+button[aria-pressed=true],button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button.primary:hover{background:#003b58}
+:focus-visible{outline:3px solid #d37600;outline-offset:2px;z-index:1}
+.heading,.tools,.footer,.hints,.switch,.keys,.caption{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}
+.heading,.caption,.footer{justify-content:space-between}
+.switch{gap:0}.switch button:first-child{border-radius:.4rem 0 0 .4rem}.switch button+button{border-radius:0 .4rem .4rem 0}
+.tools{margin:.9rem 0;gap:.55rem}
+.tools>span,.footer,small{font-size:.85rem;color:var(--sub)}
+.tools button{font-size:.91rem}
+.panel{background:#fff;border:1px solid #b7cbd2;box-shadow:0 .35rem 1rem #1434430a;border-radius:.8rem;overflow:hidden}
+.caption{padding:.85rem 1.15rem;border-bottom:1px solid var(--line)}
+.caption strong{color:var(--teal)}
+.hints{background:#f3f8fa;padding:.75rem 1.15rem;color:#395567;font-size:.87rem;gap:.5rem 1.5rem}
+kbd{display:inline-block;font-family:inherit;font-weight:600;color:#224153;border:1px solid #adbec8;border-bottom-width:2px;background:#fff;border-radius:.27rem;padding:0 .35rem}
+.scroll{overflow-x:auto;scrollbar-color:#7696a6 #e8eff1}
+table{width:100%;table-layout:fixed;border-spacing:0;--year:9rem;--col:11.5rem;min-width:calc(var(--year) + 12 * var(--col))}
+col:first-child{width:var(--year)}
+td,th{padding:.72rem .9rem;vertical-align:top;text-align:left;overflow-wrap:anywhere;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+th{background:#f2f7f9}
+thead th{background:#e4eff4;vertical-align:middle}
+tr>:first-child{position:sticky;left:0;z-index:2;box-shadow:2px 0 2px #102b3c10}
+thead tr>:first-child{z-index:3;background:#d8e9ee}
+tbody th{font-size:1.05rem;white-space:nowrap;color:#174360;letter-spacing:.02em}
+td small,th small{display:block;font-size:.82rem;font-weight:500;letter-spacing:normal}
+td a,th a{display:block;position:relative;font-weight:600;color:var(--blue);text-underline-offset:.22em;line-height:1.5;padding:.5rem .15rem}
+a:hover{background:#e0f1f4}td:empty{background:linear-gradient(#edf2f3,#edf2f3) center/1.2rem 1px no-repeat}
+label{display:block;font-size:.8rem;margin-bottom:.25rem}
+input{width:100%;min-height:2.75rem;border:1px solid #527381;border-radius:.32rem;background:white;padding:0 .4rem;font-weight:500}
+#popup{padding:0;margin:0;inset:auto;position:fixed;background:white;color:var(--ink);max-height:16rem;border:1px solid #486574;box-shadow:0 .45rem 1rem #102b3c27;border-radius:.38rem;overflow:auto;overscroll-behavior:contain}
+#popup[hidden]{display:none}#popup [role=option],#empty{padding:.55rem .75rem;min-height:2.75rem;text-align:left;font-weight:500;cursor:pointer;overflow-wrap:anywhere}
+#popup [aria-selected=true]::after{content:"選択済";float:right;font-size:.77rem;color:var(--teal);padding:.2rem}
+#popup .active{background:#dcedfa;outline:2px solid var(--blue);outline-offset:-2px}
+#popup [role=option]:hover{background:#f3f5e8}
+body.old #popup{position:absolute;top:100%;left:0;width:100%;box-shadow:none}
+body.old .anchor{position:relative}
+#status{padding:.8rem 1.15rem;background:#edf7f4;color:#13594e;font-size:.9rem;border-top:1px solid var(--line)}
+body.old #status{background:#fff1d6;color:#744700}
+.footer{margin-top:.85rem}
+dialog{padding:1.35rem;max-width:min(26rem,90vw);border-radius:.65rem;border:1px solid var(--line);color:var(--ink)}
+dialog::backdrop{background:#102b3c73}dialog p{margin:.65rem 0 1rem}
+@media(max-width:40rem){header div,main{padding-inline:.7rem}main{padding-top:.9rem}.hints,.caption,#status{padding:.65rem .75rem}.hints{gap:.35rem .75rem;font-size:.81rem}.tools{margin:.75rem 0}.tools>span{width:100%}table{--year:7.5rem;--col:10.5rem}td,th{padding:.6rem}.heading{gap:.5rem}.footer{line-height:1.65}.tools button{padding:.4rem .55rem}.switch button{min-height:2.5rem;padding:.25rem .7rem}.caption strong{font-size:.91rem}}
+@media(max-width:18rem){tr>:first-child{position:static}}
+</style>
 </head>
-<body></body>
-</html>
+<body>
+<header><div><svg viewBox="0 0 30 30" fill="none" stroke="#9ce4d1" stroke-width="1.7" aria-hidden="true"><path d="M3 6q7-2 12 3 5-5 12-3v17q-6-2-12 2-6-4-12-2zM15 9v16M6 11l6 2M6 16l6 2M24 11l-6 2M24 16l-6 2"/></svg><b>潮路の年代記</b><span>操作プレビュー</span></div></header>
+<main>
+<div class="heading"><h1>年表を比較する</h1>
+<div class="switch" role="group" aria-label="動作を比較"><button id="new" aria-pressed="true">修正案</button><button id="old" aria-pressed="false">修正前</button></div></div>
+<div class="tools"><button class="primary" id="tryBase">基準を選んでみる</button><button id="tryLink">表の右端へ移動</button><span>候補の末尾と、右端から戻るときの見え方を比べられます。</span></div>
+<section class="panel" aria-label="年表">
+<div class="caption"><h2>12の暦と出来事</h2><strong id="current"></strong></div>
+<div class="hints"><span><kbd>↑</kbd> <kbd>↓</kbd> 候補を移動</span><span><kbd>Enter</kbd> 確定</span><span><kbd>Esc</kbd> 取消</span><span><kbd>Tab</kbd> 次へ　<kbd>Shift</kbd>＋<kbd>Tab</kbd> 前へ</span></div>
+<div class="scroll" role="region" aria-label="比較表。左右にスクロールできます" tabindex="0">
+<table aria-label="暦ごとの年と出来事">
+<colgroup><col><col span="12"></colgroup>
+<thead><tr><th scope="col"><label for="base">表示基準</label><div class="anchor">
+<input role="combobox" id="base" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div id="popup" hidden></div>
+</div></th></tr></thead><tbody></tbody></table>
+</div>
+<p id="status" role="status"></p>
+</section>
+<div class="footer"><span>架空の年表です。スマートフォンでは候補をタップして確定し、表を左右にスワイプできます。</span><button id="reset">最初に戻す</button></div>
+</main>
+<dialog aria-labelledby="detail"><h2 id="detail"></h2><p id="description"></p><form method="dialog"><button class="primary">年表に戻る</button></form></dialog>
+<script src="./timeline.js"></script>
+</body></html>
