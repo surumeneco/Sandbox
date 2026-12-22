@@ -117,10 +117,6 @@ dialog .control{margin:22px auto 3px;width:100%;background:var(--yellow)}
  #hint{font-size:13px;margin-top:6px}
  .status,.four .status{font-size:23px}
  .status .rays{height:24px;width:18px}
- main:not(.four) #arena{width:fit-content;margin:17px auto 24px;grid-template-columns:58px clamp(123px,min(47vw,calc((100svh - 337px)/3)),192px) 58px;gap:13px 4px}
- main:not(.four) .layer:nth-child(1),main:not(.four) .face:nth-child(4){grid-row:1} main:not(.four) .layer:nth-child(2),main:not(.four) .face:nth-child(5){grid-row:2} main:not(.four) .layer:nth-child(3),main:not(.four) .face:nth-child(6){grid-row:3}
- main:not(.four) .layer{grid-column:1;flex-direction:column;gap:2px;font-size:13px}
- main:not(.four) .face{grid-column:2;box-shadow:0 3px var(--ink),0 5px #25293113}
  .four #arena{grid-template-columns:22px repeat(3,minmax(0,1fr));gap:12px 2vw;margin:19px auto 26px}
  .four .layer,.axis{font-size:12px;gap:3px}
  .four .layer svg{width:22px;height:22px}
@@ -136,6 +132,99 @@ dialog .control{margin:22px auto 3px;width:100%;background:var(--yellow)}
  dialog{padding:21px}
 }
 @media(max-width:360px){.control{padding:0 8px}.control span{display:none}.control{min-width:44px}}
+/* Spatial view */
+main,main.four{width:min(1190px,94vw);padding:clamp(8px,3vh,44px) 0 30px}
+main.four{padding-top:0}
+.layout{display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:4%;margin:clamp(24px,5vh,64px) auto 0}
+.four .layout{grid-template-columns:1fr 1fr;max-width:1100px;margin-top:16px}
+#dock,.play{min-width:0}
+#model{margin:auto;width:100%;max-width:540px}
+.modelBar,.slices,#spin{display:flex;align-items:center;justify-content:center}
+.modelBar{gap:8px}
+.modelBar h2{margin:0 6px 0 0;font-size:18px;letter-spacing:.03em;white-space:nowrap}
+.modelBar button,.slices{height:38px;border:1.6px solid var(--ink);background:#fffefa;border-radius:12px;box-shadow:0 2px var(--ink)}
+.modelBar button{width:38px;flex:none}
+.modelBar button:hover,.slices:hover{background:#fff2b6}
+.slices{position:relative;width:136px}
+.slices select{padding:0 23px 0 10px;height:100%;text-align:left;font-size:14px}
+.slices svg{position:absolute;pointer-events:none;width:16px;right:8px}
+#space{display:block;width:100%;height:clamp(290px,45vh,470px);margin:10px auto 0;cursor:grab;touch-action:none;outline-offset:-4px;border-radius:15px}
+#space:active{cursor:grabbing}
+#guide{font-weight:600;font-size:14px;line-height:24px;color:#545762;text-align:center}
+#spin{gap:12px;margin:10px auto 0;font-weight:700;font-size:14px}
+#spin input{accent-color:#303948;width:45%;max-width:270px;cursor:pointer;margin:0;height:30px}
+#spin output{width:43px;text-align:right;font-variant-numeric:tabular-nums}
+#model:not(.hyper) #spin{display:none}
+#zoom{width:min(95vw,890px);max-width:none;padding:18px 10px}
+#zoom #model{max-width:none}
+#zoom #space{height:min(68dvh,86vw)}
+#zoom #expand{background:var(--yellow)}
+#modelHelp{font-size:14px;color:#555961}
+main:not(.four) #arena{--space:clamp(9px,1.7vw,26px);margin:0 auto clamp(28px,5vh,60px);row-gap:13px}
+.four #arena{--side:clamp(118px,calc((100svh - 365px)/3),175px);--space:clamp(12px,1.5vw,20px);margin:0 auto 26px}
+.cell.outside:not(.win){background:#e6e6e0}
+.cell.outside:not(.win) .symbol{opacity:.55}
+.cell.locate{outline:3px solid #151c29;outline-offset:1px;background:#ffde62!important;z-index:3}
+.layer svg,.axis svg{flex:none}
+.four .axis{white-space:nowrap}
+@media(min-width:851px) and (max-width:1020px){
+ .layout{gap:2%}.controls,.actions{gap:8px}.control{padding:0 12px}.divider{display:none}
+ .modelBar h2{font-size:16px}.modelBar{gap:6px}
+}
+@media(max-width:850px){
+ header{padding:12px 4vw}
+ main,main.four{padding:8px 0 22px;width:96vw}
+ .layout,.four .layout{display:block;margin-top:16px}
+ .play{margin:auto;max-width:660px}
+ .four .play{max-width:510px}
+ #dock{margin:auto auto 20px;max-width:460px}
+ #space{height:clamp(210px,31svh,310px);margin-top:4px}
+ .modelBar h2{font-size:16px}
+ .status,.four .status{font-size:24px}
+ #hint{font-size:13px;margin-top:5px}
+ #guide{font-size:13px}
+ .four #arena{--side:136px}
+ .controls{gap:9px}.divider{display:none}
+ .modelBar{gap:7px}
+ .modelBar button,.slices{height:34px;border-radius:10px}
+ .modelBar button{width:34px}
+ .slices{width:125px}
+ .slices select{font-size:13px}
+ #spin{font-size:13px;margin-top:0}
+}
+@media(max-width:580px){
+ header{padding:6px 4vw 8px;gap:6px}
+ header:after{margin-bottom:-6px}
+ .layout,.four .layout{margin-top:10px}
+ #dock{margin-bottom:13px}
+ .modelBar h2{font-size:15px;margin:0 3px 0 0}
+ #hint{display:none}
+ #space{height:clamp(170px,27svh,245px);width:min(100%,330px)}
+ #zoom #space{width:100%}
+ #guide{font-size:12px;line-height:20px}
+ main:not(.four) #arena{--space:2vw;row-gap:7px;margin-bottom:24px}
+ .layer{font-size:13px;gap:3px}.layer svg{width:23px;height:23px}
+ main:not(.four) .face{padding:3%;border-width:1.5px;box-shadow:0 3px var(--ink),0 5px #25293113}
+ .cell{box-shadow:inset 0 0 0 1px var(--ink),0 1px var(--ink)}
+ .four #arena{row-gap:9px;margin-bottom:20px}
+ .cell.locate{outline-width:2px}
+}
+@media(max-width:355px){.modelBar h2{font-size:13px}.modelBar{gap:5px}.slices{width:117px}}
+ .axis svg{color:var(--group)}
+@media(max-width:580px){
+ .four .axis{border-left:3px solid var(--group);padding-left:3px;align-self:center;height:22px}
+ .four #arena{grid-template-columns:25px repeat(3,minmax(0,1fr))}
+ .four #dock #model{display:grid;grid-template-columns:minmax(0,1fr) 126px;grid-template-rows:1fr auto auto;align-items:center;column-gap:3px}
+ .four #dock #space{grid-row:1/3;grid-column:1;width:100%;height:clamp(175px,calc(100svh - 100vw - 257px),238px);margin:0}
+ .four #dock .modelBar{grid-column:2;flex-wrap:wrap;gap:10px}
+ .four #dock .modelBar h2{width:100%}
+ .four #dock #spin{grid-column:2;grid-row:2;display:grid;grid-template-columns:1fr auto;gap:0;font-size:12px;align-self:start;margin:6px 0 0}
+ .four #dock #xw{grid-column:1/3;width:100%;grid-row:2}
+ .four #dock #guide{grid-column:1/3;grid-row:3;font-size:11px}
+ .four #dock{width:96%;margin-bottom:8px}
+ .four .layout{margin-top:4px}
+ main.four{padding-bottom:12px}
+}
 </style>
 </head>
 <body>
@@ -160,7 +249,25 @@ dialog .control{margin:22px auto 3px;width:100%;background:var(--yellow)}
 <main>
  <div class="status" role="status"></div>
  <p id="hint"></p>
- <div id="arena"></div>
+ <div class="layout">
+  <div id="dock">
+   <section id="model" aria-label="盤面のプレビュー">
+    <div class="modelBar">
+     <h2 id="modelTitle">立方体</h2>
+     <div class="slices">
+      <select id="slice" aria-label="強調する層・胞・断面"></select>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+     </div>
+     <button id="home" title="角度を戻す" aria-label="角度を戻す"><svg viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 1 7"/></svg></button>
+     <button id="expand" title="拡大" aria-label="拡大"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+    <canvas id="space" tabindex="0" aria-describedby="guide" aria-label="立体プレビュー。ドラッグまたは矢印キーで回転"></canvas>
+    <div id="guide">ドラッグで回転</div>
+    <label id="spin">4次元回転 <input id="xw" type="range" min="-180" max="180" value="0" aria-label="XW平面で回転"><output for="xw">0°</output></label>
+   </section>
+  </div>
+  <div class="play">
+   <div id="arena"></div>
  <div class="controls">
   <div class="opponent">
    <svg aria-hidden="true"><use id="playerIcon" href="#people"/></svg>
@@ -173,16 +280,20 @@ dialog .control{margin:22px auto 3px;width:100%;background:var(--yellow)}
    <button class="control" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6m-6 0a9 9 0 1 1 1 7"/></svg><span>リセット</span></button>
   </div>
  </div>
+  </div>
+ </div>
 </main>
 <dialog aria-labelledby="title">
  <h2 id="title">遊び方</h2>
  <button class="close" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
  <p>○ が先手、× が後手です。空いたマスを交互に選び、縦・横・斜めのどれかに同じ印を3つ並べると勝ちです。</p>
  <p id="rule"></p>
+ <p id="modelHelp"></p>
  <div class="mini" aria-hidden="true"></div>
  <p id="example"></p>
  <button class="control">閉じる</button>
 </dialog>
-<script src="game.js"></script>
+<dialog id="zoom" aria-label="拡大プレビュー"></dialog>
+<script src="game.js?v=space1"></script>
 </body>
 </html>
