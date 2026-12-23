@@ -120,7 +120,7 @@ h2{font-weight:650;font-size:1rem;letter-spacing:.025em}
 .relic .press:after{width:7px;height:7px;border:1px solid #ffde89;top:-1px;background:var(--color);transform:rotate(45deg);box-shadow:0 0 0 1px #462e21}
 .relic .press:active,.relic .press.bump{filter:brightness(1.25) drop-shadow(0 0 7px var(--shadow))}
 /* Side rails */
-#new,#diagonal,#luma{scroll-margin-top:98px}
+#new,#diagonal,#luma,#seams{scroll-margin-top:98px}
 .cap:has(select){padding-block:8px;flex-wrap:wrap}
 .cap select{margin-left:auto;border:1px solid #d4dae4;border-radius:7px;background:#f9fafc;font-size:.8rem;padding:0 6px;height:35px;color:#424c60}
 .rails{background:#f8fafc}
@@ -147,10 +147,11 @@ h2{font-weight:650;font-size:1rem;letter-spacing:.025em}
 /* Match the diagonal stops of the gradient samples at any button width. */
 .planes .surface:before,.planes .surface:after{content:none}
 .planes .panels{position:absolute;inset:2px;z-index:-1;width:calc(100% - 4px);height:calc(100% - 4px);clip-path:var(--cut)}
-.planes .seam{fill:none;stroke-width:var(--line);vector-effect:non-scaling-stroke}
+.planes .seam{fill:none;stroke-width:var(--white-line,var(--line));vector-effect:non-scaling-stroke}
+.planes .seam:last-child{stroke-width:var(--black-line,var(--line))}
 .facet .txt{transform:skewX(-6deg);-webkit-text-stroke:2.6px #161736;paint-order:stroke fill;text-shadow:0 2px #161736}
 .facet .press:active,.facet .press.bump{transform:translateY(3px);filter:brightness(.92)}
-@media(max-width:790px){#new,#diagonal,#luma{scroll-margin-top:126px}.cap select{font-size:.75rem}.facet .press{font-size:1.08rem}}
+@media(max-width:790px){#new,#diagonal,#luma,#seams{scroll-margin-top:126px}.cap select{font-size:.75rem}.facet .press{font-size:1.08rem}}
 @media(max-width:380px){#luma .cap span{display:none}.cap select{padding:0 2px;font-size:.72rem}.facet .press{font-size:.96rem}}
 footer{color:var(--dim);font-size:.8rem;gap:18px;padding:16px 0 32px;justify-content:space-between;flex-wrap:wrap}
 dialog{width:min(480px,93vw);max-height:85dvh;overflow:auto;padding:24px;border:0;color:inherit;border-radius:18px;box-shadow:0 20px 80px #040f2440}
@@ -197,6 +198,8 @@ dialog button{background:var(--ink);color:white;border-radius:9px;width:100%;fon
 <p><b>従来の2方式</b>　指定した成分が小さいほど加工が強くなります。従来の斜めの光と影も残しています。</p>
 <p><b>11・12　回転輝度の比較</b>　枠線と同じ計算を使います。加工 100% では、左上の彩度を +120° の相対輝度の分だけ下げ、右下の明度を +240° の相対輝度の割合まで下げます。中央は元の色です。</p>
 <p>11 は両端から中央へ色をなじませ、12 は同じ両端の色で面を塗り分けます。12 の白線と黒線は「加工」と別に、見出しの設定で太さを変更したり消したりできます。</p>
+<p><b>13・14　線幅の比較</b>　面の色は 12 と共通です。左上の白線と右下の黒線を別々に計算します。変化の大きさを 0〜1 とし、13 はその値、14 は 1 からその値を引いた分に、選んだ最大幅を掛けます。</p>
+<p>「加工率」は左上の彩度と右下の明度をそれぞれ下げる割合です。「輝度差」は塗り分けた各面と中央の相対輝度の差の絶対値を使います。模擬表示の前に計算し、色覚のタブを切り替えても線幅は保ちます。加工オフでは両案とも線を消します。</p>
 <p>模擬表示は加工後のボタンと背景に適用しています。実際の見え方や識別の速さを保証するものではありません。色コードは下の表で確認できます。</p>
 <div id="codes"></div><button id="close">閉じる</button>
 </dialog>
@@ -237,6 +240,8 @@ const planes=`<svg class="panels" viewBox="0 0 100 100" preserveAspectRatio="non
  <path class="seam" d="M31 0L14.88 100" stroke="#fff"/>
  <path class="seam" d="M85.12 0L69 100" stroke="#000"/>
 </svg>`;
+const seamModes=['加工率・最大4px','加工率・最大7px','輝度差・最大4px','輝度差・最大7px'];
+const variableSeams=id=>id==='direct'||id==='inverse';
 const designs=[
 ['solid','ソリッド','面の明暗','保存する',check+label('保存する')],
 ['rim','アウトライン','縁の明暗','詳細を見る',label('詳細を見る')+right],
@@ -249,22 +254,35 @@ const designs=[
 ['rails','可変フレーム',['左右 120°','左 120°・右 240°'],'保存する',icon('<path d="M5 3h12l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 3v6h9V3M7 21v-8h10v8"/>',17)+label('保存する')],
 ['facet','斜めグラデーション',['片側・RG差','両側・RG比例','従来・左R 右G','従来・左G 右R'],'RUSH',label('RUSH')],
 ['fade','回転輝度・グラデーション','120° ／ 240°','RUSH',label('RUSH')],
-['planes','回転輝度・塗り分け',['白黒線 1.5px','白黒線 3px','境界線なし'],'RUSH',planes+label('RUSH')]
+['planes','回転輝度・塗り分け',['白黒線 1.5px','白黒線 3px','境界線なし'],'RUSH',planes+label('RUSH')],
+['direct','境界線・正比例',seamModes,'RUSH',planes+label('RUSH')],
+['inverse','境界線・負比例',seamModes,'RUSH',planes+label('RUSH')]
 ];
 $('gallery').innerHTML=designs.map(([id,title,sub,act,inner],i)=>{
  const settings=Array.isArray(sub)?'<select id="'+id+'Mode" aria-label="'+title+'の設定">'+sub.map(x=>'<option>'+x+'</option>').join('')+'</select>':'<span>'+sub+'</span>';
  const samples=Array.from({length:6},()=>'<button class="press"><span class="surface"></span>'+inner+'</button>').join('');
- const anchor={rails:'new',facet:'diagonal',fade:'luma'}[id];
- const classes=(id==='fade'||id==='planes')?'facet clean '+id:id;
+ const anchor={rails:'new',facet:'diagonal',fade:'luma',direct:'seams'}[id];
+ const classes=variableSeams(id)?'facet clean planes '+id:(id==='fade'||id==='planes')?'facet clean '+id:id;
  return '<article'+(anchor?' id="'+anchor+'"':'')+'><div class="cap"><small>'+String(i+1).padStart(2,'0')+'</small><h2>'+title+'</h2>'+settings+'</div><div class="stage '+classes+'">'+samples+'</div></article>'
 }).join('');
 let set=0,vision=0,on=true,prev=85;
 if(["#diagonal","#luma"].includes(location.hash)){set=$("palette").selectedIndex=sets.length-1;prev=100;$("level").value=prev}
+if(location.hash==='#seams'){
+ set=$('palette').selectedIndex=3;
+ vision=sets[set][0];
+ prev=100;
+ $('level').value=prev
+}
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),white=[255,255,255],black=[0,0,0];
 const color=c=>'rgb('+c.map(x=>Math.round(x)).join(',')+')';
+const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+function luminance(c){
+ const [r,g,b]=c.map(v=>linear(Math.round(v)/255));
+ return .2126*r+.7152*g+.0722*b
+}
 function rotatedLuminance(c){
   // +120° and +240° cyclically permute sRGB channels to BRG and GBR.
-  const [r,g,b]=c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  const [r,g,b]=c.map(v=>linear(v/255));
   const y120=.2126*b+.7152*r+.0722*g, y240=.2126*g+.7152*b+.0722*r;
   return [y120,y240]
 }
@@ -276,6 +294,12 @@ function cornerWeights([r,g],mode){
   case 2:return [1-r/255,1-g/255];
   case 3:return [1-g/255,1-r/255];
  }
+}
+function seamWidths(id,mode,c,panels,changes,enabled){
+ if(!enabled)return [0,0];
+ const maximum=mode%2===0?4:7;
+ const delta=mode<2?changes:panels.map(panel=>Math.abs(luminance(panel)-luminance(c)));
+ return delta.map(d=>maximum*(id==='direct'?d:1-d))
 }
 function style(el,h,i,s){
  const c=h.match(/../g).map(a=>parseInt(a,16));
@@ -289,7 +313,7 @@ function style(el,h,i,s){
   return
  }
  const id=designs[i][0];
- if(id==='facet'||id==='fade'||id==='planes'){
+ if(id==='facet'||id==='fade'||id==='planes'||variableSeams(id)){
   let u,v;
   if(id==='facet'){
    [u,v]=cornerWeights(c,$('facetMode').selectedIndex);
@@ -299,8 +323,15 @@ function style(el,h,i,s){
    v=1-y240;
   }
   // Mixing with (V,V,V) holds HSV value constant while lowering saturation.
-  el.style.setProperty('--desat',color(mix(c,Array(3).fill(Math.max(...c)),s*u)));
-  el.style.setProperty('--shade',color(mix(c,black,s*v)));
+  const left=mix(c,Array(3).fill(Math.max(...c)),s*u),right=mix(c,black,s*v);
+  el.style.setProperty('--desat',color(left));
+  el.style.setProperty('--shade',color(right));
+  if(variableSeams(id)){
+   const [w,b]=seamWidths(id,$(id+'Mode').selectedIndex,c,[left,right],[s*u,s*v],s>0);
+   el.style.setProperty('--white-line',w.toFixed(3)+'px');
+   el.style.setProperty('--black-line',b.toFixed(3)+'px');
+   el.title+='　白 '+w.toFixed(2)+'px ／ 黒 '+b.toFixed(2)+'px'
+  }
   return
  }
  const base=mix(c,black,[.27,.04,0,.28,.03,.14,0,.08][i]);
@@ -334,7 +365,7 @@ function render(){
  })
 }
 document.querySelectorAll('.axis button').forEach((b,i)=>b.onclick=()=>{vision=i;render()});
-$('railsMode').onchange=$('facetMode').onchange=$('planesMode').onchange=render;
+$('gallery').onchange=render;
 $('palette').onchange=e=>{set=e.target.selectedIndex;vision=sets[set][0];render()};
 $('level').oninput=e=>{on=+e.target.value>0;if(on)prev=+e.target.value;render()};
 $('enable').onclick=()=>{on=!on;if(on)$('level').value=prev;render()};
