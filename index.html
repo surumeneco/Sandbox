@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Button Forms — グラデーションボタン集</title>
+<title>Button Forms — 色と形のボタン集</title>
 <style>
 *{box-sizing:border-box}
 :root{font:16px/1.5 "Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;background:#f4f5f7;color:#1c2130;--rule:#dce0e7;--dim:#626a79;--ink:#1c2130}
@@ -119,6 +119,31 @@ h2{font-weight:650;font-size:1rem;letter-spacing:.025em}
 .relic .wing:last-child{right:2%;left:auto;transform:scaleX(-1)}
 .relic .press:after{width:7px;height:7px;border:1px solid #ffde89;top:-1px;background:var(--color);transform:rotate(45deg);box-shadow:0 0 0 1px #462e21}
 .relic .press:active,.relic .press.bump{filter:brightness(1.25) drop-shadow(0 0 7px var(--shadow))}
+/* Side rails */
+#new{scroll-margin-top:98px}
+.cap:has(select){padding-block:8px;flex-wrap:wrap}
+.cap select{margin-left:auto;border:1px solid #d4dae4;border-radius:7px;background:#f9fafc;font-size:.8rem;padding:0 6px;height:35px;color:#424c60}
+.rails{background:#f8fafc}
+.rails .press{height:47px;border-radius:7px;color:#212e43;background:var(--color);box-shadow:0 2px 3px #24395e0e,0 1px 1px #24395e0b}
+.rails .surface{inset:1px var(--right) 1px var(--left);border-radius:6px;background:#fff}
+.rails svg{color:#475569}
+.rails .press:hover .surface{background:#fffffff0}
+.rails .press:active .surface,.rails .bump .surface{background:#ffffffdf;box-shadow:inset 0 2px 3px #14244220}
+/* Opposed facets */
+.facet{background:radial-gradient(ellipse at 60% -40%,#303456,transparent 85%),#131526}
+.facet:before{background:repeating-linear-gradient(118deg,transparent 0 35px,#dedbff07 35px 36px)}
+.facet .press{--cut:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);height:54px;color:white;font:italic 1000 1.24rem/1 Arial,sans-serif;letter-spacing:.055em;filter:drop-shadow(0 4px 0 #05061899)}
+.facet .press:before,.facet .surface,.facet .press:after{clip-path:var(--cut)}
+.facet .press:before{inset:0;background:linear-gradient(155deg,#fff,#a5aaca 45%,#5c648b 70%,#f9faff);z-index:-2}
+.facet .surface{inset:2px;background:var(--color)}
+.facet .surface:before,.facet .surface:after{width:31%;top:0;bottom:0}
+.facet .surface:before{left:0;clip-path:polygon(0 0,100% 0,48% 100%,0 100%);background:linear-gradient(128deg,var(--desat) 12%,var(--color) 87%)}
+.facet .surface:after{right:0;clip-path:polygon(52% 0,100% 0,100% 100%,0 100%);background:linear-gradient(308deg,var(--shade) 12%,var(--color) 87%)}
+.facet .press:after{inset:2px;background:linear-gradient(#fff6 0 2px,transparent 2px calc(100% - 4px),#0b0c2d50 0),linear-gradient(118deg,#fff2 0 17%,#fff8 17% calc(17% + 1px),transparent calc(17% + 1px) 83%,#0002 83%);z-index:-1}
+.facet .txt{transform:skewX(-6deg);-webkit-text-stroke:2.6px #161736;paint-order:stroke fill;text-shadow:0 2px #161736}
+.facet .press:active,.facet .press.bump{transform:translateY(3px);filter:brightness(.92)}
+@media(max-width:790px){#new{scroll-margin-top:126px}.cap select{font-size:.75rem}.facet .press{font-size:1.08rem}}
+@media(max-width:380px){.cap select{padding:0 2px;font-size:.72rem}.facet .press{font-size:.96rem}}
 footer{color:var(--dim);font-size:.8rem;gap:18px;padding:16px 0 32px;justify-content:space-between;flex-wrap:wrap}
 dialog{width:min(480px,93vw);max-height:85dvh;overflow:auto;padding:24px;border:0;color:inherit;border-radius:18px;box-shadow:0 20px 80px #040f2440}
 dialog::backdrop{background:#14182b88}
@@ -137,14 +162,14 @@ dialog button{background:var(--ink);color:white;border-radius:9px;width:100%;fon
 <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs id="filters"></defs></svg>
 <header class="wrap">
 <svg width="38" height="36" viewBox="0 0 38 36" aria-hidden="true"><defs><linearGradient id="mark"><stop stop-color="#1461bd"/><stop offset="1" stop-color="#63dadd"/></linearGradient><linearGradient id="mark2"><stop stop-color="#ee9090"/><stop offset="1" stop-color="#8836bc"/></linearGradient></defs><rect x="2" y="3" width="30" height="13" rx="6.5" fill="url(#mark)"/><rect x="6" y="19" width="30" height="13" rx="6.5" fill="url(#mark2)"/></svg>
-<h1>Button Forms</h1><span class="tag">グラデーションボタン集</span>
+<h1>Button Forms</h1><span class="tag">色と形のボタン集</span>
 <button class="more" id="open"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v6m0-10v2" stroke="currentColor" stroke-width="2"/></svg>見方と仕組み</button>
 </header>
 <div class="dock"><div class="wrap controls">
 <div class="axis" role="group" aria-label="色覚の模擬表示"><button aria-pressed="true">通常</button><button>P型</button><button>D型</button><button>T型</button><button>白黒</button></div>
 <div class="settings">
 <label class="tools"><span>配色</span><select id="palette" aria-label="配色"><option>基本の6色</option><option>P型 混同例 ①</option><option>P型 混同例 ②</option><option>D型 混同例 ①</option><option>D型 混同例 ②</option><option>T型 混同例</option></select></label>
-<button class="switch" id="enable" aria-pressed="true"><i aria-hidden="true"></i>RG加工</button>
+<button class="switch" id="enable" aria-pressed="true"><i aria-hidden="true"></i>加工</button>
 <label class="tune"><input type="range" id="level" min="0" max="100" step="5" value="85" aria-label="加工の強さ"><output for="level" id="pct">85%</output></label></div>
 </div></div>
 <main class="wrap">
@@ -156,7 +181,9 @@ dialog button{background:var(--ink);color:white;border-radius:9px;width:100%;fon
 <h2 id="gtitle">ボタンの見比べ方</h2>
 <p>各案で同じ配色を使っています。左右が一組です。色以外の手掛かりをそろえるため、同じ案では文言とアイコンを共通にしています。押しても外部操作は行いません。</p>
 <p>「P型」「D型」「T型」の配色を選ぶと、混同しやすい色の組と、その型の模擬表示に切り替わります。上のタブだけを変えると、同じ配色でほかの見え方を確認できます。</p>
-<p>RG加工は、元の色の赤成分を左端、緑成分を右端の明暗・透明度・彩度に使います。ボタンの面、縁、装飾など、案ごとに効かせる場所を変えています。オフにすると、意匠を保ったままこの加工だけが外れます。</p>
+<p>「加工」をオフにすると、各案の意匠を保ったまま色に応じた変化が外れます。01〜08 は赤成分を左端、緑成分を右端の明暗・透明度・彩度に使います。</p>
+<p><b>09　可変フレーム</b>　元の色を HSV で +120° 回した色の相対輝度が高いほど、左右の枠が太くなります。右だけ +240° にもできます。枠の色は元のままです。加工オフで両側 2px、100% で 1〜10px です。</p>
+<p><b>10　斜めグラデーション</b>　左上は R が低いほど彩度を、右下は G が低いほど明度を下げます。プルダウンで R と G を交換できます。中央の文字の背景は元の色です。</p>
 <p>模擬表示は加工後のボタンと背景に適用しています。実際の見え方や識別の速さを保証するものではありません。色コードは下の表で確認できます。</p>
 <div id="codes"></div><button id="close">閉じる</button>
 </dialog>
@@ -198,14 +225,38 @@ const designs=[
 ['jelly','ポップキー','曲面のハイライト','PLAY',star+label('PLAY')],
 ['pixel','ピクセル','段階的な明暗','START',pixelText()],
 ['tech','ブースト','発光フレーム','BOOST',boost+label('BOOST')],
-['relic','紋章','金縁と宝石の陰影','出撃',wing+label('出 撃')+wing]
+['relic','紋章','金縁と宝石の陰影','出撃',wing+label('出 撃')+wing],
+['rails','可変フレーム',['左右 120°','左 120°・右 240°'],'保存する',icon('<path d="M5 3h12l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 3v6h9V3M7 21v-8h10v8"/>',17)+label('保存する')],
+['facet','斜めグラデーション',['左上 R・右下 G','左上 G・右下 R'],'RUSH',label('RUSH')]
 ];
-$('gallery').innerHTML=designs.map(([id,title,sub,act,inner],i)=>'<article><div class="cap"><small>0'+(i+1)+'</small><h2>'+title+'</h2><span>'+sub+'</span></div><div class="stage '+id+'">'+Array.from({length:6},()=>'<button class="press"><span class="surface"></span>'+inner+'</button>').join('')+'</div></article>').join('');
+$('gallery').innerHTML=designs.map(([id,title,sub,act,inner],i)=>{
+ const settings=Array.isArray(sub)?'<select id="'+id+'Mode" aria-label="'+title+'の設定">'+sub.map(x=>'<option>'+x+'</option>').join('')+'</select>':'<span>'+sub+'</span>';
+ const samples=Array.from({length:6},()=>'<button class="press"><span class="surface"></span>'+inner+'</button>').join('');
+ return '<article'+(id==='rails'?' id="new"':'')+'><div class="cap"><small>'+String(i+1).padStart(2,'0')+'</small><h2>'+title+'</h2>'+settings+'</div><div class="stage '+id+'">'+samples+'</div></article>'
+}).join('');
 let set=0,vision=0,on=true,prev=85;
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),white=[255,255,255],black=[0,0,0];
 const color=c=>'rgb('+c.map(x=>Math.round(x)).join(',')+')';
 function style(el,h,i,s){
  const c=h.match(/../g).map(a=>parseInt(a,16));
+ el.style.setProperty('--color',color(c));el.style.setProperty('--shadow',color(mix(c,black,.41)));el.style.setProperty('--aura',color(c).replace('rgb(','rgba(').replace(')',',.35)'));
+ el.setAttribute('aria-label',designs[i][3]+'・#'+h.toUpperCase());el.title='#'+h.toUpperCase();
+ if(designs[i][0]==='rails'){
+  // +120° and +240° cyclically permute sRGB channels to BRG and GBR.
+  const [r,g,b]=c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  const y120=.2126*b+.7152*r+.0722*g, y240=.2126*g+.7152*b+.0722*r;
+  const width=y=>(2+s*(9*y-1)).toFixed(3)+'px';
+  el.style.setProperty('--left',width(y120));
+  el.style.setProperty('--right',width($('railsMode').selectedIndex?y240:y120));
+  return
+ }
+ if(designs[i][0]==='facet'){
+  const [u,v]=$('facetMode').selectedIndex?[c[1],c[0]]:c;
+  // Mixing with (V,V,V) holds HSV value constant while lowering saturation.
+  el.style.setProperty('--desat',color(mix(c,Array(3).fill(Math.max(...c)),s*(1-u/255))));
+  el.style.setProperty('--shade',color(mix(c,black,s*(1-v/255))));
+  return
+ }
  const base=mix(c,black,[.27,.04,0,.28,.03,.14,0,.08][i]);
  const stops=[],n=i===5?6:16;
  for(let j=0;j<=(i===5?n-1:n);j++){
@@ -221,8 +272,7 @@ function style(el,h,i,s){
   stops.push(color(v)+' '+(100*j/n)+'%'+(i===5?' '+(100*(j+1)/n)+'%':''))
  }
  el.style.setProperty('--paint','linear-gradient(90deg,'+stops.join(',')+')');
- el.style.setProperty('--color',color(c));el.style.setProperty('--shadow',color(mix(c,black,.41)));el.style.setProperty('--aura',color(c).replace('rgb(','rgba(').replace(')',',.35)'));
- el.setAttribute('aria-label',designs[i][3]+'・#'+h.toUpperCase());el.title='#'+h.toUpperCase()
+
 }
 function render(){
  const weight=on?+$('level').value:0;
@@ -236,6 +286,7 @@ function render(){
  })
 }
 document.querySelectorAll('.axis button').forEach((b,i)=>b.onclick=()=>{vision=i;render()});
+$('railsMode').onchange=$('facetMode').onchange=render;
 $('palette').onchange=e=>{set=e.target.selectedIndex;vision=sets[set][0];render()};
 $('level').oninput=e=>{on=+e.target.value>0;if(on)prev=+e.target.value;render()};
 $('enable').onclick=()=>{on=!on;if(on)$('level').value=prev;render()};
