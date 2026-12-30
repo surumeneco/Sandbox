@@ -359,6 +359,527 @@ body button:enabled:hover,a:hover{text-decoration:underline;text-underline-offse
  .cardMeta h3{font-size:15px}
 }
 @media(forced-colors:active){.ex,#combined,.matBox,.examples,.pairBox{forced-color-adjust:none}#tabs button[aria-pressed=true]{border-bottom:3px solid Highlight}}
+#pk{
+  --palette-sky-origin: #00BFFF;
+  --palette-sky-dark-10: #00090C;
+  --palette-sky-moss-10: #0C0C0C;
+  --palette-sky-light-10: #0CC2FF;
+  --palette-sky-dark-20: #001319;
+  --palette-sky-moss-20: #161819;
+  --palette-sky-light-20: #19C5FF;
+  --palette-sky-dark-30: #001C26;
+  --palette-sky-moss-30: #202426;
+  --palette-sky-light-30: #26C8FF;
+  --palette-sky-dark-40: #002633;
+  --palette-sky-moss-40: #283033;
+  --palette-sky-light-40: #32CCFF;
+  --palette-sky-dark-50: #002F3F;
+  --palette-sky-moss-50: #2F3B3F;
+  --palette-sky-light-50: #3FCFFF;
+  --palette-sky-dark-60: #00394C;
+  --palette-sky-moss-60: #35464C;
+  --palette-sky-light-60: #4CD2FF;
+  --palette-sky-dark-70: #004259;
+  --palette-sky-moss-70: #3A5159;
+  --palette-sky-light-70: #59D5FF;
+  --palette-sky-dark-80: #004C66;
+  --palette-sky-moss-80: #3D5B66;
+  --palette-sky-light-80: #66D8FF;
+  --palette-sky-dark-90: #005672;
+  --palette-sky-moss-90: #3F6572;
+  --palette-sky-light-90: #72DBFF;
+  --palette-sky-dark-100: #005F7F;
+  --palette-sky-moss-100: #3F6F7F;
+  --palette-sky-light-100: #7FDFFF;
+  --palette-sky-dark-110: #00698C;
+  --palette-sky-moss-110: #3F788C;
+  --palette-sky-light-110: #8CE2FF;
+  --palette-sky-dark-120: #007299;
+  --palette-sky-moss-120: #3D8299;
+  --palette-sky-light-120: #99E5FF;
+  --palette-sky-dark-130: #007CA5;
+  --palette-sky-moss-130: #3A8AA5;
+  --palette-sky-light-130: #A5E8FF;
+  --palette-sky-dark-140: #0085B2;
+  --palette-sky-moss-140: #3593B2;
+  --palette-sky-light-140: #B2EBFF;
+  --palette-sky-dark-150: #008FBF;
+  --palette-sky-moss-150: #2F9BBF;
+  --palette-sky-light-150: #BFEFFF;
+  --palette-sky-dark-160: #0099CC;
+  --palette-sky-moss-160: #28A3CC;
+  --palette-sky-light-160: #CCF2FF;
+  --palette-sky-dark-170: #00A2D8;
+  --palette-sky-moss-170: #20AAD8;
+  --palette-sky-light-170: #D8F5FF;
+  --palette-sky-dark-180: #00ACE5;
+  --palette-sky-moss-180: #16B1E5;
+  --palette-sky-light-180: #E5F8FF;
+  --palette-sky-dark-190: #00B5F2;
+  --palette-sky-moss-190: #0CB8F2;
+  --palette-sky-light-190: #F2FBFF;
+  --palette-grass-origin: #00FF55;
+  --palette-grass-dark-10: #000C04;
+  --palette-grass-moss-10: #0C0C0C;
+  --palette-grass-light-10: #0CFF5D;
+  --palette-grass-dark-20: #001908;
+  --palette-grass-moss-20: #161917;
+  --palette-grass-light-20: #19FF66;
+  --palette-grass-dark-30: #00260C;
+  --palette-grass-moss-30: #202622;
+  --palette-grass-light-30: #26FF6E;
+  --palette-grass-dark-40: #003311;
+  --palette-grass-moss-40: #28332C;
+  --palette-grass-light-40: #32FF77;
+  --palette-grass-dark-50: #003F15;
+  --palette-grass-moss-50: #2F3F35;
+  --palette-grass-light-50: #3FFF7F;
+  --palette-grass-dark-60: #004C19;
+  --palette-grass-moss-60: #354C3D;
+  --palette-grass-light-60: #4CFF88;
+  --palette-grass-dark-70: #00591D;
+  --palette-grass-moss-70: #3A5944;
+  --palette-grass-light-70: #59FF90;
+  --palette-grass-dark-80: #006622;
+  --palette-grass-moss-80: #3D664A;
+  --palette-grass-light-80: #66FF99;
+  --palette-grass-dark-90: #007226;
+  --palette-grass-moss-90: #3F7250;
+  --palette-grass-light-90: #72FFA1;
+  --palette-grass-dark-100: #007F2A;
+  --palette-grass-moss-100: #3F7F55;
+  --palette-grass-light-100: #7FFFAA;
+  --palette-grass-dark-110: #008C2E;
+  --palette-grass-moss-110: #3F8C58;
+  --palette-grass-light-110: #8CFFB2;
+  --palette-grass-dark-120: #009933;
+  --palette-grass-moss-120: #3D995B;
+  --palette-grass-light-120: #99FFBB;
+  --palette-grass-dark-130: #00A537;
+  --palette-grass-moss-130: #3AA55D;
+  --palette-grass-light-130: #A5FFC3;
+  --palette-grass-dark-140: #00B23B;
+  --palette-grass-moss-140: #35B25F;
+  --palette-grass-light-140: #B2FFCC;
+  --palette-grass-dark-150: #00BF3F;
+  --palette-grass-moss-150: #2FBF5F;
+  --palette-grass-light-150: #BFFFD4;
+  --palette-grass-dark-160: #00CC44;
+  --palette-grass-moss-160: #28CC5F;
+  --palette-grass-light-160: #CCFFDD;
+  --palette-grass-dark-170: #00D848;
+  --palette-grass-moss-170: #20D85D;
+  --palette-grass-light-170: #D8FFE5;
+  --palette-grass-dark-180: #00E54C;
+  --palette-grass-moss-180: #16E55B;
+  --palette-grass-light-180: #E5FFEE;
+  --palette-grass-dark-190: #00F250;
+  --palette-grass-moss-190: #0CF258;
+  --palette-grass-light-190: #F2FFF6;
+  --palette-flame-origin: #FF0054;
+  --palette-flame-dark-10: #0C0004;
+  --palette-flame-moss-10: #0C0C0C;
+  --palette-flame-light-10: #FF0C5D;
+  --palette-flame-dark-20: #190008;
+  --palette-flame-moss-20: #191617;
+  --palette-flame-light-20: #FF1965;
+  --palette-flame-dark-30: #26000C;
+  --palette-flame-moss-30: #262022;
+  --palette-flame-light-30: #FF266E;
+  --palette-flame-dark-40: #330010;
+  --palette-flame-moss-40: #33282C;
+  --palette-flame-light-40: #FF3276;
+  --palette-flame-dark-50: #3F0015;
+  --palette-flame-moss-50: #3F2F35;
+  --palette-flame-light-50: #FF3F7F;
+  --palette-flame-dark-60: #4C0019;
+  --palette-flame-moss-60: #4C353D;
+  --palette-flame-light-60: #FF4C87;
+  --palette-flame-dark-70: #59001D;
+  --palette-flame-moss-70: #593A44;
+  --palette-flame-light-70: #FF5990;
+  --palette-flame-dark-80: #660021;
+  --palette-flame-moss-80: #663D4A;
+  --palette-flame-light-80: #FF6698;
+  --palette-flame-dark-90: #720026;
+  --palette-flame-moss-90: #723F50;
+  --palette-flame-light-90: #FF72A1;
+  --palette-flame-dark-100: #7F002A;
+  --palette-flame-moss-100: #7F3F54;
+  --palette-flame-light-100: #FF7FA9;
+  --palette-flame-dark-110: #8C002E;
+  --palette-flame-moss-110: #8C3F58;
+  --palette-flame-light-110: #FF8CB2;
+  --palette-flame-dark-120: #990032;
+  --palette-flame-moss-120: #993D5B;
+  --palette-flame-light-120: #FF99BA;
+  --palette-flame-dark-130: #A50037;
+  --palette-flame-moss-130: #A53A5D;
+  --palette-flame-light-130: #FFA5C3;
+  --palette-flame-dark-140: #B2003B;
+  --palette-flame-moss-140: #B2355F;
+  --palette-flame-light-140: #FFB2CB;
+  --palette-flame-dark-150: #BF003F;
+  --palette-flame-moss-150: #BF2F5F;
+  --palette-flame-light-150: #FFBFD4;
+  --palette-flame-dark-160: #CC0043;
+  --palette-flame-moss-160: #CC285F;
+  --palette-flame-light-160: #FFCCDC;
+  --palette-flame-dark-170: #D80048;
+  --palette-flame-moss-170: #D8205D;
+  --palette-flame-light-170: #FFD8E5;
+  --palette-flame-dark-180: #E5004C;
+  --palette-flame-moss-180: #E5165B;
+  --palette-flame-light-180: #FFE5EE;
+  --palette-flame-dark-190: #F20050;
+  --palette-flame-moss-190: #F20C58;
+  --palette-flame-light-190: #FFF2F6;
+  --palette-wind-origin: #D4FF00;
+  --palette-wind-dark-10: #0A0C00;
+  --palette-wind-moss-10: #0C0C0C;
+  --palette-wind-light-10: #D6FF0C;
+  --palette-wind-dark-20: #151900;
+  --palette-wind-moss-20: #191916;
+  --palette-wind-light-20: #D8FF19;
+  --palette-wind-dark-30: #1F2600;
+  --palette-wind-moss-30: #252620;
+  --palette-wind-light-30: #D6FF0C;
+  --palette-wind-dark-40: #2A3300;
+  --palette-wind-moss-40: #313328;
+  --palette-wind-light-40: #DCFF32;
+  --palette-wind-dark-50: #353F00;
+  --palette-wind-moss-50: #3D3F2F;
+  --palette-wind-light-50: #DFFF3F;
+  --palette-wind-dark-60: #3F4C00;
+  --palette-wind-moss-60: #494C35;
+  --palette-wind-light-60: #E1FF4C;
+  --palette-wind-dark-70: #4A5900;
+  --palette-wind-moss-70: #54593A;
+  --palette-wind-light-70: #E3FF59;
+  --palette-wind-dark-80: #556600;
+  --palette-wind-moss-80: #5F663D;
+  --palette-wind-light-80: #E5FF66;
+  --palette-wind-dark-90: #5F7200;
+  --palette-wind-moss-90: #6A723F;
+  --palette-wind-light-90: #E7FF72;
+  --palette-wind-dark-100: #6A7F00;
+  --palette-wind-moss-100: #747F3F;
+  --palette-wind-light-100: #E9FF7F;
+  --palette-wind-dark-110: #748C00;
+  --palette-wind-moss-110: #7F8C3F;
+  --palette-wind-light-110: #EBFF8C;
+  --palette-wind-dark-120: #7F9900;
+  --palette-wind-moss-120: #89993D;
+  --palette-wind-light-120: #EEFF99;
+  --palette-wind-dark-130: #8AA500;
+  --palette-wind-moss-130: #93A53A;
+  --palette-wind-light-130: #F0FFA5;
+  --palette-wind-dark-140: #94B200;
+  --palette-wind-moss-140: #9DB235;
+  --palette-wind-light-140: #F2FFB2;
+  --palette-wind-dark-150: #9FBF00;
+  --palette-wind-moss-150: #A7BF2F;
+  --palette-wind-light-150: #F4FFBF;
+  --palette-wind-dark-160: #AACC00;
+  --palette-wind-moss-160: #B0CC28;
+  --palette-wind-light-160: #F6FFCC;
+  --palette-wind-dark-170: #B4D800;
+  --palette-wind-moss-170: #BAD820;
+  --palette-wind-light-170: #F8FFD8;
+  --palette-wind-dark-180: #BFE500;
+  --palette-wind-moss-180: #C3E516;
+  --palette-wind-light-180: #FAFFE5;
+  --palette-wind-dark-190: #C9F200;
+  --palette-wind-moss-190: #CBF20C;
+  --palette-wind-light-190: #FCFFF2;
+  --palette-flow-origin: #00D4FF;
+  --palette-flow-dark-10: #000A0C;
+  --palette-flow-moss-10: #0C0C0C;
+  --palette-flow-light-10: #0CD6FF;
+  --palette-flow-dark-20: #001519;
+  --palette-flow-moss-20: #161919;
+  --palette-flow-light-20: #19D8FF;
+  --palette-flow-dark-30: #001F26;
+  --palette-flow-moss-30: #202526;
+  --palette-flow-light-30: #26DAFF;
+  --palette-flow-dark-40: #002A33;
+  --palette-flow-moss-40: #283133;
+  --palette-flow-light-40: #32DDFF;
+  --palette-flow-dark-50: #00353F;
+  --palette-flow-moss-50: #2F3D3F;
+  --palette-flow-light-50: #3FDFFF;
+  --palette-flow-dark-60: #003F4C;
+  --palette-flow-moss-60: #35484C;
+  --palette-flow-light-60: #4CE1FF;
+  --palette-flow-dark-70: #004A59;
+  --palette-flow-moss-70: #3A5459;
+  --palette-flow-light-70: #59E3FF;
+  --palette-flow-dark-80: #005566;
+  --palette-flow-moss-80: #3D5F66;
+  --palette-flow-light-80: #66E5FF;
+  --palette-flow-dark-90: #005F72;
+  --palette-flow-moss-90: #3F6A72;
+  --palette-flow-light-90: #72E7FF;
+  --palette-flow-dark-100: #006A7F;
+  --palette-flow-moss-100: #3F747F;
+  --palette-flow-light-100: #7FE9FF;
+  --palette-flow-dark-110: #00748C;
+  --palette-flow-moss-110: #3F7F8C;
+  --palette-flow-light-110: #8CEBFF;
+  --palette-flow-dark-120: #007F99;
+  --palette-flow-moss-120: #3D8999;
+  --palette-flow-light-120: #99EEFF;
+  --palette-flow-dark-130: #008AA5;
+  --palette-flow-moss-130: #3A93A5;
+  --palette-flow-light-130: #A5F0FF;
+  --palette-flow-dark-140: #0094B2;
+  --palette-flow-moss-140: #359DB2;
+  --palette-flow-light-140: #B2F2FF;
+  --palette-flow-dark-150: #009FBF;
+  --palette-flow-moss-150: #2FA7BF;
+  --palette-flow-light-150: #BFF4FF;
+  --palette-flow-dark-160: #00AACC;
+  --palette-flow-moss-160: #28B0CC;
+  --palette-flow-light-160: #CCF6FF;
+  --palette-flow-dark-170: #00B4D8;
+  --palette-flow-moss-170: #20BAD8;
+  --palette-flow-light-170: #D8F8FF;
+  --palette-flow-dark-180: #00BFE5;
+  --palette-flow-moss-180: #16C3E5;
+  --palette-flow-light-180: #E5FAFF;
+  --palette-flow-dark-190: #00C9F2;
+  --palette-flow-moss-190: #0CCBF2;
+  --palette-flow-light-190: #F2FCFF;
+  --palette-rock-origin: #FF6A00;
+  --palette-rock-dark-10: #0C0500;
+  --palette-rock-moss-10: #0C0C0C;
+  --palette-rock-light-10: #FF6D0C;
+  --palette-rock-dark-20: #190A00;
+  --palette-rock-moss-20: #191716;
+  --palette-rock-light-20: #FF7519;
+  --palette-rock-dark-30: #260F00;
+  --palette-rock-moss-30: #262220;
+  --palette-rock-light-30: #FF7C26;
+  --palette-rock-dark-40: #331400;
+  --palette-rock-moss-40: #332C28;
+  --palette-rock-light-40: #FF8432;
+  --palette-rock-dark-50: #3F1900;
+  --palette-rock-moss-50: #3F362F;
+  --palette-rock-light-50: #FF8C3F;
+  --palette-rock-dark-60: #4C1E00;
+  --palette-rock-moss-60: #4C3E35;
+  --palette-rock-light-60: #FF934C;
+  --palette-rock-dark-70: #592300;
+  --palette-rock-moss-70: #59463A;
+  --palette-rock-light-70: #FF9B59;
+  --palette-rock-dark-80: #662800;
+  --palette-rock-moss-80: #664D3D;
+  --palette-rock-light-80: #FFA366;
+  --palette-rock-dark-90: #722D00;
+  --palette-rock-moss-90: #72533F;
+  --palette-rock-light-90: #FFAA72;
+  --palette-rock-dark-100: #7F3300;
+  --palette-rock-moss-100: #7F593F;
+  --palette-rock-light-100: #FFB27F;
+  --palette-rock-dark-110: #8C3800;
+  --palette-rock-moss-110: #8C5D3F;
+  --palette-rock-light-110: #FFBA8C;
+  --palette-rock-dark-120: #993D00;
+  --palette-rock-moss-120: #99613D;
+  --palette-rock-light-120: #FFC199;
+  --palette-rock-dark-130: #A54200;
+  --palette-rock-moss-130: #A5653A;
+  --palette-rock-light-130: #FFC9A5;
+  --palette-rock-dark-140: #B24700;
+  --palette-rock-moss-140: #B26735;
+  --palette-rock-light-140: #FFD1B2;
+  --palette-rock-dark-150: #BF4C00;
+  --palette-rock-moss-150: #BF692F;
+  --palette-rock-light-150: #FFD8BF;
+  --palette-rock-dark-160: #CC5100;
+  --palette-rock-moss-160: #CC6A28;
+  --palette-rock-light-160: #FFE0CC;
+  --palette-rock-dark-170: #D85600;
+  --palette-rock-moss-170: #D86A20;
+  --palette-rock-light-170: #FFE8D8;
+  --palette-rock-dark-180: #E55B00;
+  --palette-rock-moss-180: #E56916;
+  --palette-rock-light-180: #FFEFE5;
+  --palette-rock-dark-190: #F26000;
+  --palette-rock-moss-190: #F2680C;
+  --palette-rock-light-190: #FFF7F2;
+  --palette-void-dark: #000000;
+  --palette-void-10: #0C0C0C;
+  --palette-void-20: #191919;
+  --palette-void-30: #262626;
+  --palette-void-40: #333333;
+  --palette-void-50: #3F3F3F;
+  --palette-void-60: #4C4C4C;
+  --palette-void-70: #595959;
+  --palette-void-80: #666666;
+  --palette-void-90: #727272;
+  --palette-void-100: #7F7F7F;
+  --palette-void-110: #8C8C8C;
+  --palette-void-120: #999999;
+  --palette-void-130: #A5A5A5;
+  --palette-void-140: #B2B2B2;
+  --palette-void-150: #BFBFBF;
+  --palette-void-160: #CCCCCC;
+  --palette-void-170: #D8D8D8;
+  --palette-void-180: #E5E5E5;
+  --palette-void-190: #F2F2F2;
+  --palette-void-light: #FFFFFF;
+}
+#pk .pProposed, #pk [data-family=amber]{
+  --palette-amber-origin: #FFAA00;
+  --palette-amber-dark-10: #0C0800;
+  --palette-amber-moss-10: #0C0C0C;
+  --palette-amber-light-10: #FFAE0C;
+  --palette-amber-dark-20: #191100;
+  --palette-amber-moss-20: #191816;
+  --palette-amber-light-20: #FFB219;
+  --palette-amber-dark-30: #261900;
+  --palette-amber-moss-30: #262420;
+  --palette-amber-light-30: #FFB626;
+  --palette-amber-dark-40: #332200;
+  --palette-amber-moss-40: #332F28;
+  --palette-amber-light-40: #FFBB33;
+  --palette-amber-dark-50: #3F2A00;
+  --palette-amber-moss-50: #3F3A2F;
+  --palette-amber-light-50: #FFBF3F;
+  --palette-amber-dark-60: #4C3300;
+  --palette-amber-moss-60: #4C4435;
+  --palette-amber-light-60: #FFC34C;
+  --palette-amber-dark-70: #593B00;
+  --palette-amber-moss-70: #594E3A;
+  --palette-amber-light-70: #FFC759;
+  --palette-amber-dark-80: #664400;
+  --palette-amber-moss-80: #66583D;
+  --palette-amber-light-80: #FFCC66;
+  --palette-amber-dark-90: #724C00;
+  --palette-amber-moss-90: #72613F;
+  --palette-amber-light-90: #FFD072;
+  --palette-amber-dark-100: #7F5500;
+  --palette-amber-moss-100: #7F6A3F;
+  --palette-amber-light-100: #FFD47F;
+  --palette-amber-dark-110: #8C5D00;
+  --palette-amber-moss-110: #8C723F;
+  --palette-amber-light-110: #FFD88C;
+  --palette-amber-dark-120: #996600;
+  --palette-amber-moss-120: #997A3D;
+  --palette-amber-light-120: #FFDD99;
+  --palette-amber-dark-130: #A56E00;
+  --palette-amber-moss-130: #A5813A;
+  --palette-amber-light-130: #FFE1A5;
+  --palette-amber-dark-140: #B27700;
+  --palette-amber-moss-140: #B28835;
+  --palette-amber-light-140: #FFE5B2;
+  --palette-amber-dark-150: #BF7F00;
+  --palette-amber-moss-150: #BF8F2F;
+  --palette-amber-light-150: #FFE9BF;
+  --palette-amber-dark-160: #CC8800;
+  --palette-amber-moss-160: #CC9528;
+  --palette-amber-light-160: #FFEECC;
+  --palette-amber-dark-170: #D89000;
+  --palette-amber-moss-170: #D89B20;
+  --palette-amber-light-170: #FFF2D8;
+  --palette-amber-dark-180: #E59900;
+  --palette-amber-moss-180: #E5A016;
+  --palette-amber-light-180: #FFF6E5;
+  --palette-amber-dark-190: #F2A100;
+  --palette-amber-moss-190: #F2A50C;
+  --palette-amber-light-190: #FFFAF2;
+}
+#pk{--sheet:#fff;--edge:#cbdadf;--a:#0b6267;--pale:#4a6672;--color-warning:var(--palette-amber-light-130);--color-focus-ring:var(--palette-wind-light-100);color:#142f39;line-height:1.5;margin-bottom:28px}
+#pk [hidden]{display:none!important}
+#pk h2,#pk h3,#pk h4,#pk p{margin:0}#pk h2{font-size:20px}#pk h3{font-size:17px}#pk h4{font-size:18px}
+#pk .pSpread{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#pk .pIntro{margin:19px 0 14px}
+#pk p,#pk small,#pk .pFamily .pSpread>span,#pk .pCount{font-size:14px;color:var(--pale);line-height:1.6}
+#pk code{color:inherit;font-size:.91em}
+#pk .pTop,#pk #pBoard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#pk #pBoard{grid-template-columns:repeat(auto-fit,minmax(min(354px,100%),1fr));align-items:start}
+#pk .pTop>section,#pk .pRules,#pk .pFamily{padding:16px 18px;border-radius:10px;background:var(--sheet);border:1px solid var(--edge);margin:0}
+#pk .pProposed{--color-warning:var(--palette-amber-light-130)}
+#pk .pBadge{font-size:13px;color:#754700;background:#fff1cc;padding:2px 9px;border-radius:4px}
+#pk #pSwatches,#pk .pOuter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 9px}
+#pk #pSwatches>div{padding:12px 14px;min-height:89px;color:var(--palette-void-dark);border-radius:6px;display:grid;align-content:space-between;gap:5px}
+#pk .pBase{background:var(--palette-amber-origin)}
+#pk .pLight{background:var(--palette-amber-light-130)}
+#pk #pSwatches>div>div{display:flex;align-items:center;justify-content:space-between;gap:2px 7px;flex-wrap:wrap}
+#pk #pSwatches strong{font-size:16px}#pk #pSwatches b{font:600 16px/1.5 monospace}#pk #pSwatches span{font-size:14px}
+#pk .pWarning{display:flex;align-items:center;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;padding:9px 14px;border-radius:6px;background:var(--palette-void-30);color:var(--color-warning);margin-bottom:9px;min-height:50px}
+#pk .pWarning span{font-size:13px;color:var(--palette-void-180)}
+#pk .pWarning strong{font-weight:500}
+#pk .pOuter>div{border-radius:6px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:8px 2px;min-height:148px}
+#pk .pStone{background:var(--palette-void-30);color:var(--palette-void-180)}
+#pk .pSky{--color-focus-ring:var(--palette-wind-dark-50);background:var(--palette-sky-origin);color:var(--palette-sky-dark-30)}
+#pk .pOuter b{outline:3px solid var(--color-focus-ring);outline-offset:3px;margin:15px 0 13px;padding:3px 9px;font-size:16px}
+#pk .pOuter span,#pk .pOuter strong{font-size:14px}
+#pk .pOuter small{color:inherit;font-size:13px;margin:0}
+#pk .pRules{margin-top:12px;padding:0}
+#pk .pRules summary{cursor:pointer;color:var(--a);font-weight:600;min-height:44px;padding:10px 15px;font-size:15px;display:list-item;border:none}
+#pk .pRules>p{padding:0 16px 12px}
+#pk .pUses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;padding:0 16px 14px}
+#pk .pUses>div>div{background:var(--palette-void-30);display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;padding:12px 5px;margin:6px 0;border-radius:6px;min-height:72px}
+#pk .pUses b{font-weight:600;padding:9px;border:1px solid currentColor}
+#pk .pPrimary b:first-child{background:var(--palette-sky-dark-110);color:var(--palette-void-light);border-color:var(--palette-sky-light-50)}
+#pk .pPrimary b+b{color:var(--palette-sky-light-100)}
+#pk .pUses .pLink b{border:none;color:var(--palette-flow-dark-150);text-decoration:underline;text-underline-offset:4px}
+#pk .pUses .pLink b+b{background:var(--palette-void-50);color:var(--palette-flow-light-50)}
+#pk .pSub b{color:var(--palette-void-170)}#pk .pSub b+b{color:var(--palette-void-190);text-decoration:underline;text-underline-offset:4px}
+#pk .pDestruct b{color:var(--palette-flame-light-120)}
+#pk .pDestruct b:first-child{background:var(--palette-flame-dark-140);color:var(--palette-void-light);border-color:var(--palette-flame-light-120)}
+#pk .pTools{display:flex;gap:10px;margin:10px 0 0;padding:8px 0;position:sticky;top:0;background:#f2f5f6;z-index:2}
+#pk .pTools>*{font:inherit;border:1px solid #8ca8b4;background:white;padding:8px 10px;border-radius:6px;min-width:0;min-height:44px;color:#17333b;margin:0}
+#pk .pTools select{width:min(40%,192px)}#pk .pTools input{flex:1}
+#pk .pTools button{color:var(--a);flex:none}
+#pk .pCount{margin:2px 0 10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px}
+#pk .pFamily{padding:14px}
+#pk .pGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px}
+#pk .pGrid>b{text-align:center;font-size:14px;color:#374e59}
+#pk .pSq{border-radius:4px;min-height:43px;display:flex;justify-content:space-between;align-items:center;gap:2px;padding:5px 7px;flex-wrap:wrap;box-shadow:inset 0 0 0 1px #19333614;line-height:1.47}
+#pk .pSq span{font-size:13px}#pk .pSq b{font:600 13px/1.4 monospace}
+#pk .pOrigin{margin:9px 0;min-height:58px;padding:10px 14px}
+#pk .pOrigin span,#pk .pOrigin b{font-weight:650;font-size:16px}
+#pk .pCompact .pGrid{grid-template-columns:repeat(auto-fit,minmax(min(142px,100%),1fr))}
+#pk .pCompact .pGrid>b,#pk .pCompact .pGrid span{display:none}
+#pk .pCompact .pGrid .pSq::before{content:attr(data-color);font-size:13px}
+#pk .pNote,#pk .pFiles{margin-top:12px}
+#pk .pFiles>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#pk .pFiles button{background:white;border:1px solid var(--a);color:var(--a);font-size:14px}
+@media(max-width:795px){
+#pk .pTop{grid-template-columns:1fr;gap:10px}
+#pk .pIntro{margin:12px 0}
+#pk .pIntro h2{font-size:17px}#pk .pIntro p{font-size:13px}
+#pk .pTop>section,#pk .pFamily{padding:12px}
+#pk #pSwatches>div{min-height:76px;padding:9px}
+#pk .pWarning{min-height:44px;padding:8px}
+#pk .pTools{gap:5px}
+#pk .pTools>*{padding:6px}
+#pk .pFamily .pSq:not(.pOrigin){justify-content:space-around}
+}
+@media(max-width:460px){
+#pk .pIntro{gap:0 7px}#pk .pIntro h2{font-size:16px}#pk .pIntro p{font-size:12px}
+#pk h3{font-size:16px}
+#pk #pSwatches strong{font-size:14px}#pk #pSwatches b{font-size:15px}
+#pk #pSwatches span,#pk .pOuter small,#pk .pCount{font-size:12px}
+#pk #pSwatches,#pk .pOuter{margin-top:9px;gap:6px}
+#pk .pOuter b{margin:12px 0}
+#pk .pOuter>div{min-height:131px}
+#pk .pTools select{font-size:14px}
+#pk .pTools input::placeholder{font-size:13px}
+#pk .pGrid .pSq{padding:5px 3px}
+#pk .pGrid .pSq b,#pk .pGrid .pSq span{font-size:12px}
+#pk .pWarning{font-size:14px}
+#pk .pWarning span{font-size:12px}
+}
+@media(forced-colors:active){#pk .pOuter,#pk #pSwatches,#pk .pWarning,#pk .pSq,#pk .pUses{forced-color-adjust:none}}
+#tabs{gap:clamp(12px,2.1vw,32px)}
+@media(max-width:1020px){#tabs{gap:10px}#tabs button{gap:4px;font-size:14px}#compareActions button{padding-inline:8px}}
+@media(min-width:769px) and (max-width:950px){#tabs b{display:none}}
+@media(max-width:610px){#tabs{gap:3px}#tabs button{display:flex;flex-direction:column;gap:2px;font-size:13px;min-height:57px}#tabs b{line-height:1.3}}
+@media(max-width:359px){#tabs button{font-size:12px}}
 </style></head>
 <body>
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><symbol id="bi-arrow-up" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/></symbol><symbol id="bi-book" viewBox="0 0 16 16"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/></symbol><symbol id="bi-chevron-left" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/></symbol><symbol id="bi-chevron-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></symbol><symbol id="bi-circle-half" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16"/></symbol><symbol id="bi-copy" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/></symbol><symbol id="bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
@@ -369,13 +890,55 @@ body button:enabled:hover,a:hover{text-decoration:underline;text-underline-offse
 <button id="helpOpen" aria-haspopup="dialog"><svg class="bi" aria-hidden="true"><use href="#bi-info-circle"/></svg>見方</button>
 </div></header>
 <div class="bar"><div class="wrap spread">
-<div id="tabs" role="group" aria-label="定義元"></div>
+<div id="tabs" role="group" aria-label="定義元"><button id="paletteTab" data-source="palette">パレット <b>369</b></button></div>
 <div class="row" id="compareActions">
 <button id="compareOpen" aria-haspopup="dialog"><svg class="bi" aria-hidden="true"><use href="#bi-layout-split"/></svg>背景別に比較</button>
 <button id="stateOpen" aria-haspopup="dialog"><svg class="bi" aria-hidden="true"><use href="#bi-circle-half"/></svg>状態と操作</button>
 </div>
 </div></div>
-<main class="wrap">
+<main class="wrap"><section id="pk" aria-label="パレットと同じ色相での表示例">
+<div class="pIntro pSpread"><h2>カラーパレット</h2><p>既存 369 項目　＋　候補 58 項目</p></div>
+<div class="pTop">
+<section class="pProposed">
+<div class="pSpread"><h3>警告色の追加候補</h3><span class="pBadge">未採用</span></div>
+<div id="pSwatches">
+<div class="pBase"><div><strong>amber.origin</strong><b>#FFAA00</b></div><span>基本色　H 40°</span></div>
+<div class="pLight"><div><strong>amber.light.130</strong><b>#FFE1A5</b></div><span>暗い面の警告文字</span></div>
+</div>
+<div class="pWarning"><strong>同じ綴りの単語があります。</strong><span>11.94 : 1</span></div>
+<p>現行の警告文字 #FFE2A9 の色相は約39.8°。40°を基本に、暗い下地で読みやすい明るさを選んだ例です。</p>
+</section>
+<section class="pPair">
+<h3>フォーカスの色相をそろえる</h3>
+<div class="pOuter">
+<div class="pStone"><span>コンテンツ面</span><b>設定項目</b><strong>wind.light.100</strong><small>#E9FF7F　13.75 : 1</small></div>
+<div class="pSky"><span>ヘッダー</span><b>設定集</b><strong>wind.dark.50</strong><small>#353F00　5.31 : 1</small></div>
+</div>
+<p>外側の輪郭はどちらも <code>--color-focus-ring</code>。下地に合わせて同じ wind 系の明暗を切り替えます。比率は輪郭と下地の比較です。</p>
+</section>
+</div>
+<details class="pRules"><summary>ほかの役割と階調の作り方</summary>
+<p>役割ごとの配色案です。現行の定義は「現行 CSS」で確認できます。</p>
+<div class="pUses">
+<div><strong>主操作　sky</strong><div class="pPrimary"><b>保存</b><b>公開する</b></div><small>塗り dark.110 ／ 枠と文字 light.100</small></div>
+<div><strong>リンク　flow</strong><div class="pLink"><b>訪問済み</b><b>訪問済み</b></div><small>石板 dark.150 ／ 一覧・見出し light.50</small></div>
+<div><strong>補助操作　void</strong><div class="pSub"><b>戻る</b><b>戻る</b></div><small>通常 170 ／ ホバー 190</small></div>
+<div><strong>削除　flame</strong><div class="pDestruct"><b>削除する</b><b>削除</b></div><small>塗り dark.140 ／ 枠と文字 light.120</small></div>
+</div>
+<p>色の名前は系統・種類・段階の順です。各有彩色は基本色と dark・moss・light の19段階ずつで58項目。void は黒、19段階のグレー、白の21項目です。</p>
+<p>追加案は HSV の色相を40°に固定。段階を200で割った値を t とすると、彩度・明度は dark が (1, t)、moss が (t, t)、light が (1 − t, 1) です。RGB の各成分は255倍して小数点以下を切り捨てます。既存色には原典の値をそのまま使っています。</p>
+</details>
+<div class="pTools">
+<select id="pFilter" aria-label="色の系統"><option value="">すべての系統</option><option value="sky">sky</option><option value="grass">grass</option><option value="flame">flame</option><option value="wind">wind</option><option value="flow">flow</option><option value="rock">rock</option><option value="void">void</option><option value="amber">amber（候補）</option></select>
+<input type="search" id="pQuery" placeholder="色名・段階・HEX" aria-label="色名・段階・色コードを検索" autocomplete="off" spellcheck="false">
+<button id="pClear" type="button">解除</button>
+</div>
+<div class="pCount"><span id="pFound" role="status">既存 369 ／ 候補 58</span><span>10〜190、10刻み</span></div>
+<div id="pBoard"><section class="pFamily" data-family="sky"><div class="pSpread"><h4>sky</h4><span>58 項目</span></div><div class="pSq pOrigin" title="sky.origin　--palette-sky-origin" data-color="sky.origin" style="background-color:var(--palette-sky-origin);color:var(--palette-void-dark)"><span>sky.origin</span><b>#00BFFF</b></div><div class="pGrid"><b>dark</b><b>moss</b><b>light</b><div class="pSq" title="sky.dark.10　--palette-sky-dark-10" data-color="sky.dark.10" style="background-color:var(--palette-sky-dark-10);color:var(--palette-void-light)"><span>10</span><b>#00090C</b></div><div class="pSq" title="sky.moss.10　--palette-sky-moss-10" data-color="sky.moss.10" style="background-color:var(--palette-sky-moss-10);color:var(--palette-void-light)"><span>10</span><b>#0C0C0C</b></div><div class="pSq" title="sky.light.10　--palette-sky-light-10" data-color="sky.light.10" style="background-color:var(--palette-sky-light-10);color:var(--palette-void-dark)"><span>10</span><b>#0CC2FF</b></div><div class="pSq" title="sky.dark.20　--palette-sky-dark-20" data-color="sky.dark.20" style="background-color:var(--palette-sky-dark-20);color:var(--palette-void-light)"><span>20</span><b>#001319</b></div><div class="pSq" title="sky.moss.20　--palette-sky-moss-20" data-color="sky.moss.20" style="background-color:var(--palette-sky-moss-20);color:var(--palette-void-light)"><span>20</span><b>#161819</b></div><div class="pSq" title="sky.light.20　--palette-sky-light-20" data-color="sky.light.20" style="background-color:var(--palette-sky-light-20);color:var(--palette-void-dark)"><span>20</span><b>#19C5FF</b></div><div class="pSq" title="sky.dark.30　--palette-sky-dark-30" data-color="sky.dark.30" style="background-color:var(--palette-sky-dark-30);color:var(--palette-void-light)"><span>30</span><b>#001C26</b></div><div class="pSq" title="sky.moss.30　--palette-sky-moss-30" data-color="sky.moss.30" style="background-color:var(--palette-sky-moss-30);color:var(--palette-void-light)"><span>30</span><b>#202426</b></div><div class="pSq" title="sky.light.30　--palette-sky-light-30" data-color="sky.light.30" style="background-color:var(--palette-sky-light-30);color:var(--palette-void-dark)"><span>30</span><b>#26C8FF</b></div><div class="pSq" title="sky.dark.40　--palette-sky-dark-40" data-color="sky.dark.40" style="background-color:var(--palette-sky-dark-40);color:var(--palette-void-light)"><span>40</span><b>#002633</b></div><div class="pSq" title="sky.moss.40　--palette-sky-moss-40" data-color="sky.moss.40" style="background-color:var(--palette-sky-moss-40);color:var(--palette-void-light)"><span>40</span><b>#283033</b></div><div class="pSq" title="sky.light.40　--palette-sky-light-40" data-color="sky.light.40" style="background-color:var(--palette-sky-light-40);color:var(--palette-void-dark)"><span>40</span><b>#32CCFF</b></div><div class="pSq" title="sky.dark.50　--palette-sky-dark-50" data-color="sky.dark.50" style="background-color:var(--palette-sky-dark-50);color:var(--palette-void-light)"><span>50</span><b>#002F3F</b></div><div class="pSq" title="sky.moss.50　--palette-sky-moss-50" data-color="sky.moss.50" style="background-color:var(--palette-sky-moss-50);color:var(--palette-void-light)"><span>50</span><b>#2F3B3F</b></div><div class="pSq" title="sky.light.50　--palette-sky-light-50" data-color="sky.light.50" style="background-color:var(--palette-sky-light-50);color:var(--palette-void-dark)"><span>50</span><b>#3FCFFF</b></div><div class="pSq" title="sky.dark.60　--palette-sky-dark-60" data-color="sky.dark.60" style="background-color:var(--palette-sky-dark-60);color:var(--palette-void-light)"><span>60</span><b>#00394C</b></div><div class="pSq" title="sky.moss.60　--palette-sky-moss-60" data-color="sky.moss.60" style="background-color:var(--palette-sky-moss-60);color:var(--palette-void-light)"><span>60</span><b>#35464C</b></div><div class="pSq" title="sky.light.60　--palette-sky-light-60" data-color="sky.light.60" style="background-color:var(--palette-sky-light-60);color:var(--palette-void-dark)"><span>60</span><b>#4CD2FF</b></div><div class="pSq" title="sky.dark.70　--palette-sky-dark-70" data-color="sky.dark.70" style="background-color:var(--palette-sky-dark-70);color:var(--palette-void-light)"><span>70</span><b>#004259</b></div><div class="pSq" title="sky.moss.70　--palette-sky-moss-70" data-color="sky.moss.70" style="background-color:var(--palette-sky-moss-70);color:var(--palette-void-light)"><span>70</span><b>#3A5159</b></div><div class="pSq" title="sky.light.70　--palette-sky-light-70" data-color="sky.light.70" style="background-color:var(--palette-sky-light-70);color:var(--palette-void-dark)"><span>70</span><b>#59D5FF</b></div><div class="pSq" title="sky.dark.80　--palette-sky-dark-80" data-color="sky.dark.80" style="background-color:var(--palette-sky-dark-80);color:var(--palette-void-light)"><span>80</span><b>#004C66</b></div><div class="pSq" title="sky.moss.80　--palette-sky-moss-80" data-color="sky.moss.80" style="background-color:var(--palette-sky-moss-80);color:var(--palette-void-light)"><span>80</span><b>#3D5B66</b></div><div class="pSq" title="sky.light.80　--palette-sky-light-80" data-color="sky.light.80" style="background-color:var(--palette-sky-light-80);color:var(--palette-void-dark)"><span>80</span><b>#66D8FF</b></div><div class="pSq" title="sky.dark.90　--palette-sky-dark-90" data-color="sky.dark.90" style="background-color:var(--palette-sky-dark-90);color:var(--palette-void-light)"><span>90</span><b>#005672</b></div><div class="pSq" title="sky.moss.90　--palette-sky-moss-90" data-color="sky.moss.90" style="background-color:var(--palette-sky-moss-90);color:var(--palette-void-light)"><span>90</span><b>#3F6572</b></div><div class="pSq" title="sky.light.90　--palette-sky-light-90" data-color="sky.light.90" style="background-color:var(--palette-sky-light-90);color:var(--palette-void-dark)"><span>90</span><b>#72DBFF</b></div><div class="pSq" title="sky.dark.100　--palette-sky-dark-100" data-color="sky.dark.100" style="background-color:var(--palette-sky-dark-100);color:var(--palette-void-light)"><span>100</span><b>#005F7F</b></div><div class="pSq" title="sky.moss.100　--palette-sky-moss-100" data-color="sky.moss.100" style="background-color:var(--palette-sky-moss-100);color:var(--palette-void-light)"><span>100</span><b>#3F6F7F</b></div><div class="pSq" title="sky.light.100　--palette-sky-light-100" data-color="sky.light.100" style="background-color:var(--palette-sky-light-100);color:var(--palette-void-dark)"><span>100</span><b>#7FDFFF</b></div><div class="pSq" title="sky.dark.110　--palette-sky-dark-110" data-color="sky.dark.110" style="background-color:var(--palette-sky-dark-110);color:var(--palette-void-light)"><span>110</span><b>#00698C</b></div><div class="pSq" title="sky.moss.110　--palette-sky-moss-110" data-color="sky.moss.110" style="background-color:var(--palette-sky-moss-110);color:var(--palette-void-light)"><span>110</span><b>#3F788C</b></div><div class="pSq" title="sky.light.110　--palette-sky-light-110" data-color="sky.light.110" style="background-color:var(--palette-sky-light-110);color:var(--palette-void-dark)"><span>110</span><b>#8CE2FF</b></div><div class="pSq" title="sky.dark.120　--palette-sky-dark-120" data-color="sky.dark.120" style="background-color:var(--palette-sky-dark-120);color:var(--palette-void-light)"><span>120</span><b>#007299</b></div><div class="pSq" title="sky.moss.120　--palette-sky-moss-120" data-color="sky.moss.120" style="background-color:var(--palette-sky-moss-120);color:var(--palette-void-dark)"><span>120</span><b>#3D8299</b></div><div class="pSq" title="sky.light.120　--palette-sky-light-120" data-color="sky.light.120" style="background-color:var(--palette-sky-light-120);color:var(--palette-void-dark)"><span>120</span><b>#99E5FF</b></div><div class="pSq" title="sky.dark.130　--palette-sky-dark-130" data-color="sky.dark.130" style="background-color:var(--palette-sky-dark-130);color:var(--palette-void-light)"><span>130</span><b>#007CA5</b></div><div class="pSq" title="sky.moss.130　--palette-sky-moss-130" data-color="sky.moss.130" style="background-color:var(--palette-sky-moss-130);color:var(--palette-void-dark)"><span>130</span><b>#3A8AA5</b></div><div class="pSq" title="sky.light.130　--palette-sky-light-130" data-color="sky.light.130" style="background-color:var(--palette-sky-light-130);color:var(--palette-void-dark)"><span>130</span><b>#A5E8FF</b></div><div class="pSq" title="sky.dark.140　--palette-sky-dark-140" data-color="sky.dark.140" style="background-color:var(--palette-sky-dark-140);color:var(--palette-void-dark)"><span>140</span><b>#0085B2</b></div><div class="pSq" title="sky.moss.140　--palette-sky-moss-140" data-color="sky.moss.140" style="background-color:var(--palette-sky-moss-140);color:var(--palette-void-dark)"><span>140</span><b>#3593B2</b></div><div class="pSq" title="sky.light.140　--palette-sky-light-140" data-color="sky.light.140" style="background-color:var(--palette-sky-light-140);color:var(--palette-void-dark)"><span>140</span><b>#B2EBFF</b></div><div class="pSq" title="sky.dark.150　--palette-sky-dark-150" data-color="sky.dark.150" style="background-color:var(--palette-sky-dark-150);color:var(--palette-void-dark)"><span>150</span><b>#008FBF</b></div><div class="pSq" title="sky.moss.150　--palette-sky-moss-150" data-color="sky.moss.150" style="background-color:var(--palette-sky-moss-150);color:var(--palette-void-dark)"><span>150</span><b>#2F9BBF</b></div><div class="pSq" title="sky.light.150　--palette-sky-light-150" data-color="sky.light.150" style="background-color:var(--palette-sky-light-150);color:var(--palette-void-dark)"><span>150</span><b>#BFEFFF</b></div><div class="pSq" title="sky.dark.160　--palette-sky-dark-160" data-color="sky.dark.160" style="background-color:var(--palette-sky-dark-160);color:var(--palette-void-dark)"><span>160</span><b>#0099CC</b></div><div class="pSq" title="sky.moss.160　--palette-sky-moss-160" data-color="sky.moss.160" style="background-color:var(--palette-sky-moss-160);color:var(--palette-void-dark)"><span>160</span><b>#28A3CC</b></div><div class="pSq" title="sky.light.160　--palette-sky-light-160" data-color="sky.light.160" style="background-color:var(--palette-sky-light-160);color:var(--palette-void-dark)"><span>160</span><b>#CCF2FF</b></div><div class="pSq" title="sky.dark.170　--palette-sky-dark-170" data-color="sky.dark.170" style="background-color:var(--palette-sky-dark-170);color:var(--palette-void-dark)"><span>170</span><b>#00A2D8</b></div><div class="pSq" title="sky.moss.170　--palette-sky-moss-170" data-color="sky.moss.170" style="background-color:var(--palette-sky-moss-170);color:var(--palette-void-dark)"><span>170</span><b>#20AAD8</b></div><div class="pSq" title="sky.light.170　--palette-sky-light-170" data-color="sky.light.170" style="background-color:var(--palette-sky-light-170);color:var(--palette-void-dark)"><span>170</span><b>#D8F5FF</b></div><div class="pSq" title="sky.dark.180　--palette-sky-dark-180" data-color="sky.dark.180" style="background-color:var(--palette-sky-dark-180);color:var(--palette-void-dark)"><span>180</span><b>#00ACE5</b></div><div class="pSq" title="sky.moss.180　--palette-sky-moss-180" data-color="sky.moss.180" style="background-color:var(--palette-sky-moss-180);color:var(--palette-void-dark)"><span>180</span><b>#16B1E5</b></div><div class="pSq" title="sky.light.180　--palette-sky-light-180" data-color="sky.light.180" style="background-color:var(--palette-sky-light-180);color:var(--palette-void-dark)"><span>180</span><b>#E5F8FF</b></div><div class="pSq" title="sky.dark.190　--palette-sky-dark-190" data-color="sky.dark.190" style="background-color:var(--palette-sky-dark-190);color:var(--palette-void-dark)"><span>190</span><b>#00B5F2</b></div><div class="pSq" title="sky.moss.190　--palette-sky-moss-190" data-color="sky.moss.190" style="background-color:var(--palette-sky-moss-190);color:var(--palette-void-dark)"><span>190</span><b>#0CB8F2</b></div><div class="pSq" title="sky.light.190　--palette-sky-light-190" data-color="sky.light.190" style="background-color:var(--palette-sky-light-190);color:var(--palette-void-dark)"><span>190</span><b>#F2FBFF</b></div></div></section><section class="pFamily" data-family="grass"><div class="pSpread"><h4>grass</h4><span>58 項目</span></div><div class="pSq pOrigin" title="grass.origin　--palette-grass-origin" data-color="grass.origin" style="background-color:var(--palette-grass-origin);color:var(--palette-void-dark)"><span>grass.origin</span><b>#00FF55</b></div><div class="pGrid"><b>dark</b><b>moss</b><b>light</b><div class="pSq" title="grass.dark.10　--palette-grass-dark-10" data-color="grass.dark.10" style="background-color:var(--palette-grass-dark-10);color:var(--palette-void-light)"><span>10</span><b>#000C04</b></div><div class="pSq" title="grass.moss.10　--palette-grass-moss-10" data-color="grass.moss.10" style="background-color:var(--palette-grass-moss-10);color:var(--palette-void-light)"><span>10</span><b>#0C0C0C</b></div><div class="pSq" title="grass.light.10　--palette-grass-light-10" data-color="grass.light.10" style="background-color:var(--palette-grass-light-10);color:var(--palette-void-dark)"><span>10</span><b>#0CFF5D</b></div><div class="pSq" title="grass.dark.20　--palette-grass-dark-20" data-color="grass.dark.20" style="background-color:var(--palette-grass-dark-20);color:var(--palette-void-light)"><span>20</span><b>#001908</b></div><div class="pSq" title="grass.moss.20　--palette-grass-moss-20" data-color="grass.moss.20" style="background-color:var(--palette-grass-moss-20);color:var(--palette-void-light)"><span>20</span><b>#161917</b></div><div class="pSq" title="grass.light.20　--palette-grass-light-20" data-color="grass.light.20" style="background-color:var(--palette-grass-light-20);color:var(--palette-void-dark)"><span>20</span><b>#19FF66</b></div><div class="pSq" title="grass.dark.30　--palette-grass-dark-30" data-color="grass.dark.30" style="background-color:var(--palette-grass-dark-30);color:var(--palette-void-light)"><span>30</span><b>#00260C</b></div><div class="pSq" title="grass.moss.30　--palette-grass-moss-30" data-color="grass.moss.30" style="background-color:var(--palette-grass-moss-30);color:var(--palette-void-light)"><span>30</span><b>#202622</b></div><div class="pSq" title="grass.light.30　--palette-grass-light-30" data-color="grass.light.30" style="background-color:var(--palette-grass-light-30);color:var(--palette-void-dark)"><span>30</span><b>#26FF6E</b></div><div class="pSq" title="grass.dark.40　--palette-grass-dark-40" data-color="grass.dark.40" style="background-color:var(--palette-grass-dark-40);color:var(--palette-void-light)"><span>40</span><b>#003311</b></div><div class="pSq" title="grass.moss.40　--palette-grass-moss-40" data-color="grass.moss.40" style="background-color:var(--palette-grass-moss-40);color:var(--palette-void-light)"><span>40</span><b>#28332C</b></div><div class="pSq" title="grass.light.40　--palette-grass-light-40" data-color="grass.light.40" style="background-color:var(--palette-grass-light-40);color:var(--palette-void-dark)"><span>40</span><b>#32FF77</b></div><div class="pSq" title="grass.dark.50　--palette-grass-dark-50" data-color="grass.dark.50" style="background-color:var(--palette-grass-dark-50);color:var(--palette-void-light)"><span>50</span><b>#003F15</b></div><div class="pSq" title="grass.moss.50　--palette-grass-moss-50" data-color="grass.moss.50" style="background-color:var(--palette-grass-moss-50);color:var(--palette-void-light)"><span>50</span><b>#2F3F35</b></div><div class="pSq" title="grass.light.50　--palette-grass-light-50" data-color="grass.light.50" style="background-color:var(--palette-grass-light-50);color:var(--palette-void-dark)"><span>50</span><b>#3FFF7F</b></div><div class="pSq" title="grass.dark.60　--palette-grass-dark-60" data-color="grass.dark.60" style="background-color:var(--palette-grass-dark-60);color:var(--palette-void-light)"><span>60</span><b>#004C19</b></div><div class="pSq" title="grass.moss.60　--palette-grass-moss-60" data-color="grass.moss.60" style="background-color:var(--palette-grass-moss-60);color:var(--palette-void-light)"><span>60</span><b>#354C3D</b></div><div class="pSq" title="grass.light.60　--palette-grass-light-60" data-color="grass.light.60" style="background-color:var(--palette-grass-light-60);color:var(--palette-void-dark)"><span>60</span><b>#4CFF88</b></div><div class="pSq" title="grass.dark.70　--palette-grass-dark-70" data-color="grass.dark.70" style="background-color:var(--palette-grass-dark-70);color:var(--palette-void-light)"><span>70</span><b>#00591D</b></div><div class="pSq" title="grass.moss.70　--palette-grass-moss-70" data-color="grass.moss.70" style="background-color:var(--palette-grass-moss-70);color:var(--palette-void-light)"><span>70</span><b>#3A5944</b></div><div class="pSq" title="grass.light.70　--palette-grass-light-70" data-color="grass.light.70" style="background-color:var(--palette-grass-light-70);color:var(--palette-void-dark)"><span>70</span><b>#59FF90</b></div><div class="pSq" title="grass.dark.80　--palette-grass-dark-80" data-color="grass.dark.80" style="background-color:var(--palette-grass-dark-80);color:var(--palette-void-light)"><span>80</span><b>#006622</b></div><div class="pSq" title="grass.moss.80　--palette-grass-moss-80" data-color="grass.moss.80" style="background-color:var(--palette-grass-moss-80);color:var(--palette-void-light)"><span>80</span><b>#3D664A</b></div><div class="pSq" title="grass.light.80　--palette-grass-light-80" data-color="grass.light.80" style="background-color:var(--palette-grass-light-80);color:var(--palette-void-dark)"><span>80</span><b>#66FF99</b></div><div class="pSq" title="grass.dark.90　--palette-grass-dark-90" data-color="grass.dark.90" style="background-color:var(--palette-grass-dark-90);color:var(--palette-void-light)"><span>90</span><b>#007226</b></div><div class="pSq" title="grass.moss.90　--palette-grass-moss-90" data-color="grass.moss.90" style="background-color:var(--palette-grass-moss-90);color:var(--palette-void-light)"><span>90</span><b>#3F7250</b></div><div class="pSq" title="grass.light.90　--palette-grass-light-90" data-color="grass.light.90" style="background-color:var(--palette-grass-light-90);color:var(--palette-void-dark)"><span>90</span><b>#72FFA1</b></div><div class="pSq" title="grass.dark.100　--palette-grass-dark-100" data-color="grass.dark.100" style="background-color:var(--palette-grass-dark-100);color:var(--palette-void-light)"><span>100</span><b>#007F2A</b></div><div class="pSq" title="grass.moss.100　--palette-grass-moss-100" data-color="grass.moss.100" style="background-color:var(--palette-grass-moss-100);color:var(--palette-void-light)"><span>100</span><b>#3F7F55</b></div><div class="pSq" title="grass.light.100　--palette-grass-light-100" data-color="grass.light.100" style="background-color:var(--palette-grass-light-100);color:var(--palette-void-dark)"><span>100</span><b>#7FFFAA</b></div><div class="pSq" title="grass.dark.110　--palette-grass-dark-110" data-color="grass.dark.110" style="background-color:var(--palette-grass-dark-110);color:var(--palette-void-dark)"><span>110</span><b>#008C2E</b></div><div class="pSq" title="grass.moss.110　--palette-grass-moss-110" data-color="grass.moss.110" style="background-color:var(--palette-grass-moss-110);color:var(--palette-void-dark)"><span>110</span><b>#3F8C58</b></div><div class="pSq" title="grass.light.110　--palette-grass-light-110" data-color="grass.light.110" style="background-color:var(--palette-grass-light-110);color:var(--palette-void-dark)"><span>110</span><b>#8CFFB2</b></div><div class="pSq" title="grass.dark.120　--palette-grass-dark-120" data-color="grass.dark.120" style="background-color:var(--palette-grass-dark-120);color:var(--palette-void-dark)"><span>120</span><b>#009933</b></div><div class="pSq" title="grass.moss.120　--palette-grass-moss-120" data-color="grass.moss.120" style="background-color:var(--palette-grass-moss-120);color:var(--palette-void-dark)"><span>120</span><b>#3D995B</b></div><div class="pSq" title="grass.light.120　--palette-grass-light-120" data-color="grass.light.120" style="background-color:var(--palette-grass-light-120);color:var(--palette-void-dark)"><span>120</span><b>#99FFBB</b></div><div class="pSq" title="grass.dark.130　--palette-grass-dark-130" data-color="grass.dark.130" style="background-color:var(--palette-grass-dark-130);color:var(--palette-void-dark)"><span>130</span><b>#00A537</b></div><div class="pSq" title="grass.moss.130　--palette-grass-moss-130" data-color="grass.moss.130" style="background-color:var(--palette-grass-moss-130);color:var(--palette-void-dark)"><span>130</span><b>#3AA55D</b></div><div class="pSq" title="grass.light.130　--palette-grass-light-130" data-color="grass.light.130" style="background-color:var(--palette-grass-light-130);color:var(--palette-void-dark)"><span>130</span><b>#A5FFC3</b></div><div class="pSq" title="grass.dark.140　--palette-grass-dark-140" data-color="grass.dark.140" style="background-color:var(--palette-grass-dark-140);color:var(--palette-void-dark)"><span>140</span><b>#00B23B</b></div><div class="pSq" title="grass.moss.140　--palette-grass-moss-140" data-color="grass.moss.140" style="background-color:var(--palette-grass-moss-140);color:var(--palette-void-dark)"><span>140</span><b>#35B25F</b></div><div class="pSq" title="grass.light.140　--palette-grass-light-140" data-color="grass.light.140" style="background-color:var(--palette-grass-light-140);color:var(--palette-void-dark)"><span>140</span><b>#B2FFCC</b></div><div class="pSq" title="grass.dark.150　--palette-grass-dark-150" data-color="grass.dark.150" style="background-color:var(--palette-grass-dark-150);color:var(--palette-void-dark)"><span>150</span><b>#00BF3F</b></div><div class="pSq" title="grass.moss.150　--palette-grass-moss-150" data-color="grass.moss.150" style="background-color:var(--palette-grass-moss-150);color:var(--palette-void-dark)"><span>150</span><b>#2FBF5F</b></div><div class="pSq" title="grass.light.150　--palette-grass-light-150" data-color="grass.light.150" style="background-color:var(--palette-grass-light-150);color:var(--palette-void-dark)"><span>150</span><b>#BFFFD4</b></div><div class="pSq" title="grass.dark.160　--palette-grass-dark-160" data-color="grass.dark.160" style="background-color:var(--palette-grass-dark-160);color:var(--palette-void-dark)"><span>160</span><b>#00CC44</b></div><div class="pSq" title="grass.moss.160　--palette-grass-moss-160" data-color="grass.moss.160" style="background-color:var(--palette-grass-moss-160);color:var(--palette-void-dark)"><span>160</span><b>#28CC5F</b></div><div class="pSq" title="grass.light.160　--palette-grass-light-160" data-color="grass.light.160" style="background-color:var(--palette-grass-light-160);color:var(--palette-void-dark)"><span>160</span><b>#CCFFDD</b></div><div class="pSq" title="grass.dark.170　--palette-grass-dark-170" data-color="grass.dark.170" style="background-color:var(--palette-grass-dark-170);color:var(--palette-void-dark)"><span>170</span><b>#00D848</b></div><div class="pSq" title="grass.moss.170　--palette-grass-moss-170" data-color="grass.moss.170" style="background-color:var(--palette-grass-moss-170);color:var(--palette-void-dark)"><span>170</span><b>#20D85D</b></div><div class="pSq" title="grass.light.170　--palette-grass-light-170" data-color="grass.light.170" style="background-color:var(--palette-grass-light-170);color:var(--palette-void-dark)"><span>170</span><b>#D8FFE5</b></div><div class="pSq" title="grass.dark.180　--palette-grass-dark-180" data-color="grass.dark.180" style="background-color:var(--palette-grass-dark-180);color:var(--palette-void-dark)"><span>180</span><b>#00E54C</b></div><div class="pSq" title="grass.moss.180　--palette-grass-moss-180" data-color="grass.moss.180" style="background-color:var(--palette-grass-moss-180);color:var(--palette-void-dark)"><span>180</span><b>#16E55B</b></div><div class="pSq" title="grass.light.180　--palette-grass-light-180" data-color="grass.light.180" style="background-color:var(--palette-grass-light-180);color:var(--palette-void-dark)"><span>180</span><b>#E5FFEE</b></div><div class="pSq" title="grass.dark.190　--palette-grass-dark-190" data-color="grass.dark.190" style="background-color:var(--palette-grass-dark-190);color:var(--palette-void-dark)"><span>190</span><b>#00F250</b></div><div class="pSq" title="grass.moss.190　--palette-grass-moss-190" data-color="grass.moss.190" style="background-color:var(--palette-grass-moss-190);color:var(--palette-void-dark)"><span>190</span><b>#0CF258</b></div><div class="pSq" title="grass.light.190　--palette-grass-light-190" data-color="grass.light.190" style="background-color:var(--palette-grass-light-190);color:var(--palette-void-dark)"><span>190</span><b>#F2FFF6</b></div></div></section><section class="pFamily" data-family="flame"><div class="pSpread"><h4>flame</h4><span>58 項目</span></div><div class="pSq pOrigin" title="flame.origin　--palette-flame-origin" data-color="flame.origin" style="background-color:var(--palette-flame-origin);color:var(--palette-void-dark)"><span>flame.origin</span><b>#FF0054</b></div><div class="pGrid"><b>dark</b><b>moss</b><b>light</b><div class="pSq" title="flame.dark.10　--palette-flame-dark-10" data-color="flame.dark.10" style="background-color:var(--palette-flame-dark-10);color:var(--palette-void-light)"><span>10</span><b>#0C0004</b></div><div class="pSq" title="flame.moss.10　--palette-flame-moss-10" data-color="flame.moss.10" style="background-color:var(--palette-flame-moss-10);color:var(--palette-void-light)"><span>10</span><b>#0C0C0C</b></div><div class="pSq" title="flame.light.10　--palette-flame-light-10" data-color="flame.light.10" style="background-color:var(--palette-flame-light-10);color:var(--palette-void-dark)"><span>10</span><b>#FF0C5D</b></div><div class="pSq" title="flame.dark.20　--palette-flame-dark-20" data-color="flame.dark.20" style="background-color:var(--palette-flame-dark-20);color:var(--palette-void-light)"><span>20</span><b>#190008</b></div><div class="pSq" title="flame.moss.20　--palette-flame-moss-20" data-color="flame.moss.20" style="background-color:var(--palette-flame-moss-20);color:var(--palette-void-light)"><span>20</span><b>#191617</b></div><div class="pSq" title="flame.light.20　--palette-flame-light-20" data-color="flame.light.20" style="background-color:var(--palette-flame-light-20);color:var(--palette-void-dark)"><span>20</span><b>#FF1965</b></div><div class="pSq" title="flame.dark.30　--palette-flame-dark-30" data-color="flame.dark.30" style="background-color:var(--palette-flame-dark-30);color:var(--palette-void-light)"><span>30</span><b>#26000C</b></div><div class="pSq" title="flame.moss.30　--palette-flame-moss-30" data-color="flame.moss.30" style="background-color:var(--palette-flame-moss-30);color:var(--palette-void-light)"><span>30</span><b>#262022</b></div><div class="pSq" title="flame.light.30　--palette-flame-light-30" data-color="flame.light.30" style="background-color:var(--palette-flame-light-30);color:var(--palette-void-dark)"><span>30</span><b>#FF266E</b></div><div class="pSq" title="flame.dark.40　--palette-flame-dark-40" data-color="flame.dark.40" style="background-color:var(--palette-flame-dark-40);color:var(--palette-void-light)"><span>40</span><b>#330010</b></div><div class="pSq" title="flame.moss.40　--palette-flame-moss-40" data-color="flame.moss.40" style="background-color:var(--palette-flame-moss-40);color:var(--palette-void-light)"><span>40</span><b>#33282C</b></div><div class="pSq" title="flame.light.40　--palette-flame-light-40" data-color="flame.light.40" style="background-color:var(--palette-flame-light-40);color:var(--palette-void-dark)"><span>40</span><b>#FF3276</b></div><div class="pSq" title="flame.dark.50　--palette-flame-dark-50" data-color="flame.dark.50" style="background-color:var(--palette-flame-dark-50);color:var(--palette-void-light)"><span>50</span><b>#3F0015</b></div><div class="pSq" title="flame.moss.50　--palette-flame-moss-50" data-color="flame.moss.50" style="background-color:var(--palette-flame-moss-50);color:var(--palette-void-light)"><span>50</span><b>#3F2F35</b></div><div class="pSq" title="flame.light.50　--palette-flame-light-50" data-color="flame.light.50" style="background-color:var(--palette-flame-light-50);color:var(--palette-void-dark)"><span>50</span><b>#FF3F7F</b></div><div class="pSq" title="flame.dark.60　--palette-flame-dark-60" data-color="flame.dark.60" style="background-color:var(--palette-flame-dark-60);color:var(--palette-void-light)"><span>60</span><b>#4C0019</b></div><div class="pSq" title="flame.moss.60　--palette-flame-moss-60" data-color="flame.moss.60" style="background-color:var(--palette-flame-moss-60);color:var(--palette-void-light)"><span>60</span><b>#4C353D</b></div><div class="pSq" title="flame.light.60　--palette-flame-light-60" data-color="flame.light.60" style="background-color:var(--palette-flame-light-60);color:var(--palette-void-dark)"><span>60</span><b>#FF4C87</b></div><div class="pSq" title="flame.dark.70　--palette-flame-dark-70" data-color="flame.dark.70" style="background-color:var(--palette-flame-dark-70);color:var(--palette-void-light)"><span>70</span><b>#59001D</b></div><div class="pSq" title="flame.moss.70　--palette-flame-moss-70" data-color="flame.moss.70" style="background-color:var(--palette-flame-moss-70);color:var(--palette-void-light)"><span>70</span><b>#593A44</b></div><div class="pSq" title="flame.light.70　--palette-flame-light-70" data-color="flame.light.70" style="background-color:var(--palette-flame-light-70);color:var(--palette-void-dark)"><span>70</span><b>#FF5990</b></div><div class="pSq" title="flame.dark.80　--palette-flame-dark-80" data-color="flame.dark.80" style="background-color:var(--palette-flame-dark-80);color:var(--palette-void-light)"><span>80</span><b>#660021</b></div><div class="pSq" title="flame.moss.80　--palette-flame-moss-80" data-color="flame.moss.80" style="background-color:var(--palette-flame-moss-80);color:var(--palette-void-light)"><span>80</span><b>#663D4A</b></div><div class="pSq" title="flame.light.80　--palette-flame-light-80" data-color="flame.light.80" style="background-color:var(--palette-flame-light-80);color:var(--palette-void-dark)"><span>80</span><b>#FF6698</b></div><div class="pSq" title="flame.dark.90　--palette-flame-dark-90" data-color="flame.dark.90" style="background-color:var(--palette-flame-dark-90);color:var(--palette-void-light)"><span>90</span><b>#720026</b></div><div class="pSq" title="flame.moss.90　--palette-flame-moss-90" data-color="flame.moss.90" style="background-color:var(--palette-flame-moss-90);color:var(--palette-void-light)"><span>90</span><b>#723F50</b></div><div class="pSq" title="flame.light.90　--palette-flame-light-90" data-color="flame.light.90" style="background-color:var(--palette-flame-light-90);color:var(--palette-void-dark)"><span>90</span><b>#FF72A1</b></div><div class="pSq" title="flame.dark.100　--palette-flame-dark-100" data-color="flame.dark.100" style="background-color:var(--palette-flame-dark-100);color:var(--palette-void-light)"><span>100</span><b>#7F002A</b></div><div class="pSq" title="flame.moss.100　--palette-flame-moss-100" data-color="flame.moss.100" style="background-color:var(--palette-flame-moss-100);color:var(--palette-void-light)"><span>100</span><b>#7F3F54</b></div><div class="pSq" title="flame.light.100　--palette-flame-light-100" data-color="flame.light.100" style="background-color:var(--palette-flame-light-100);color:var(--palette-void-dark)"><span>100</span><b>#FF7FA9</b></div><div class="pSq" title="flame.dark.110　--palette-flame-dark-110" data-color="flame.dark.110" style="background-color:var(--palette-flame-dark-110);color:var(--palette-void-light)"><span>110</span><b>#8C002E</b></div><div class="pSq" title="flame.moss.110　--palette-flame-moss-110" data-color="flame.moss.110" style="background-color:var(--palette-flame-moss-110);color:var(--palette-void-light)"><span>110</span><b>#8C3F58</b></div><div class="pSq" title="flame.light.110　--palette-flame-light-110" data-color="flame.light.110" style="background-color:var(--palette-flame-light-110);color:var(--palette-void-dark)"><span>110</span><b>#FF8CB2</b></div><div class="pSq" title="flame.dark.120　--palette-flame-dark-120" data-color="flame.dark.120" style="background-color:var(--palette-flame-dark-120);color:var(--palette-void-light)"><span>120</span><b>#990032</b></div><div class="pSq" title="flame.moss.120　--palette-flame-moss-120" data-color="flame.moss.120" style="background-color:var(--palette-flame-moss-120);color:var(--palette-void-light)"><span>120</span><b>#993D5B</b></div><div class="pSq" title="flame.light.120　--palette-flame-light-120" data-color="flame.light.120" style="background-color:var(--palette-flame-light-120);color:var(--palette-void-dark)"><span>120</span><b>#FF99BA</b></div><div class="pSq" title="flame.dark.130　--palette-flame-dark-130" data-color="flame.dark.130" style="background-color:var(--palette-flame-dark-130);color:var(--palette-void-light)"><span>130</span><b>#A50037</b></div><div class="pSq" title="flame.moss.130　--palette-flame-moss-130" data-color="flame.moss.130" style="background-color:var(--palette-flame-moss-130);color:var(--palette-void-light)"><span>130</span><b>#A53A5D</b></div><div class="pSq" title="flame.light.130　--palette-flame-light-130" data-color="flame.light.130" style="background-color:var(--palette-flame-light-130);color:var(--palette-void-dark)"><span>130</span><b>#FFA5C3</b></div><div class="pSq" title="flame.dark.140　--palette-flame-dark-140" data-color="flame.dark.140" style="background-color:var(--palette-flame-dark-140);color:var(--palette-void-light)"><span>140</span><b>#B2003B</b></div><div class="pSq" title="flame.moss.140　--palette-flame-moss-140" data-color="flame.moss.140" style="background-color:var(--palette-flame-moss-140);color:var(--palette-void-light)"><span>140</span><b>#B2355F</b></div><div class="pSq" title="flame.light.140　--palette-flame-light-140" data-color="flame.light.140" style="background-color:var(--palette-flame-light-140);color:var(--palette-void-dark)"><span>140</span><b>#FFB2CB</b></div><div class="pSq" title="flame.dark.150　--palette-flame-dark-150" data-color="flame.dark.150" style="background-color:var(--palette-flame-dark-150);color:var(--palette-void-light)"><span>150</span><b>#BF003F</b></div><div class="pSq" title="flame.moss.150　--palette-flame-moss-150" data-color="flame.moss.150" style="background-color:var(--palette-flame-moss-150);color:var(--palette-void-light)"><span>150</span><b>#BF2F5F</b></div><div class="pSq" title="flame.light.150　--palette-flame-light-150" data-color="flame.light.150" style="background-color:var(--palette-flame-light-150);color:var(--palette-void-dark)"><span>150</span><b>#FFBFD4</b></div><div class="pSq" title="flame.dark.160　--palette-flame-dark-160" data-color="flame.dark.160" style="background-color:var(--palette-flame-dark-160);color:var(--palette-void-light)"><span>160</span><b>#CC0043</b></div><div class="pSq" title="flame.moss.160　--palette-flame-moss-160" data-color="flame.moss.160" style="background-color:var(--palette-flame-moss-160);color:var(--palette-void-light)"><span>160</span><b>#CC285F</b></div><div class="pSq" title="flame.light.160　--palette-flame-light-160" data-color="flame.light.160" style="background-color:var(--palette-flame-light-160);color:var(--palette-void-dark)"><span>160</span><b>#FFCCDC</b></div><div class="pSq" title="flame.dark.170　--palette-flame-dark-170" data-color="flame.dark.170" style="background-color:var(--palette-flame-dark-170);color:var(--palette-void-light)"><span>170</span><b>#D80048</b></div><div class="pSq" title="flame.moss.170　--palette-flame-moss-170" data-color="flame.moss.170" style="background-color:var(--palette-flame-moss-170);color:var(--palette-void-light)"><span>170</span><b>#D8205D</b></div><div class="pSq" title="flame.light.170　--palette-flame-light-170" data-color="flame.light.170" style="background-color:var(--palette-flame-light-170);color:var(--palette-void-dark)"><span>170</span><b>#FFD8E5</b></div><div class="pSq" title="flame.dark.180　--palette-flame-dark-180" data-color="flame.dark.180" style="background-color:var(--palette-flame-dark-180);color:var(--palette-void-light)"><span>180</span><b>#E5004C</b></div><div class="pSq" title="flame.moss.180　--palette-flame-moss-180" data-color="flame.moss.180" style="background-color:var(--palette-flame-moss-180);color:var(--palette-void-dark)"><span>180</span><b>#E5165B</b></div><div class="pSq" title="flame.light.180　--palette-flame-light-180" data-color="flame.light.180" style="background-color:var(--palette-flame-light-180);color:var(--palette-void-dark)"><span>180</span><b>#FFE5EE</b></div><div class="pSq" title="flame.dark.190　--palette-flame-dark-190" data-color="flame.dark.190" style="background-color:var(--palette-flame-dark-190);color:var(--palette-void-dark)"><span>190</span><b>#F20050</b></div><div class="pSq" title="flame.moss.190　--palette-flame-moss-190" data-color="flame.moss.190" style="background-color:var(--palette-flame-moss-190);color:var(--palette-void-dark)"><span>190</span><b>#F20C58</b></div><div class="pSq" title="flame.light.190　--palette-flame-light-190" data-color="flame.light.190" style="background-color:var(--palette-flame-light-190);color:var(--palette-void-dark)"><span>190</span><b>#FFF2F6</b></div></div></section><section class="pFamily" data-family="wind"><div class="pSpread"><h4>wind</h4><span>58 項目</span></div><div class="pSq pOrigin" title="wind.origin　--palette-wind-origin" data-color="wind.origin" style="background-color:var(--palette-wind-origin);color:var(--palette-void-dark)"><span>wind.origin</span><b>#D4FF00</b></div><div class="pGrid"><b>dark</b><b>moss</b><b>light</b><div class="pSq" title="wind.dark.10　--palette-wind-dark-10" data-color="wind.dark.10" style="background-color:var(--palette-wind-dark-10);color:var(--palette-void-light)"><span>10</span><b>#0A0C00</b></div><div class="pSq" title="wind.moss.10　--palette-wind-moss-10" data-color="wind.moss.10" style="background-color:var(--palette-wind-moss-10);color:var(--palette-void-light)"><span>10</span><b>#0C0C0C</b></div><div class="pSq" title="wind.light.10　--palette-wind-light-10" data-color="wind.light.10" style="background-color:var(--palette-wind-light-10);color:var(--palette-void-dark)"><span>10</span><b>#D6FF0C</b></div><div class="pSq" title="wind.dark.20　--palette-wind-dark-20" data-color="wind.dark.20" style="background-color:var(--palette-wind-dark-20);color:var(--palette-void-light)"><span>20</span><b>#151900</b></div><div class="pSq" title="wind.moss.20　--palette-wind-moss-20" data-color="wind.moss.20" style="background-color:var(--palette-wind-moss-20);color:var(--palette-void-light)"><span>20</span><b>#191916</b></div><div class="pSq" title="wind.light.20　--palette-wind-light-20" data-color="wind.light.20" style="background-color:var(--palette-wind-light-20);color:var(--palette-void-dark)"><span>20</span><b>#D8FF19</b></div><div class="pSq" title="wind.dark.30　--palette-wind-dark-30" data-color="wind.dark.30" style="background-color:var(--palette-wind-dark-30);color:var(--palette-void-light)"><span>30</span><b>#1F2600</b></div><div class="pSq" title="wind.moss.30　--palette-wind-moss-30" data-color="wind.moss.30" style="background-color:var(--palette-wind-moss-30);color:var(--palette-void-light)"><span>30</span><b>#252620</b></div><div class="pSq" title="wind.light.30　--palette-wind-light-30" data-color="wind.light.30" style="background-color:var(--palette-wind-light-30);color:var(--palette-void-dark)"><span>30</span><b>#D6FF0C</b></div><div class="pSq" title="wind.dark.40　--palette-wind-dark-40" data-color="wind.dark.40" style="background-color:var(--palette-wind-dark-40);color:var(--palette-void-light)"><span>40</span><b>#2A3300</b></div><div class="pSq" title="wind.moss.40　--palette-wind-moss-40" data-color="wind.moss.40" style="background-color:var(--palette-wind-moss-40);color:var(--palette-void-light)"><span>40</span><b>#313328</b></div><div class="pSq" title="wind.light.40　--palette-wind-light-40" data-color="wind.light.40" style="background-color:var(--palette-wind-light-40);color:var(--palette-void-dark)"><span>40</span><b>#DCFF32</b></div><div class="pSq" title="wind.dark.50　--palette-wind-dark-50" data-color="wind.dark.50" style="background-color:var(--palette-wind-dark-50);color:var(--palette-void-light)"><span>50</span><b>#353F00</b></div><div class="pSq" title="wind.moss.50　--palette-wind-moss-50" data-color="wind.moss.50" style="background-color:var(--palette-wind-moss-50);color:var(--palette-void-light)"><span>50</span><b>#3D3F2F</b></div><div class="pSq" title="wind.light.50　--palette-wind-light-50" data-color="wind.light.50" style="background-color:var(--palette-wind-light-50);color:var(--palette-void-dark)"><span>50</span><b>#DFFF3F</b></div><div class="pSq" title="wind.dark.60　--palette-wind-dark-60" data-color="wind.dark.60" style="background-color:var(--palette-wind-dark-60);color:var(--palette-void-light)"><span>60</span><b>#3F4C00</b></div><div class="pSq" title="wind.moss.60　--palette-wind-moss-60" data-color="wind.moss.60" style="background-color:var(--palette-wind-moss-60);color:var(--palette-void-light)"><span>60</span><b>#494C35</b></div><div class="pSq" title="wind.light.60　--palette-wind-light-60" data-color="wind.light.60" style="background-color:var(--palette-wind-light-60);color:var(--palette-void-dark)"><span>60</span><b>#E1FF4C</b></div><div class="pSq" title="wind.dark.70　--palette-wind-dark-70" data-color="wind.dark.70" style="background-color:var(--palette-wind-dark-70);color:var(--palette-void-light)"><span>70</span><b>#4A5900</b></div><div class="pSq" title="wind.moss.70　--palette-wind-moss-70" data-color="wind.moss.70" style="background-color:var(--palette-wind-moss-70);color:var(--palette-void-light)"><span>70</span><b>#54593A</b></div><div class="pSq" title="wind.light.70　--palette-wind-light-70" data-color="wind.light.70" style="background-color:var(--palette-wind-light-70);color:var(--palette-void-dark)"><span>70</span><b>#E3FF59</b></div><div class="pSq" title="wind.dark.80　--palette-wind-dark-80" data-color="wind.dark.80" style="background-color:var(--palette-wind-dark-80);color:var(--palette-void-light)"><span>80</span><b>#556600</b></div><div class="pSq" title="wind.moss.80　--palette-wind-moss-80" data-color="wind.moss.80" style="background-color:var(--palette-wind-moss-80);color:var(--palette-void-light)"><span>80</span><b>#5F663D</b></div><div class="pSq" title="wind.light.80　--palette-wind-light-80" data-color="wind.light.80" style="background-color:var(--palette-wind-light-80);color:var(--palette-void-dark)"><span>80</span><b>#E5FF66</b></div><div class="pSq" title="wind.dark.90　--palette-wind-dark-90" data-color="wind.dark.90" style="background-color:var(--palette-wind-dark-90);color:var(--palette-void-light)"><span>90</span><b>#5F7200</b></div><div class="pSq" title="wind.moss.90　--palette-wind-moss-90" data-color="wind.moss.90" style="background-color:var(--palette-wind-moss-90);color:var(--palette-void-light)"><span>90</span><b>#6A723F</b></div><div class="pSq" title="wind.light.90　--palette-wind-light-90" data-color="wind.light.90" style="background-color:var(--palette-wind-light-90);color:var(--palette-void-dark)"><span>90</span><b>#E7FF72</b></div><div class="pSq" title="wind.dark.100　--palette-wind-dark-100" data-color="wind.dark.100" style="background-color:var(--palette-wind-dark-100);color:var(--palette-void-dark)"><span>100</span><b>#6A7F00</b></div><div class="pSq" title="wind.moss.100　--palette-wind-moss-100" data-color="wind.moss.100" style="background-color:var(--palette-wind-moss-100);color:var(--palette-void-dark)"><span>100</span><b>#747F3F</b></div><div class="pSq" title="wind.light.100　--palette-wind-light-100" data-color="wind.light.100" style="background-color:var(--palette-wind-light-100);color:var(--palette-void-dark)"><span>100</span><b>#E9FF7F</b></div><div class="pSq" title="wind.dark.110　--palette-wind-dark-110" data-color="wind.dark.110" style="background-color:var(--palette-wind-dark-110);color:var(--palette-void-dark)"><span>110</span><b>#748C00</b></div><div class="pSq" title="wind.moss.110　--palette-wind-moss-110" data-color="wind.moss.110" style="background-color:var(--palette-wind-moss-110);color:var(--palette-void-dark)"><span>110</span><b>#7F8C3F</b></div><div class="pSq" title="wind.light.110　--palette-wind-light-110" data-color="wind.light.110" style="background-color:var(--palette-wind-light-110);color:var(--palette-void-dark)"><span>110</span><b>#EBFF8C</b></div><div class="pSq" title="wind.dark.120　--palette-wind-dark-120" data-color="wind.dark.120" style="background-color:var(--palette-wind-dark-120);color:var(--palette-void-dark)"><span>120</span><b>#7F9900</b></div><div class="pSq" title="wind.moss.120　--palette-wind-moss-120" data-color="wind.moss.120" style="background-color:var(--palette-wind-moss-120);color:var(--palette-void-dark)"><span>120</span><b>#89993D</b></div><div class="pSq" title="wind.light.120　--palette-wind-light-120" data-color="wind.light.120" style="background-color:var(--palette-wind-light-120);color:var(--palette-void-dark)"><span>120</span><b>#EEFF99</b></div><div class="pSq" title="wind.dark.130　--palette-wind-dark-130" data-color="wind.dark.130" style="background-color:var(--palette-wind-dark-130);color:var(--palette-void-dark)"><span>130</span><b>#8AA500</b></div><div class="pSq" title="wind.moss.130　--palette-wind-moss-130" data-color="wind.moss.130" style="background-color:var(--palette-wind-moss-130);color:var(--palette-void-dark)"><span>130</span><b>#93A53A</b></div><div class="pSq" title="wind.light.130　--palette-wind-light-130" data-color="wind.light.130" style="background-color:var(--palette-wind-light-130);color:var(--palette-void-dark)"><span>130</span><b>#F0FFA5</b></div><div class="pSq" title="wind.dark.140　--palette-wind-dark-140" data-color="wind.dark.140" style="background-color:var(--palette-wind-dark-140);color:var(--palette-void-dark)"><span>140</span><b>#94B200</b></div><div class="pSq" title="wind.moss.140　--palette-wind-moss-140" data-color="wind.moss.140" style="background-color:var(--palette-wind-moss-140);color:var(--palette-void-dark)"><span>140</span><b>#9DB235</b></div><div class="pSq" title="wind.light.140　--palette-wind-light-140" data-color="wind.light.140" style="background-color:var(--palette-wind-light-140);color:var(--palette-void-dark)"><span>140</span><b>#F2FFB2</b></div><div class="pSq" title="wind.dark.150　--palette-wind-dark-150" data-color="wind.dark.150" style="background-color:var(--palette-wind-dark-150);color:var(--palette-void-dark)"><span>150</span><b>#9FBF00</b></div><div class="pSq" title="wind.moss.150　--palette-wind-moss-150" data-color="wind.moss.150" style="background-color:var(--palette-wind-moss-150);color:var(--palette-void-dark)"><span>150</span><b>#A7BF2F</b></div><div class="pSq" title="wind.light.150　--palette-wind-light-150" data-color="wind.light.150" style="background-color:var(--palette-wind-light-150);color:var(--palette-void-dark)"><span>150</span><b>#F4FFBF</b></div><div class="pSq" title="wind.dark.160　--palette-wind-dark-160" data-color="wind.dark.160" style="background-color:var(--palette-wind-dark-160);color:var(--palette-void-dark)"><span>160</span><b>#AACC00</b></div><div class="pSq" title="wind.moss.160　--palette-wind-moss-160" data-color="wind.moss.160" style="background-color:var(--palette-wind-moss-160);color:var(--palette-void-dark)"><span>160</span><b>#B0CC28</b></div><div class="pSq" title="wind.light.160　--palette-wind-light-160" data-color="wind.light.160" style="background-color:var(--palette-wind-light-160);color:var(--palette-void-dark)"><span>160</span><b>#F6FFCC</b></div><div class="pSq" title="wind.dark.170　--palette-wind-dark-170" data-color="wind.dark.170" style="background-color:var(--palette-wind-dark-170);color:var(--palette-void-dark)"><span>170</span><b>#B4D800</b></div><div class="pSq" title="wind.moss.170　--palette-wind-moss-170" data-color="wind.moss.170" style="background-color:var(--palette-wind-moss-170);color:var(--palette-void-dark)"><span>170</span><b>#BAD820</b></div><div class="pSq" title="wind.light.170　--palette-wind-light-170" data-color="wind.light.170" style="background-color:var(--palette-wind-light-170);color:var(--palette-void-dark)"><span>170</span><b>#F8FFD8</b></div><div class="pSq" title="wind.dark.180　--palette-wind-dark-180" data-color="wind.dark.180" style="background-color:var(--palette-wind-dark-180);color:var(--palette-void-dark)"><span>180</span><b>#BFE500</b></div><div class="pSq" title="wind.moss.180　--palette-wind-moss-180" data-color="wind.moss.180" style="background-color:var(--palette-wind-moss-180);color:var(--palette-void-dark)"><span>180</span><b>#C3E516</b></div><div class="pSq" title="wind.light.180　--palette-wind-light-180" data-color="wind.light.180" style="background-color:var(--palette-wind-light-180);color:var(--palette-void-dark)"><span>180</span><b>#FAFFE5</b></div><div class="pSq" title="wind.dark.190　--palette-wind-dark-190" data-color="wind.dark.190" style="background-color:var(--palette-wind-dark-190);color:var(--palette-void-dark)"><span>190</span><b>#C9F200</b></div><div class="pSq" title="wind.moss.190　--palette-wind-moss-190" data-color="wind.moss.190" style="background-color:var(--palette-wind-moss-190);color:var(--palette-void-dark)"><span>190</span><b>#CBF20C</b></div><div class="pSq" title="wind.light.190　--palette-wind-light-190" data-color="wind.light.190" style="background-color:var(--palette-wind-light-190);color:var(--palette-void-dark)"><span>190</span><b>#FCFFF2</b></div></div><p class="pNote">原典の light.10 と light.30 はいずれも #D6FF0C。両方の名前と値を保持。</p></section><section class="pFamily" data-family="flow"><div class="pSpread"><h4>flow</h4><span>58 項目</span></div><div class="pSq pOrigin" title="flow.origin　--palette-flow-origin" data-color="flow.origin" style="background-color:var(--palette-flow-origin);color:var(--palette-void-dark)"><span>flow.origin</span><b>#00D4FF</b></div><div class="pGrid"><b>dark</b><b>moss</b><b>light</b><div class="pSq" title="flow.dark.10　--palette-flow-dark-10" data-color="flow.dark.10" style="background-color:var(--palette-flow-dark-10);color:var(--palette-void-light)"><span>10</span><b>#000A0C</b></div><div class="pSq" title="flow.moss.10　--palette-flow-moss-10" data-color="flow.moss.10" style="background-color:var(--palette-flow-moss-10);color:var(--palette-void-light)"><span>10</span><b>#0C0C0C</b></div><div class="pSq" title="flow.light.10　--palette-flow-light-10" data-color="flow.light.10" style="background-color:var(--palette-flow-light-10);color:var(--palette-void-dark)"><span>10</span><b>#0CD6FF</b></div><div class="pSq" title="flow.dark.20　--palette-flow-dark-20" data-color="flow.dark.20" style="background-color:var(--palette-flow-dark-20);color:var(--palette-void-light)"><span>20</span><b>#001519</b></div><div class="pSq" title="flow.moss.20　--palette-flow-moss-20" data-color="flow.moss.20" style="background-color:var(--palette-flow-moss-20);color:var(--palette-void-light)"><span>20</span><b>#161919</b></div><div class="pSq" title="flow.light.20　--palette-flow-light-20" data-color="flow.light.20" style="background-color:var(--palette-flow-light-20);color:var(--palette-void-dark)"><span>20</span><b>#19D8FF</b></div><div class="pSq" title="flow.dark.30　--palette-flow-dark-30" data-color="flow.dark.30" style="background-color:var(--palette-flow-dark-30);color:var(--palette-void-light)"><span>30</span><b>#001F26</b></div><div class="pSq" title="flow.moss.30　--palette-flow-moss-30" data-color="flow.moss.30" style="background-color:var(--palette-flow-moss-30);color:var(--palette-void-light)"><span>30</span><b>#202526</b></div><div class="pSq" title="flow.light.30　--palette-flow-light-30" data-color="flow.light.30" style="background-color:var(--palette-flow-light-30);color:var(--palette-void-dark)"><span>30</span><b>#26DAFF</b></div><div class="pSq" title="flow.dark.40　--palette-flow-dark-40" data-color="flow.dark.40" style="background-color:var(--palette-flow-dark-40);color:var(--palette-void-light)"><span>40</span><b>#002A33</b></div><div class="pSq" title="flow.moss.40　--palette-flow-moss-40" data-color="flow.moss.40" style="background-color:var(--palette-flow-moss-40);color:var(--palette-void-light)"><span>40</span><b>#283133</b></div><div class="pSq" title="flow.light.40　--palette-flow-light-40" data-color="flow.light.40" style="background-color:var(--palette-flow-light-40);color:var(--palette-void-dark)"><span>40</span><b>#32DDFF</b></div><div class="pSq" title="flow.dark.50　--palette-flow-dark-50" data-color="flow.dark.50" style="background-color:var(--palette-flow-dark-50);color:var(--palette-void-light)"><span>50</span><b>#00353F</b></div><div class="pSq" title="flow.moss.50　--palette-flow-moss-50" data-color="flow.moss.50" style="background-color:var(--palette-flow-moss-50);color:var(--palette-void-light)"><span>50</span><b>#2F3D3F</b></div><div class="pSq" title="flow.light.50　--palette-flow-light-50" data-color="flow.light.50" style="background-color:var(--palette-flow-light-50);color:var(--palette-void-dark)"><span>50</span><b>#3FDFFF</b></div><div class="pSq" title="flow.dark.60　--palette-flow-dark-60" data-color="flow.dark.60" style="background-color:var(--palette-flow-dark-60);color:var(--palette-void-light)"><span>60</span><b>#003F4C</b></div><div class="pSq" title="flow.moss.60　--palette-flow-moss-60" data-color="flow.moss.60" style="background-color:var(--palette-flow-moss-60);color:var(--palette-void-light)"><span>60</span><b>#35484C</b></div><div class="pSq" title="flow.light.60　--palette-flow-light-60" data-color="flow.light.60" style="background-color:var(--palette-flow-light-60);color:var(--palette-void-dark)"><span>60</span><b>#4CE1FF</b></div><div class="pSq" title="flow.dark.70　--palette-flow-dark-70" data-color="flow.dark.70" style="background-color:var(--palette-flow-dark-70);color:var(--palette-void-light)"><span>70</span><b>#004A59</b></div><div class="pSq" title="flow.moss.70　--palette-flow-moss-70" data-color="flow.moss.70" style="background-color:var(--palette-flow-moss-70);color:var(--palette-void-light)"><span>70</span><b>#3A5459</b></div><div class="pSq" title="flow.light.70　--palette-flow-light-70" data-color="flow.light.70" style="background-color:var(--palette-flow-light-70);color:var(--palette-void-dark)"><span>70</span><b>#59E3FF</b></div><div class="pSq" title="flow.dark.80　--palette-flow-dark-80" data-color="flow.dark.80" style="background-color:var(--palette-flow-dark-80);color:var(--palette-void-light)"><span>80</span><b>#005566</b></div><div class="pSq" title="flow.moss.80　--palette-flow-moss-80" data-color="flow.moss.80" style="background-color:var(--palette-flow-moss-80);color:var(--palette-void-light)"><span>80</span><b>#3D5F66</b></div><div class="pSq" title="flow.light.80　--palette-flow-light-80" data-color="flow.light.80" style="background-color:var(--palette-flow-light-80);color:var(--palette-void-dark)"><span>80</span><b>#66E5FF</b></div><div class="pSq" title="flow.dark.90　--palette-flow-dark-90" data-color="flow.dark.90" style="background-color:var(--palette-flow-dark-90);color:var(--palette-void-light)"><span>90</span><b>#005F72</b></div><div class="pSq" title="flow.moss.90　--palette-flow-moss-90" data-color="flow.moss.90" style="background-color:var(--palette-flow-moss-90);color:var(--palette-void-light)"><span>90</span><b>#3F6A72</b></div><div class="pSq" title="flow.light.90　--palette-flow-light-90" data-color="flow.light.90" style="background-color:var(--palette-flow-light-90);color:var(--palette-void-dark)"><span>90</span><b>#72E7FF</b></div><div class="pSq" title="flow.dark.100　--palette-flow-dark-100" data-color="flow.dark.100" style="background-color:var(--palette-flow-dark-100);color:var(--palette-void-light)"><span>100</span><b>#006A7F</b></div><div class="pSq" title="flow.moss.100　--palette-flow-moss-100" data-color="flow.moss.100" style="background-color:var(--palette-flow-moss-100);color:var(--palette-void-light)"><span>100</span><b>#3F747F</b></div><div class="pSq" title="flow.light.100　--palette-flow-light-100" data-color="flow.light.100" style="background-color:var(--palette-flow-light-100);color:var(--palette-void-dark)"><span>100</span><b>#7FE9FF</b></div><div class="pSq" title="flow.dark.110　--palette-flow-dark-110" data-color="flow.dark.110" style="background-color:var(--palette-flow-dark-110);color:var(--palette-void-light)"><span>110</span><b>#00748C</b></div><div class="pSq" title="flow.moss.110　--palette-flow-moss-110" data-color="flow.moss.110" style="background-color:var(--palette-flow-moss-110);color:var(--palette-void-dark)"><span>110</span><b>#3F7F8C</b></div><div class="pSq" title="flow.light.110　--palette-flow-light-110" data-color="flow.light.110" style="background-color:var(--palette-flow-light-110);color:var(--palette-void-dark)"><span>110</span><b>#8CEBFF</b></div><div class="pSq" title="flow.dark.120　--palette-flow-dark-120" data-color="flow.dark.120" style="background-color:var(--palette-flow-dark-120);color:var(--palette-void-light)"><span>120</span><b>#007F99</b></div><div class="pSq" title="flow.moss.120　--palette-flow-moss-120" data-color="flow.moss.120" style="background-color:var(--palette-flow-moss-120);color:var(--palette-void-dark)"><span>120</span><b>#3D8999</b></div><div class="pSq" title="flow.light.120　--palette-flow-light-120" data-color="flow.light.120" style="background-color:var(--palette-flow-light-120);color:var(--palette-void-dark)"><span>120</span><b>#99EEFF</b></div><div class="pSq" title="flow.dark.130　--palette-flow-dark-130" data-color="flow.dark.130" style="background-color:var(--palette-flow-dark-130);color:var(--palette-void-dark)"><span>130</span><b>#008AA5</b></div><div class="pSq" title="flow.moss.130　--palette-flow-moss-130" data-color="flow.moss.130" style="background-color:var(--palette-flow-moss-130);color:var(--palette-void-dark)"><span>130</span><b>#3A93A5</b></div><div class="pSq" title="flow.light.130　--palette-flow-light-130" data-color="flow.light.130" style="background-color:var(--palette-flow-light-130);color:var(--palette-void-dark)"><span>130</span><b>#A5F0FF</b></div><div class="pSq" title="flow.dark.140　--palette-flow-dark-140" data-color="flow.dark.140" style="background-color:var(--palette-flow-dark-140);color:var(--palette-void-dark)"><span>140</span><b>#0094B2</b></div><div class="pSq" title="flow.moss.140　--palette-flow-moss-140" data-color="flow.moss.140" style="background-color:var(--palette-flow-moss-140);color:var(--palette-void-dark)"><span>140</span><b>#359DB2</b></div><div class="pSq" title="flow.light.140　--palette-flow-light-140" data-color="flow.light.140" style="background-color:var(--palette-flow-light-140);color:var(--palette-void-dark)"><span>140</span><b>#B2F2FF</b></div><div class="pSq" title="flow.dark.150　--palette-flow-dark-150" data-color="flow.dark.150" style="background-color:var(--palette-flow-dark-150);color:var(--palette-void-dark)"><span>150</span><b>#009FBF</b></div><div class="pSq" title="flow.moss.150　--palette-flow-moss-150" data-color="flow.moss.150" style="background-color:var(--palette-flow-moss-150);color:var(--palette-void-dark)"><span>150</span><b>#2FA7BF</b></div><div class="pSq" title="flow.light.150　--palette-flow-light-150" data-color="flow.light.150" style="background-color:var(--palette-flow-light-150);color:var(--palette-void-dark)"><span>150</span><b>#BFF4FF</b></div><div class="pSq" title="flow.dark.160　--palette-flow-dark-160" data-color="flow.dark.160" style="background-color:var(--palette-flow-dark-160);color:var(--palette-void-dark)"><span>160</span><b>#00AACC</b></div><div class="pSq" title="flow.moss.160　--palette-flow-moss-160" data-color="flow.moss.160" style="background-color:var(--palette-flow-moss-160);color:var(--palette-void-dark)"><span>160</span><b>#28B0CC</b></div><div class="pSq" title="flow.light.160　--palette-flow-light-160" data-color="flow.light.160" style="background-color:var(--palette-flow-light-160);color:var(--palette-void-dark)"><span>160</span><b>#CCF6FF</b></div><div class="pSq" title="flow.dark.170　--palette-flow-dark-170" data-color="flow.dark.170" style="background-color:var(--palette-flow-dark-170);color:var(--palette-void-dark)"><span>170</span><b>#00B4D8</b></div><div class="pSq" title="flow.moss.170　--palette-flow-moss-170" data-color="flow.moss.170" style="background-color:var(--palette-flow-moss-170);color:var(--palette-void-dark)"><span>170</span><b>#20BAD8</b></div><div class="pSq" title="flow.light.170　--palette-flow-light-170" data-color="flow.light.170" style="background-color:var(--palette-flow-light-170);color:var(--palette-void-dark)"><span>170</span><b>#D8F8FF</b></div><div class="pSq" title="flow.dark.180　--palette-flow-dark-180" data-color="flow.dark.180" style="background-color:var(--palette-flow-dark-180);color:var(--palette-void-dark)"><span>180</span><b>#00BFE5</b></div><div class="pSq" title="flow.moss.180　--palette-flow-moss-180" data-color="flow.moss.180" style="background-color:var(--palette-flow-moss-180);color:var(--palette-void-dark)"><span>180</span><b>#16C3E5</b></div><div class="pSq" title="flow.light.180　--palette-flow-light-180" data-color="flow.light.180" style="background-color:var(--palette-flow-light-180);color:var(--palette-void-dark)"><span>180</span><b>#E5FAFF</b></div><div class="pSq" title="flow.dark.190　--palette-flow-dark-190" data-color="flow.dark.190" style="background-color:var(--palette-flow-dark-190);color:var(--palette-void-dark)"><span>190</span><b>#00C9F2</b></div><div class="pSq" title="flow.moss.190　--palette-flow-moss-190" data-color="flow.moss.190" style="background-color:var(--palette-flow-moss-190);color:var(--palette-void-dark)"><span>190</span><b>#0CCBF2</b></div><div class="pSq" title="flow.light.190　--palette-flow-light-190" data-color="flow.light.190" style="background-color:var(--palette-flow-light-190);color:var(--palette-void-dark)"><span>190</span><b>#F2FCFF</b></div></div></section><section class="pFamily" data-family="rock"><div class="pSpread"><h4>rock</h4><span>58 項目</span></div><div class="pSq pOrigin" title="rock.origin　--palette-rock-origin" data-color="rock.origin" style="background-color:var(--palette-rock-origin);color:var(--palette-void-dark)"><span>rock.origin</span><b>#FF6A00</b></div><div class="pGrid"><b>dark</b><b>moss</b><b>light</b><div class="pSq" title="rock.dark.10　--palette-rock-dark-10" data-color="rock.dark.10" style="background-color:var(--palette-rock-dark-10);color:var(--palette-void-light)"><span>10</span><b>#0C0500</b></div><div class="pSq" title="rock.moss.10　--palette-rock-moss-10" data-color="rock.moss.10" style="background-color:var(--palette-rock-moss-10);color:var(--palette-void-light)"><span>10</span><b>#0C0C0C</b></div><div class="pSq" title="rock.light.10　--palette-rock-light-10" data-color="rock.light.10" style="background-color:var(--palette-rock-light-10);color:var(--palette-void-dark)"><span>10</span><b>#FF6D0C</b></div><div class="pSq" title="rock.dark.20　--palette-rock-dark-20" data-color="rock.dark.20" style="background-color:var(--palette-rock-dark-20);color:var(--palette-void-light)"><span>20</span><b>#190A00</b></div><div class="pSq" title="rock.moss.20　--palette-rock-moss-20" data-color="rock.moss.20" style="background-color:var(--palette-rock-moss-20);color:var(--palette-void-light)"><span>20</span><b>#191716</b></div><div class="pSq" title="rock.light.20　--palette-rock-light-20" data-color="rock.light.20" style="background-color:var(--palette-rock-light-20);color:var(--palette-void-dark)"><span>20</span><b>#FF7519</b></div><div class="pSq" title="rock.dark.30　--palette-rock-dark-30" data-color="rock.dark.30" style="background-color:var(--palette-rock-dark-30);color:var(--palette-void-light)"><span>30</span><b>#260F00</b></div><div class="pSq" title="rock.moss.30　--palette-rock-moss-30" data-color="rock.moss.30" style="background-color:var(--palette-rock-moss-30);color:var(--palette-void-light)"><span>30</span><b>#262220</b></div><div class="pSq" title="rock.light.30　--palette-rock-light-30" data-color="rock.light.30" style="background-color:var(--palette-rock-light-30);color:var(--palette-void-dark)"><span>30</span><b>#FF7C26</b></div><div class="pSq" title="rock.dark.40　--palette-rock-dark-40" data-color="rock.dark.40" style="background-color:var(--palette-rock-dark-40);color:var(--palette-void-light)"><span>40</span><b>#331400</b></div><div class="pSq" title="rock.moss.40　--palette-rock-moss-40" data-color="rock.moss.40" style="background-color:var(--palette-rock-moss-40);color:var(--palette-void-light)"><span>40</span><b>#332C28</b></div><div class="pSq" title="rock.light.40　--palette-rock-light-40" data-color="rock.light.40" style="background-color:var(--palette-rock-light-40);color:var(--palette-void-dark)"><span>40</span><b>#FF8432</b></div><div class="pSq" title="rock.dark.50　--palette-rock-dark-50" data-color="rock.dark.50" style="background-color:var(--palette-rock-dark-50);color:var(--palette-void-light)"><span>50</span><b>#3F1900</b></div><div class="pSq" title="rock.moss.50　--palette-rock-moss-50" data-color="rock.moss.50" style="background-color:var(--palette-rock-moss-50);color:var(--palette-void-light)"><span>50</span><b>#3F362F</b></div><div class="pSq" title="rock.light.50　--palette-rock-light-50" data-color="rock.light.50" style="background-color:var(--palette-rock-light-50);color:var(--palette-void-dark)"><span>50</span><b>#FF8C3F</b></div><div class="pSq" title="rock.dark.60　--palette-rock-dark-60" data-color="rock.dark.60" style="background-color:var(--palette-rock-dark-60);color:var(--palette-void-light)"><span>60</span><b>#4C1E00</b></div><div class="pSq" title="rock.moss.60　--palette-rock-moss-60" data-color="rock.moss.60" style="background-color:var(--palette-rock-moss-60);color:var(--palette-void-light)"><span>60</span><b>#4C3E35</b></div><div class="pSq" title="rock.light.60　--palette-rock-light-60" data-color="rock.light.60" style="background-color:var(--palette-rock-light-60);color:var(--palette-void-dark)"><span>60</span><b>#FF934C</b></div><div class="pSq" title="rock.dark.70　--palette-rock-dark-70" data-color="rock.dark.70" style="background-color:var(--palette-rock-dark-70);color:var(--palette-void-light)"><span>70</span><b>#592300</b></div><div class="pSq" title="rock.moss.70　--palette-rock-moss-70" data-color="rock.moss.70" style="background-color:var(--palette-rock-moss-70);color:var(--palette-void-light)"><span>70</span><b>#59463A</b></div><div class="pSq" title="rock.light.70　--palette-rock-light-70" data-color="rock.light.70" style="background-color:var(--palette-rock-light-70);color:var(--palette-void-dark)"><span>70</span><b>#FF9B59</b></div><div class="pSq" title="rock.dark.80　--palette-rock-dark-80" data-color="rock.dark.80" style="background-color:var(--palette-rock-dark-80);color:var(--palette-void-light)"><span>80</span><b>#662800</b></div><div class="pSq" title="rock.moss.80　--palette-rock-moss-80" data-color="rock.moss.80" style="background-color:var(--palette-rock-moss-80);color:var(--palette-void-light)"><span>80</span><b>#664D3D</b></div><div class="pSq" title="rock.light.80　--palette-rock-light-80" data-color="rock.light.80" style="background-color:var(--palette-rock-light-80);color:var(--palette-void-dark)"><span>80</span><b>#FFA366</b></div><div class="pSq" title="rock.dark.90　--palette-rock-dark-90" data-color="rock.dark.90" style="background-color:var(--palette-rock-dark-90);color:var(--palette-void-light)"><span>90</span><b>#722D00</b></div><div class="pSq" title="rock.moss.90　--palette-rock-moss-90" data-color="rock.moss.90" style="background-color:var(--palette-rock-moss-90);color:var(--palette-void-light)"><span>90</span><b>#72533F</b></div><div class="pSq" title="rock.light.90　--palette-rock-light-90" data-color="rock.light.90" style="background-color:var(--palette-rock-light-90);color:var(--palette-void-dark)"><span>90</span><b>#FFAA72</b></div><div class="pSq" title="rock.dark.100　--palette-rock-dark-100" data-color="rock.dark.100" style="background-color:var(--palette-rock-dark-100);color:var(--palette-void-light)"><span>100</span><b>#7F3300</b></div><div class="pSq" title="rock.moss.100　--palette-rock-moss-100" data-color="rock.moss.100" style="background-color:var(--palette-rock-moss-100);color:var(--palette-void-light)"><span>100</span><b>#7F593F</b></div><div class="pSq" title="rock.light.100　--palette-rock-light-100" data-color="rock.light.100" style="background-color:var(--palette-rock-light-100);color:var(--palette-void-dark)"><span>100</span><b>#FFB27F</b></div><div class="pSq" title="rock.dark.110　--palette-rock-dark-110" data-color="rock.dark.110" style="background-color:var(--palette-rock-dark-110);color:var(--palette-void-light)"><span>110</span><b>#8C3800</b></div><div class="pSq" title="rock.moss.110　--palette-rock-moss-110" data-color="rock.moss.110" style="background-color:var(--palette-rock-moss-110);color:var(--palette-void-light)"><span>110</span><b>#8C5D3F</b></div><div class="pSq" title="rock.light.110　--palette-rock-light-110" data-color="rock.light.110" style="background-color:var(--palette-rock-light-110);color:var(--palette-void-dark)"><span>110</span><b>#FFBA8C</b></div><div class="pSq" title="rock.dark.120　--palette-rock-dark-120" data-color="rock.dark.120" style="background-color:var(--palette-rock-dark-120);color:var(--palette-void-light)"><span>120</span><b>#993D00</b></div><div class="pSq" title="rock.moss.120　--palette-rock-moss-120" data-color="rock.moss.120" style="background-color:var(--palette-rock-moss-120);color:var(--palette-void-light)"><span>120</span><b>#99613D</b></div><div class="pSq" title="rock.light.120　--palette-rock-light-120" data-color="rock.light.120" style="background-color:var(--palette-rock-light-120);color:var(--palette-void-dark)"><span>120</span><b>#FFC199</b></div><div class="pSq" title="rock.dark.130　--palette-rock-dark-130" data-color="rock.dark.130" style="background-color:var(--palette-rock-dark-130);color:var(--palette-void-light)"><span>130</span><b>#A54200</b></div><div class="pSq" title="rock.moss.130　--palette-rock-moss-130" data-color="rock.moss.130" style="background-color:var(--palette-rock-moss-130);color:var(--palette-void-light)"><span>130</span><b>#A5653A</b></div><div class="pSq" title="rock.light.130　--palette-rock-light-130" data-color="rock.light.130" style="background-color:var(--palette-rock-light-130);color:var(--palette-void-dark)"><span>130</span><b>#FFC9A5</b></div><div class="pSq" title="rock.dark.140　--palette-rock-dark-140" data-color="rock.dark.140" style="background-color:var(--palette-rock-dark-140);color:var(--palette-void-light)"><span>140</span><b>#B24700</b></div><div class="pSq" title="rock.moss.140　--palette-rock-moss-140" data-color="rock.moss.140" style="background-color:var(--palette-rock-moss-140);color:var(--palette-void-dark)"><span>140</span><b>#B26735</b></div><div class="pSq" title="rock.light.140　--palette-rock-light-140" data-color="rock.light.140" style="background-color:var(--palette-rock-light-140);color:var(--palette-void-dark)"><span>140</span><b>#FFD1B2</b></div><div class="pSq" title="rock.dark.150　--palette-rock-dark-150" data-color="rock.dark.150" style="background-color:var(--palette-rock-dark-150);color:var(--palette-void-light)"><span>150</span><b>#BF4C00</b></div><div class="pSq" title="rock.moss.150　--palette-rock-moss-150" data-color="rock.moss.150" style="background-color:var(--palette-rock-moss-150);color:var(--palette-void-dark)"><span>150</span><b>#BF692F</b></div><div class="pSq" title="rock.light.150　--palette-rock-light-150" data-color="rock.light.150" style="background-color:var(--palette-rock-light-150);color:var(--palette-void-dark)"><span>150</span><b>#FFD8BF</b></div><div class="pSq" title="rock.dark.160　--palette-rock-dark-160" data-color="rock.dark.160" style="background-color:var(--palette-rock-dark-160);color:var(--palette-void-dark)"><span>160</span><b>#CC5100</b></div><div class="pSq" title="rock.moss.160　--palette-rock-moss-160" data-color="rock.moss.160" style="background-color:var(--palette-rock-moss-160);color:var(--palette-void-dark)"><span>160</span><b>#CC6A28</b></div><div class="pSq" title="rock.light.160　--palette-rock-light-160" data-color="rock.light.160" style="background-color:var(--palette-rock-light-160);color:var(--palette-void-dark)"><span>160</span><b>#FFE0CC</b></div><div class="pSq" title="rock.dark.170　--palette-rock-dark-170" data-color="rock.dark.170" style="background-color:var(--palette-rock-dark-170);color:var(--palette-void-dark)"><span>170</span><b>#D85600</b></div><div class="pSq" title="rock.moss.170　--palette-rock-moss-170" data-color="rock.moss.170" style="background-color:var(--palette-rock-moss-170);color:var(--palette-void-dark)"><span>170</span><b>#D86A20</b></div><div class="pSq" title="rock.light.170　--palette-rock-light-170" data-color="rock.light.170" style="background-color:var(--palette-rock-light-170);color:var(--palette-void-dark)"><span>170</span><b>#FFE8D8</b></div><div class="pSq" title="rock.dark.180　--palette-rock-dark-180" data-color="rock.dark.180" style="background-color:var(--palette-rock-dark-180);color:var(--palette-void-dark)"><span>180</span><b>#E55B00</b></div><div class="pSq" title="rock.moss.180　--palette-rock-moss-180" data-color="rock.moss.180" style="background-color:var(--palette-rock-moss-180);color:var(--palette-void-dark)"><span>180</span><b>#E56916</b></div><div class="pSq" title="rock.light.180　--palette-rock-light-180" data-color="rock.light.180" style="background-color:var(--palette-rock-light-180);color:var(--palette-void-dark)"><span>180</span><b>#FFEFE5</b></div><div class="pSq" title="rock.dark.190　--palette-rock-dark-190" data-color="rock.dark.190" style="background-color:var(--palette-rock-dark-190);color:var(--palette-void-dark)"><span>190</span><b>#F26000</b></div><div class="pSq" title="rock.moss.190　--palette-rock-moss-190" data-color="rock.moss.190" style="background-color:var(--palette-rock-moss-190);color:var(--palette-void-dark)"><span>190</span><b>#F2680C</b></div><div class="pSq" title="rock.light.190　--palette-rock-light-190" data-color="rock.light.190" style="background-color:var(--palette-rock-light-190);color:var(--palette-void-dark)"><span>190</span><b>#FFF7F2</b></div></div></section><section class="pFamily" data-family="void"><div class="pSpread"><h4>void</h4><span>21 項目</span></div><div class="pGrid pVoid"><div class="pSq" title="void.dark　--palette-void-dark" data-color="void.dark" style="background-color:var(--palette-void-dark);color:var(--palette-void-light)"><span>dark</span><b>#000000</b></div><div class="pSq" title="void.10　--palette-void-10" data-color="void.10" style="background-color:var(--palette-void-10);color:var(--palette-void-light)"><span>10</span><b>#0C0C0C</b></div><div class="pSq" title="void.20　--palette-void-20" data-color="void.20" style="background-color:var(--palette-void-20);color:var(--palette-void-light)"><span>20</span><b>#191919</b></div><div class="pSq" title="void.30　--palette-void-30" data-color="void.30" style="background-color:var(--palette-void-30);color:var(--palette-void-light)"><span>30</span><b>#262626</b></div><div class="pSq" title="void.40　--palette-void-40" data-color="void.40" style="background-color:var(--palette-void-40);color:var(--palette-void-light)"><span>40</span><b>#333333</b></div><div class="pSq" title="void.50　--palette-void-50" data-color="void.50" style="background-color:var(--palette-void-50);color:var(--palette-void-light)"><span>50</span><b>#3F3F3F</b></div><div class="pSq" title="void.60　--palette-void-60" data-color="void.60" style="background-color:var(--palette-void-60);color:var(--palette-void-light)"><span>60</span><b>#4C4C4C</b></div><div class="pSq" title="void.70　--palette-void-70" data-color="void.70" style="background-color:var(--palette-void-70);color:var(--palette-void-light)"><span>70</span><b>#595959</b></div><div class="pSq" title="void.80　--palette-void-80" data-color="void.80" style="background-color:var(--palette-void-80);color:var(--palette-void-light)"><span>80</span><b>#666666</b></div><div class="pSq" title="void.90　--palette-void-90" data-color="void.90" style="background-color:var(--palette-void-90);color:var(--palette-void-light)"><span>90</span><b>#727272</b></div><div class="pSq" title="void.100　--palette-void-100" data-color="void.100" style="background-color:var(--palette-void-100);color:var(--palette-void-dark)"><span>100</span><b>#7F7F7F</b></div><div class="pSq" title="void.110　--palette-void-110" data-color="void.110" style="background-color:var(--palette-void-110);color:var(--palette-void-dark)"><span>110</span><b>#8C8C8C</b></div><div class="pSq" title="void.120　--palette-void-120" data-color="void.120" style="background-color:var(--palette-void-120);color:var(--palette-void-dark)"><span>120</span><b>#999999</b></div><div class="pSq" title="void.130　--palette-void-130" data-color="void.130" style="background-color:var(--palette-void-130);color:var(--palette-void-dark)"><span>130</span><b>#A5A5A5</b></div><div class="pSq" title="void.140　--palette-void-140" data-color="void.140" style="background-color:var(--palette-void-140);color:var(--palette-void-dark)"><span>140</span><b>#B2B2B2</b></div><div class="pSq" title="void.150　--palette-void-150" data-color="void.150" style="background-color:var(--palette-void-150);color:var(--palette-void-dark)"><span>150</span><b>#BFBFBF</b></div><div class="pSq" title="void.160　--palette-void-160" data-color="void.160" style="background-color:var(--palette-void-160);color:var(--palette-void-dark)"><span>160</span><b>#CCCCCC</b></div><div class="pSq" title="void.170　--palette-void-170" data-color="void.170" style="background-color:var(--palette-void-170);color:var(--palette-void-dark)"><span>170</span><b>#D8D8D8</b></div><div class="pSq" title="void.180　--palette-void-180" data-color="void.180" style="background-color:var(--palette-void-180);color:var(--palette-void-dark)"><span>180</span><b>#E5E5E5</b></div><div class="pSq" title="void.190　--palette-void-190" data-color="void.190" style="background-color:var(--palette-void-190);color:var(--palette-void-dark)"><span>190</span><b>#F2F2F2</b></div><div class="pSq" title="void.light　--palette-void-light" data-color="void.light" style="background-color:var(--palette-void-light);color:var(--palette-void-dark)"><span>light</span><b>#FFFFFF</b></div></div></section><section class="pFamily" data-family="amber"><div class="pSpread"><h4>amber　追加候補</h4><span>58 項目</span></div><div class="pSq pOrigin" title="amber.origin　--palette-amber-origin" data-color="amber.origin" style="background-color:var(--palette-amber-origin);color:var(--palette-void-dark)"><span>amber.origin</span><b>#FFAA00</b></div><div class="pGrid"><b>dark</b><b>moss</b><b>light</b><div class="pSq" title="amber.dark.10　--palette-amber-dark-10" data-color="amber.dark.10" style="background-color:var(--palette-amber-dark-10);color:var(--palette-void-light)"><span>10</span><b>#0C0800</b></div><div class="pSq" title="amber.moss.10　--palette-amber-moss-10" data-color="amber.moss.10" style="background-color:var(--palette-amber-moss-10);color:var(--palette-void-light)"><span>10</span><b>#0C0C0C</b></div><div class="pSq" title="amber.light.10　--palette-amber-light-10" data-color="amber.light.10" style="background-color:var(--palette-amber-light-10);color:var(--palette-void-dark)"><span>10</span><b>#FFAE0C</b></div><div class="pSq" title="amber.dark.20　--palette-amber-dark-20" data-color="amber.dark.20" style="background-color:var(--palette-amber-dark-20);color:var(--palette-void-light)"><span>20</span><b>#191100</b></div><div class="pSq" title="amber.moss.20　--palette-amber-moss-20" data-color="amber.moss.20" style="background-color:var(--palette-amber-moss-20);color:var(--palette-void-light)"><span>20</span><b>#191816</b></div><div class="pSq" title="amber.light.20　--palette-amber-light-20" data-color="amber.light.20" style="background-color:var(--palette-amber-light-20);color:var(--palette-void-dark)"><span>20</span><b>#FFB219</b></div><div class="pSq" title="amber.dark.30　--palette-amber-dark-30" data-color="amber.dark.30" style="background-color:var(--palette-amber-dark-30);color:var(--palette-void-light)"><span>30</span><b>#261900</b></div><div class="pSq" title="amber.moss.30　--palette-amber-moss-30" data-color="amber.moss.30" style="background-color:var(--palette-amber-moss-30);color:var(--palette-void-light)"><span>30</span><b>#262420</b></div><div class="pSq" title="amber.light.30　--palette-amber-light-30" data-color="amber.light.30" style="background-color:var(--palette-amber-light-30);color:var(--palette-void-dark)"><span>30</span><b>#FFB626</b></div><div class="pSq" title="amber.dark.40　--palette-amber-dark-40" data-color="amber.dark.40" style="background-color:var(--palette-amber-dark-40);color:var(--palette-void-light)"><span>40</span><b>#332200</b></div><div class="pSq" title="amber.moss.40　--palette-amber-moss-40" data-color="amber.moss.40" style="background-color:var(--palette-amber-moss-40);color:var(--palette-void-light)"><span>40</span><b>#332F28</b></div><div class="pSq" title="amber.light.40　--palette-amber-light-40" data-color="amber.light.40" style="background-color:var(--palette-amber-light-40);color:var(--palette-void-dark)"><span>40</span><b>#FFBB33</b></div><div class="pSq" title="amber.dark.50　--palette-amber-dark-50" data-color="amber.dark.50" style="background-color:var(--palette-amber-dark-50);color:var(--palette-void-light)"><span>50</span><b>#3F2A00</b></div><div class="pSq" title="amber.moss.50　--palette-amber-moss-50" data-color="amber.moss.50" style="background-color:var(--palette-amber-moss-50);color:var(--palette-void-light)"><span>50</span><b>#3F3A2F</b></div><div class="pSq" title="amber.light.50　--palette-amber-light-50" data-color="amber.light.50" style="background-color:var(--palette-amber-light-50);color:var(--palette-void-dark)"><span>50</span><b>#FFBF3F</b></div><div class="pSq" title="amber.dark.60　--palette-amber-dark-60" data-color="amber.dark.60" style="background-color:var(--palette-amber-dark-60);color:var(--palette-void-light)"><span>60</span><b>#4C3300</b></div><div class="pSq" title="amber.moss.60　--palette-amber-moss-60" data-color="amber.moss.60" style="background-color:var(--palette-amber-moss-60);color:var(--palette-void-light)"><span>60</span><b>#4C4435</b></div><div class="pSq" title="amber.light.60　--palette-amber-light-60" data-color="amber.light.60" style="background-color:var(--palette-amber-light-60);color:var(--palette-void-dark)"><span>60</span><b>#FFC34C</b></div><div class="pSq" title="amber.dark.70　--palette-amber-dark-70" data-color="amber.dark.70" style="background-color:var(--palette-amber-dark-70);color:var(--palette-void-light)"><span>70</span><b>#593B00</b></div><div class="pSq" title="amber.moss.70　--palette-amber-moss-70" data-color="amber.moss.70" style="background-color:var(--palette-amber-moss-70);color:var(--palette-void-light)"><span>70</span><b>#594E3A</b></div><div class="pSq" title="amber.light.70　--palette-amber-light-70" data-color="amber.light.70" style="background-color:var(--palette-amber-light-70);color:var(--palette-void-dark)"><span>70</span><b>#FFC759</b></div><div class="pSq" title="amber.dark.80　--palette-amber-dark-80" data-color="amber.dark.80" style="background-color:var(--palette-amber-dark-80);color:var(--palette-void-light)"><span>80</span><b>#664400</b></div><div class="pSq" title="amber.moss.80　--palette-amber-moss-80" data-color="amber.moss.80" style="background-color:var(--palette-amber-moss-80);color:var(--palette-void-light)"><span>80</span><b>#66583D</b></div><div class="pSq" title="amber.light.80　--palette-amber-light-80" data-color="amber.light.80" style="background-color:var(--palette-amber-light-80);color:var(--palette-void-dark)"><span>80</span><b>#FFCC66</b></div><div class="pSq" title="amber.dark.90　--palette-amber-dark-90" data-color="amber.dark.90" style="background-color:var(--palette-amber-dark-90);color:var(--palette-void-light)"><span>90</span><b>#724C00</b></div><div class="pSq" title="amber.moss.90　--palette-amber-moss-90" data-color="amber.moss.90" style="background-color:var(--palette-amber-moss-90);color:var(--palette-void-light)"><span>90</span><b>#72613F</b></div><div class="pSq" title="amber.light.90　--palette-amber-light-90" data-color="amber.light.90" style="background-color:var(--palette-amber-light-90);color:var(--palette-void-dark)"><span>90</span><b>#FFD072</b></div><div class="pSq" title="amber.dark.100　--palette-amber-dark-100" data-color="amber.dark.100" style="background-color:var(--palette-amber-dark-100);color:var(--palette-void-light)"><span>100</span><b>#7F5500</b></div><div class="pSq" title="amber.moss.100　--palette-amber-moss-100" data-color="amber.moss.100" style="background-color:var(--palette-amber-moss-100);color:var(--palette-void-light)"><span>100</span><b>#7F6A3F</b></div><div class="pSq" title="amber.light.100　--palette-amber-light-100" data-color="amber.light.100" style="background-color:var(--palette-amber-light-100);color:var(--palette-void-dark)"><span>100</span><b>#FFD47F</b></div><div class="pSq" title="amber.dark.110　--palette-amber-dark-110" data-color="amber.dark.110" style="background-color:var(--palette-amber-dark-110);color:var(--palette-void-light)"><span>110</span><b>#8C5D00</b></div><div class="pSq" title="amber.moss.110　--palette-amber-moss-110" data-color="amber.moss.110" style="background-color:var(--palette-amber-moss-110);color:var(--palette-void-dark)"><span>110</span><b>#8C723F</b></div><div class="pSq" title="amber.light.110　--palette-amber-light-110" data-color="amber.light.110" style="background-color:var(--palette-amber-light-110);color:var(--palette-void-dark)"><span>110</span><b>#FFD88C</b></div><div class="pSq" title="amber.dark.120　--palette-amber-dark-120" data-color="amber.dark.120" style="background-color:var(--palette-amber-dark-120);color:var(--palette-void-light)"><span>120</span><b>#996600</b></div><div class="pSq" title="amber.moss.120　--palette-amber-moss-120" data-color="amber.moss.120" style="background-color:var(--palette-amber-moss-120);color:var(--palette-void-dark)"><span>120</span><b>#997A3D</b></div><div class="pSq" title="amber.light.120　--palette-amber-light-120" data-color="amber.light.120" style="background-color:var(--palette-amber-light-120);color:var(--palette-void-dark)"><span>120</span><b>#FFDD99</b></div><div class="pSq" title="amber.dark.130　--palette-amber-dark-130" data-color="amber.dark.130" style="background-color:var(--palette-amber-dark-130);color:var(--palette-void-dark)"><span>130</span><b>#A56E00</b></div><div class="pSq" title="amber.moss.130　--palette-amber-moss-130" data-color="amber.moss.130" style="background-color:var(--palette-amber-moss-130);color:var(--palette-void-dark)"><span>130</span><b>#A5813A</b></div><div class="pSq" title="amber.light.130　--palette-amber-light-130" data-color="amber.light.130" style="background-color:var(--palette-amber-light-130);color:var(--palette-void-dark)"><span>130</span><b>#FFE1A5</b></div><div class="pSq" title="amber.dark.140　--palette-amber-dark-140" data-color="amber.dark.140" style="background-color:var(--palette-amber-dark-140);color:var(--palette-void-dark)"><span>140</span><b>#B27700</b></div><div class="pSq" title="amber.moss.140　--palette-amber-moss-140" data-color="amber.moss.140" style="background-color:var(--palette-amber-moss-140);color:var(--palette-void-dark)"><span>140</span><b>#B28835</b></div><div class="pSq" title="amber.light.140　--palette-amber-light-140" data-color="amber.light.140" style="background-color:var(--palette-amber-light-140);color:var(--palette-void-dark)"><span>140</span><b>#FFE5B2</b></div><div class="pSq" title="amber.dark.150　--palette-amber-dark-150" data-color="amber.dark.150" style="background-color:var(--palette-amber-dark-150);color:var(--palette-void-dark)"><span>150</span><b>#BF7F00</b></div><div class="pSq" title="amber.moss.150　--palette-amber-moss-150" data-color="amber.moss.150" style="background-color:var(--palette-amber-moss-150);color:var(--palette-void-dark)"><span>150</span><b>#BF8F2F</b></div><div class="pSq" title="amber.light.150　--palette-amber-light-150" data-color="amber.light.150" style="background-color:var(--palette-amber-light-150);color:var(--palette-void-dark)"><span>150</span><b>#FFE9BF</b></div><div class="pSq" title="amber.dark.160　--palette-amber-dark-160" data-color="amber.dark.160" style="background-color:var(--palette-amber-dark-160);color:var(--palette-void-dark)"><span>160</span><b>#CC8800</b></div><div class="pSq" title="amber.moss.160　--palette-amber-moss-160" data-color="amber.moss.160" style="background-color:var(--palette-amber-moss-160);color:var(--palette-void-dark)"><span>160</span><b>#CC9528</b></div><div class="pSq" title="amber.light.160　--palette-amber-light-160" data-color="amber.light.160" style="background-color:var(--palette-amber-light-160);color:var(--palette-void-dark)"><span>160</span><b>#FFEECC</b></div><div class="pSq" title="amber.dark.170　--palette-amber-dark-170" data-color="amber.dark.170" style="background-color:var(--palette-amber-dark-170);color:var(--palette-void-dark)"><span>170</span><b>#D89000</b></div><div class="pSq" title="amber.moss.170　--palette-amber-moss-170" data-color="amber.moss.170" style="background-color:var(--palette-amber-moss-170);color:var(--palette-void-dark)"><span>170</span><b>#D89B20</b></div><div class="pSq" title="amber.light.170　--palette-amber-light-170" data-color="amber.light.170" style="background-color:var(--palette-amber-light-170);color:var(--palette-void-dark)"><span>170</span><b>#FFF2D8</b></div><div class="pSq" title="amber.dark.180　--palette-amber-dark-180" data-color="amber.dark.180" style="background-color:var(--palette-amber-dark-180);color:var(--palette-void-dark)"><span>180</span><b>#E59900</b></div><div class="pSq" title="amber.moss.180　--palette-amber-moss-180" data-color="amber.moss.180" style="background-color:var(--palette-amber-moss-180);color:var(--palette-void-dark)"><span>180</span><b>#E5A016</b></div><div class="pSq" title="amber.light.180　--palette-amber-light-180" data-color="amber.light.180" style="background-color:var(--palette-amber-light-180);color:var(--palette-void-dark)"><span>180</span><b>#FFF6E5</b></div><div class="pSq" title="amber.dark.190　--palette-amber-dark-190" data-color="amber.dark.190" style="background-color:var(--palette-amber-dark-190);color:var(--palette-void-dark)"><span>190</span><b>#F2A100</b></div><div class="pSq" title="amber.moss.190　--palette-amber-moss-190" data-color="amber.moss.190" style="background-color:var(--palette-amber-moss-190);color:var(--palette-void-dark)"><span>190</span><b>#F2A50C</b></div><div class="pSq" title="amber.light.190　--palette-amber-light-190" data-color="amber.light.190" style="background-color:var(--palette-amber-light-190);color:var(--palette-void-dark)"><span>190</span><b>#FFFAF2</b></div></div></section></div>
+<p id="pEmpty" hidden>条件に合う色はありません。</p>
+<div class="pFiles" hidden><p>CSSは全階調を収録します。既存と未採用の追加候補は別ファイルです。</p><div><button type="button" id="pSave">既存369項目のCSSを保存</button><button type="button" id="pSaveNew">候補58項目のCSSを保存</button></div></div>
+</section>
+<div id="roleList" hidden>
 <div id="actionsSmall"></div>
 <section id="together" aria-labelledby="togetherTitle">
 <div class="spread heroTop"><h2 id="togetherTitle">背景・文字・枠の組み合わせ</h2>
@@ -391,7 +954,7 @@ body button:enabled:hover,a:hover{text-decoration:underline;text-underline-offse
 <div id="summary" class="spread"><p id="intro"></p><p id="found" role="status"></p></div>
 <div id="groups"></div>
 <div id="empty" hidden><p>一致する項目がありません。</p><button id="reset">すべて表示</button></div>
-<footer class="spread"><span id="end"></span><button id="goTop"><svg class="bi" aria-hidden="true"><use href="#bi-arrow-up"/></svg>先頭へ</button></footer>
+<footer class="spread"><span id="end"></span><button id="goTop"><svg class="bi" aria-hidden="true"><use href="#bi-arrow-up"/></svg>先頭へ</button></footer></div>
 </main>
 <dialog id="detailModal" aria-labelledby="itemTitle">
 <div class="paneHead spread"><span id="groupName"></span>
@@ -430,7 +993,7 @@ body button:enabled:hover,a:hover{text-decoration:underline;text-underline-offse
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <header class="spread"><h2 id="helpTitle">一覧の見方</h2><button class="dismiss" aria-label="説明を閉じる"><svg class="bi" aria-hidden="true"><use href="#bi-x-lg"/></svg></button></header>
 <div class="dialogBody">
-<p>一覧に実際の値で組んだ見本を表示します。参照がない定義には「使用例」と表示します。見本の文言は架空です。各項目の「詳細」から参照元や掲載箇所を確認できます。</p>
+<p>「パレット」では既存の全369項目と新しい1系統の候補58項目を確認できます。「現行 CSS」は現在の実装値です。一覧に実際の値で組んだ見本を表示します。参照がない定義には「使用例」と表示します。見本の文言は架空です。各項目の「詳細」から参照元や掲載箇所を確認できます。</p>
 <p>「背景別に比較」では、同じ文字や罫線を複数の背景に載せます。「状態と操作」ではメッセージ、公開状態・閲覧可否、ボタンを並べて確認できます。</p>
 <h3>現行 CSS</h3>
 <p>共通定義のうち、用途が決まったものは色20件、余白11件、角丸3件、最小寸法1件で計35件です。文字サイズは6段階の尺度として併記しました。同じ値でも役割が違えば別々に扱います。</p>
@@ -440,7 +1003,7 @@ body button:enabled:hover,a:hover{text-decoration:underline;text-underline-offse
 <h3>試作</h3>
 <p>試作画面の13変数、公開状態・可否の直接指定3色、ボタンの配色表5組×3項目を表示します。試作の外側にある確認ツールの配色は対象外です。</p>
 <h3>参考値</h3>
-<p>現行の基準色15件、画面内の局所変数3件、スタイルで直接指定した色21表記です。明示的な色の記述を数え、白の <code>#fff</code> と <code>white</code> も別表記として区別しました。旧パレット全体や外部ライブラリ本体は集計外です。</p>
+<p>現行の基準色15件、画面内の局所変数3件、スタイルで直接指定した色21表記です。明示的な色の記述を数え、白の <code>#fff</code> と <code>white</code> も別表記として区別しました。旧パレット全体は「パレット」に収録しています。外部ライブラリ本体は集計外です。</p>
 <p class="tip">余白の換算例は 1rem = 16px。色の比率は表示した2色の相対輝度で計算します。透過色やグラデーションの一面を単一の数値で評価するものではありません。</p>
 </div></dialog>
 <div id="snack" role="status" hidden></div>
@@ -809,6 +1372,12 @@ function listTop(){
 function filterNow(){refresh();url($('filter').value==='colors'&&!ui.flag&&!$('query').value?ui.v+'/colors':'');listTop()}
 function reset(){ui.flag=false;$('query').value='';$('filter').value=''}
 function source(v,id='',show=false){
+ const pk=v==='palette'
+ $('roleList').hidden=pk;$('pk').hidden=!pk;$('compareActions').hidden=pk
+ if(pk){
+  for(const b of all('#tabs button'))b.setAttribute('aria-pressed',String(b.dataset.source==='palette'))
+  url('palette');window.scrollTo(0,0);return
+ }
  ui.v=Object.hasOwn(data,v)?v:'current';buildFilters();reset()
  if(id==='colors'&&ui.v!=='extra')$('filter').value='colors'
  refresh()
@@ -841,7 +1410,7 @@ function fromHash(){
   openDialog(v==='states'?'stateDialog':'compareDialog');return
  }
  if(v==='colors'){source('current','colors');return}
- source(v,id,!!id)
+ source(v||'palette',id,!!id)
 }
 function layout(){
  (small.matches?$('actionsSmall'):document.querySelector('.bar .wrap')).append($('compareActions'))
@@ -878,8 +1447,43 @@ $('compareOpen').onclick=()=>{$('compareMode').value=ui.v==='extra'?'current':ui
 $('stateOpen').onclick=()=>openDialog('stateDialog')
 $('helpOpen').onclick=()=>openDialog('helpDialog')
 for(let name of ['stateDialog','compareDialog'])$(name).addEventListener('close',()=>{if(['#states','#compare'].includes(location.hash))url()})
+$('paletteTab').onclick=()=>source('palette')
 layout();small.addEventListener('change',layout);combination()
 window.addEventListener('hashchange',fromHash)
 fromHash()
+;(()=>{
+const doc=id=>document.getElementById(id),family=doc('pFilter'),query=doc('pQuery'),board=doc('pBoard')
+const sets=Array.from(board.querySelectorAll('.pFamily')).map(parent=>({parent,items:Array.from(parent.querySelectorAll('.pSq')).map(el=>({el,k:el.dataset.color,c:el.querySelector('b').textContent}))}))
+const clean=s=>s.toLowerCase().normalize('NFKC').replace(/--palette-/g,'').replace(/[-.#_]/g,'')
+function updatePalette(){
+ const terms=query.value.trim().split(/\s+/).map(clean).filter(Boolean)
+ let total=0,pending=0
+ for(const {parent,items} of sets){
+  const f=parent.dataset.family
+  let count=0
+  for(const {el,k,c} of items){
+   const hit=(!family.value||family.value===f)&&terms.every(t=>clean(k).includes(t)||clean(c).includes(t))
+   el.hidden=!hit
+   if(hit)count++
+  }
+  parent.hidden=!count
+  parent.classList.toggle('pCompact',!!terms.length)
+  if(f==='amber')pending+=count;else total+=count
+ }
+ doc('pFound').textContent='既存 '+total+' ／ 候補 '+pending
+ doc('pEmpty').hidden=!!(total+pending)
+}
+family.onchange=query.oninput=updatePalette
+doc('pClear').onclick=()=>{family.value=query.value='';updatePalette()}
+function save(added){
+ const lines=sets.flatMap(({parent,items})=>(parent.dataset.family==='amber')===added?items.map(({k,c})=>'  --palette-'+k.replaceAll('.','-')+': '+c+';'):[])
+ const url=URL.createObjectURL(new Blob([':root{\n'+lines.join('\n')+'\n}\n'],{type:'text/css;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download=added?'amber-proposal.css':'palette.css';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+doc('pSave').onclick=()=>save(false);doc('pSaveNew').onclick=()=>save(true)
+document.querySelector('#pk .pFiles').hidden=false
+updatePalette()
+})()
+
 </script>
 </body></html>
