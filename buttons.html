@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark"><title>ボタンの配色比較</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f2f7f8;--mute:#b5c5ce;--line:#394952;--bg:#13232c;--action:#00698c;--utility:#445868;--remove:#b82a4c}
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;margin:0}
+h1,h2,p,ul{margin:0}
+button,a,select,input{font:inherit;touch-action:manipulation}
+select,button,a{border:none;color:white;border-radius:6px;background:var(--utility);padding:7px 12px;min-width:0;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,a:hover{filter:brightness(1.1)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #f0fb82;outline-offset:2px}
+.app{display:grid;height:100vh;height:100dvh;grid-template-columns: minmax(0,1fr) 365px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"toolbar toolbar" "canvas legend"}
+#bar{grid-area:toolbar;padding:12px 18px;background:#13232c;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+h1{font-size:19px;white-space:nowrap;letter-spacing:.02em}
+h1 span{display:inline-flex;align-items:center;vertical-align:middle;margin-right:9px}
+#selector{display:flex;gap:6px;align-items:center;min-width:0;flex:1}
+#which{width:100%;max-width:420px;background:#233843;border:1px solid #62757f;text-overflow:ellipsis}
+.square{width:44px;flex-shrink:0;padding:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#views{display:flex;align-items:center;gap:8px}
+.choice{background:#091b24;display:inline-flex;border-radius:8px;gap:4px;padding:3px}
+.choice button{position:relative;min-width:88px;padding-inline:10px;color:white;background:#384b58}
+.choice button[aria-pressed=true]{background:var(--action);box-shadow:inset 0 0 0 1.5px #93dff4}
+.choice button[aria-pressed=true]::before{content:"✓";font-size:15px}
+#inspect,#close{display:none}
+iframe{grid-area:canvas;width:100%;height:100%;border:0;background:#262626;display:block}
+aside{grid-area:legend;overflow-y:auto;overscroll-behavior:contain;background:#15252e;border-left:1px solid var(--line)}
+.intro{padding:15px 18px 12px;display:flex;align-items:center;justify-content:space-between}
+h2{font-size:18px}
+small,.note{font-size:13px;color:var(--mute);line-height:1.65}
+#content{padding:0 18px 18px}
+#jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 14px}
+#jump button{font-size:14px;padding:5px}
+#jump button[aria-current=true]{box-shadow:inset 0 0 0 2px #93dff4;background:var(--action)}
+#jump button span{display:block;font-size:13px;color:#cbedfd}
+#jump button{display:block}
+#sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}
+#sum>div{display:flex;flex-direction:column;gap:1px;padding:9px 6px;border-radius:6px;background:#223640;text-align:center}
+#sum b{font-size:23px;font-variant-numeric:tabular-nums;line-height:1.35}
+#sum small{white-space:nowrap}
+#sum>div:nth-child(2){background:#343943}
+#sum>div:last-child{background:#3f333b}
+#caption{padding:8px 0;font-size:14px}
+.guide{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid #4a5f6b;padding:8px 0 6px}
+.guide span{font-size:13px;color:#c0d4dc}
+#items{padding:0;list-style:none;margin-bottom:12px}
+#items li{display:grid;grid-template-columns:minmax(0,1fr) 64px 14px 64px;gap:5px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;line-height:1.45}
+#items li span{overflow-wrap:anywhere}
+#items li small{display:block;margin-top:2px;font-size:12px}
+.swatch{border-radius:5px;padding:6px 2px 5px;font-size:13px;font-weight:600;text-align:center;background:var(--fill);color:var(--text);box-shadow:inset 0 0 0 1px #8999a3}
+.swatch.clear{box-shadow:none;background:#262626;outline:1px dashed #8197a1;outline-offset:-1px}
+.swatch small{color:inherit!important;font-size:10px!important;letter-spacing:-.02em}
+.arrow{color:#a2b7c1;text-align:center}
+.controls{border-block:1px solid var(--line);padding-block:12px;margin-block:12px}
+.check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;cursor:pointer}
+.check input{width:19px;height:19px;accent-color:#007c99}
+footer{display:flex;gap:8px;margin-top:15px}footer a{flex:1;font-size:14px}
+dialog{position:fixed;margin:0 0 0 auto;padding:0;border:0;width:min(390px,100%);height:100dvh;max-width:100%;max-height:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#040c12aa}
+dialog .intro{position:sticky;z-index:2;top:0;background:var(--bg);padding-block:8px;border-bottom:1px solid var(--line);margin-bottom:15px}
+@media(max-width:1020px){
+.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"toolbar" "canvas"}
+#bar{display:grid;grid-template-columns:1fr auto;gap:7px;padding:9px}
+#selector{grid-column:1/-1;grid-row:1;min-width:0}#which{max-width:none}
+#inspect,dialog #close{display:inline-flex}
+#views{justify-content:flex-end}
+#inspect{font-size:14px;padding-inline:10px;gap:5px}
+h1{font-size:16px}
+h1 span{display:none}
+aside[hidden]{display:none}
+}
+@media(max-width:540px){#bar{display:flex;flex-direction:column;align-items:stretch;padding:7px 8px;gap:4px}h1{display:none}#views{justify-content:space-between}#which{font-size:15px;padding-inline:7px}.choice{flex:1}.choice button{min-width:0;flex:1;white-space:nowrap;font-size:15px;padding-inline:4px}.choice button[aria-pressed=true]::before{font-size:13px}#inspect svg{width:16px}}
+@media(max-width:360px){#content{padding-inline:12px}#items li{grid-template-columns:minmax(0,1fr) 60px 12px 60px}.choice button{font-size:14px;gap:2px}#views{gap:4px}}
+</style></head>
+<body>
+<main class="app">
+<header id="bar">
+<h1><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 4v16M5 9h4M5 12h4M5 15h4"/></svg></span>ボタンの配色</h1>
+<div id="selector"><button class="square" id="prev" aria-label="前の部品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<select id="which" aria-label="比較する部品"></select>
+<button class="square" id="next" aria-label="次の部品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+<div id="views"><div class="choice" role="group" aria-label="表示する配色"><button id="old" aria-pressed="true">現在</button><button id="new" aria-pressed="false">白文字案</button></div>
+<button id="inspect" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>配色内訳</button></div>
+</header>
+<iframe id="demo" title="配色を比較する試作画面"></iframe>
+<aside id="rail" aria-labelledby="heading"><div id="list">
+<div class="intro"><h2 id="heading">配色の内訳</h2><button id="close" class="square" aria-label="内訳を閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<div id="content">
+<p class="note">操作中の試作を保ったまま、「現在」と「白文字案」を切り替えられます。</p>
+<div id="jump"><button data-to="22"><span>C22</span>個別公開</button><button data-to="23"><span>C23</span>状態と操作</button><button data-to="24"><span>C24</span>一括操作</button></div>
+<div id="sum"><div><b>0</b><small>背景＋白</small></div><div><b>0</b><small>背景＋他色</small></div><div><b>0</b><small>背景なし</small></div></div>
+<p class="note">件数は現在の試作の通常時の色で集計。繰り返し行・無効時・カレンダーも数えます。左の破線は透明な背景です。</p>
+<div class="guide"><strong id="caption">表示中のボタン</strong><span>現在　→　白文字案</span></div>
+<ul id="items"></ul>
+<p class="note" id="empty">該当するボタンがありません。</p>
+<div class="controls"><p class="note">白文字案では主操作を青、補助操作を灰、削除や非公開を赤にしています。色の割り当ては比較用です。公開状態と閲覧可否は元の文字色を保ちます。</p>
+<label class="check"><input type="checkbox" id="composite">タブ・行の開閉・年表の出来事も含める</label>
+<p class="note">リンク、カード、スイッチ、候補リスト、見本の状態を変える操作は集計外です。</p></div>
+<footer><a id="original" href="./#c23">元のカタログを開く</a><button id="reset">初期状態に戻す</button></footer>
+</div></div></aside>
+</main>
+<dialog id="sheet" aria-labelledby="heading"></dialog>
+<script>
+const names=["見出しと行の操作", "階層・余白・ページ先頭", "固定ナビゲーション", "左右のメニュー", "閲覧範囲スイッチ", "一覧カードと概要", "更新情報", "日付・タグ・所属", "横断検索と結果", "設定詳細と目次", "読書・ページ送り", "単語検索と言語内の切替", "年表と表示基準", "管理内の切替", "検索・所属・日時条件", "管理行と親ごとの順序", "行の並べ替え", "一覧へ戻る操作", "入力フォームと操作順", "確認・復旧・空状態", "日時の直接入力", "公開日時と予約", "公開状態と閲覧可否", "公開管理と一括操作", "章本文とページ編集", "章プレビューと編集復帰", "既存資料参照", "カテゴリとプリセット", "設定と設定項目", "タグの候補選択", "関連設定の候補選択", "文字・後続文字・品詞", "意味と語源", "言語内の文法編集", "メモ一覧と編集", "タグと区分のマスタ", "物語内の年と換算"];
+const $=id=>document.getElementById(id), demo=$('demo'), which=$('which'),sheet=$('sheet'),rail=$('rail'),small=matchMedia('(max-width:1020px)');
+let changed=false,watched,doc,renderHandle,key='',number=23;
+const preset={primary:['#00698c','主操作'],sub:['#475665','補助'],danger:['#b82a4c','注意']};
+const skip='.fixtures,.trail,.desktopnav,.drawer,.compacttoc,.flatcard,.carditem,.childlink,.refitem,.toggle,.options,th,.toc,.related';
+const css=Object.entries(preset).map(([k,[c]])=>'html[data-plan] .product :is(button,label.calendar)[data-purpose="'+k+'"]{--button-bg:'+c+'}').join('')+
+'html[data-plan] .product :is(button,label.calendar)[data-purpose]{color:white!important;background:var(--button-bg)!important;box-shadow:inset 0 0 0 1px #95afbb;border-radius:5px;transition:none!important}'+
+'html[data-plan] .product :is(button,label.calendar)[data-purpose] svg{color:white!important}html[data-plan] .product .drawkey[data-purpose] i{background:white!important}'+
+'html[data-plan] .product :is(button,label.calendar)[data-purpose]:enabled:hover{box-shadow:inset 0 0 0 2px white}html[data-plan] .product :is(button,label.calendar)[data-purpose]:enabled:active{box-shadow:inset 0 0 0 3px #c3e8fe}'+
+'html[data-plan] .product :is(button,label.calendar)[data-purpose]:disabled{filter:none;opacity:1;color:white!important;background:#484d51!important;box-shadow:none;outline:1px dashed #8d979d;outline-offset:-2px}'+
+'html[data-plan] .product :is(button,label.calendar)[data-purpose][aria-pressed=true],html[data-plan] .product :is(button,label.calendar)[data-purpose].flexfold[aria-expanded=true]{box-shadow:inset 0 -3px 0 #91e9ff,inset 0 0 0 1px white}'+
+'html[data-plan] .product .batchline button.textbtn[data-purpose],html[data-plan] .product .flexfold[data-purpose]{padding-inline:7px}html[data-plan] .product button[data-purpose] small{color:inherit} html[data-reading] .product button{transition:none!important;pointer-events:none!important}';
+function kind(el,name){
+ if(el.closest(skip)||el.matches('[role=switch],[role=option]'))return '';
+ if(el.matches('.flexfold,.switches button,.event-list button')&&!$('composite').checked)return '';
+ if(el.closest('.demo-10')&&!el.querySelector('svg')&&el.textContent.trim()!=='戻る')return '';
+ if(el.matches('.danger,.destructive')||el.querySelector('.bi-ban,.bi-trash3')||/^(非公開にする|削除する|破棄)$/.test(name))return 'danger';
+ if(el.matches('.primary,.mainicon')||el.querySelector('.bi-broadcast,.bi-plus-square')||/^(今すぐ公開|公開予約|原稿を公開|公開に戻す|日時を保存|保存|作成|追加|反映|一括で公開)$/.test(name))return 'primary';
+ return 'sub'
+}
+function hex(rgb){if(rgb==='rgba(0, 0, 0, 0)')return '';return '#'+rgb.match(/\d+/g).slice(0,3).map(x=>Number(x).toString(16).padStart(2,'0')).join('')}
+function title(el){return (el.querySelector('input')?.getAttribute('aria-label')||el.getAttribute('aria-label')||el.title||el.innerText||'操作').trim().replace(/\s+/g,' ')}
+function setmode(on){
+ changed=on;$('old').setAttribute('aria-pressed',String(!on));$('new').setAttribute('aria-pressed',String(on));
+ if(doc)doc.documentElement.toggleAttribute('data-plan',on)
+}
+function swatch(bg,fg,word){
+ const a=document.createElement('div');a.className='swatch'+(bg?'':' clear');a.style.setProperty('--fill',bg||'#262626');a.style.setProperty('--text',fg);a.textContent=word;
+ const hexcode=document.createElement('small');hexcode.textContent=bg||fg;a.append(hexcode);a.title='背景 '+(bg||'透明')+'　文字 '+fg;return a
+}
+function collect(){
+ if(!doc||doc!==demo.contentDocument)return;
+ const root=doc.documentElement,win=demo.contentWindow;
+ const active=doc.querySelector('dialog[open]')||doc.querySelector('.reference.shown')||doc,totals=[0,0,0],all=[];
+ root.setAttribute('data-reading','');root.removeAttribute('data-plan');
+ for(const el of doc.querySelectorAll('button,label.calendar')){
+  let label=title(el),purpose=kind(el,label);
+  if(purpose)el.dataset.purpose=purpose;else {delete el.dataset.purpose;continue}
+  if(active!==doc&&!active.contains(el))continue;
+  if(!el.getClientRects().length||el.getBoundingClientRect().left>=win.innerWidth||el.getBoundingClientRect().right<=0||el.closest('[inert]')||win.getComputedStyle(el).visibility==='hidden')continue;
+  const st=win.getComputedStyle(el),bg=hex(st.backgroundColor),fg=hex(st.color);
+  totals[!bg?2:fg==='#ffffff'?0:1]++;
+  all.push({label,purpose,bg,fg,off:!!el.disabled})
+ }
+ root.removeAttribute('data-reading');root.toggleAttribute('data-plan',changed);
+ let stamp=JSON.stringify(all);if(key===stamp)return;key=stamp;
+ document.querySelectorAll('#sum b').forEach((x,i)=>x.textContent=totals[i]);
+ $('empty').hidden=all.length!==0;$('caption').textContent='ボタン '+all.length+'件';
+ let chunk=document.createDocumentFragment();
+ for(const {label,purpose,bg,fg,off} of all){
+  const li=document.createElement('li'),text=document.createElement('span'),c=document.createElement('small'),arrow=document.createElement('span');
+  arrow.className='arrow';arrow.textContent='→';text.textContent=label;c.textContent=(bg?'背景 '+bg:'背景なし')+'\n文字 '+fg+(off?'・無効':'');c.style.whiteSpace='pre-line';text.append(c);
+  li.append(text,swatch(bg,fg,fg==='#ffffff'?'白文字':'文字'),arrow,swatch(off?'#484d51':preset[purpose][0],'#ffffff',off?'無効':preset[purpose][1]));chunk.append(li)
+ }
+ $('items').replaceChildren(chunk)
+}
+function watchDemo(){
+ if(watched)watched.disconnect();
+ doc=demo.contentDocument;
+ if(!doc?.querySelector('#app'))return;
+ let style=doc.createElement('style');style.textContent=css;doc.head.append(style);doc.addEventListener('transitionend',e=>{if(e.propertyName==='transform'&&!e.target.matches('button'))collect()});
+ watched=new MutationObserver(()=>{cancelAnimationFrame(renderHandle);renderHandle=requestAnimationFrame(collect)});
+ watched.observe(doc.querySelector('#app'),{subtree:true,attributes:true,attributeFilter:['class','open','style','aria-expanded','aria-pressed','disabled','inert','aria-label'],characterData:true,childList:true});
+ key='';collect();
+}
+function run(){
+ const m=location.hash.match(/^#c(\d{1,2})$/i);number=Number(m?.[1])||23;if(number>names.length)number=23;
+ which.value=number;let token=String(number).padStart(2,'0');
+ $('original').href='./#c'+token;demo.title=names[number-1]+'の試作';
+ document.querySelectorAll('[data-to]').forEach(e=>e.setAttribute('aria-current',String(Number(e.dataset.to)===number)));
+ if(sheet.open)sheet.close();
+ demo.src='./index.html?sample='+number;rail.scrollTop=0
+}
+function goto(n){let target='#c'+String(n).padStart(2,'0');if(location.hash!==target)location.hash=target;else run()}
+names.forEach((x,i)=>which.add(new Option('C'+String(i+1).padStart(2,'0')+'　'+x,i+1)));
+function layout(){if(sheet.open)sheet.close();let block=$('list');(small.matches?sheet:rail).append(block);rail.hidden=small.matches}
+layout();small.addEventListener('change',layout);
+$('old').onclick=()=>setmode(false);$('new').onclick=()=>setmode(true);
+$('inspect').onclick=()=>{collect();sheet.showModal();sheet.scrollTop=0};$('close').onclick=()=>sheet.close();
+$('prev').onclick=()=>goto(number===1?names.length:number-1);$('next').onclick=()=>goto(number===names.length?1:number+1);which.onchange=()=>goto(which.value);
+document.querySelectorAll('[data-to]').forEach(e=>e.onclick=()=>goto(e.dataset.to));
+$('reset').onclick=run;$('composite').onchange=collect;
+window.addEventListener('resize',()=>requestAnimationFrame(collect));
+window.addEventListener('hashchange',run);demo.addEventListener('load',watchDemo);
+window.addEventListener('message',e=>{if(e.source===demo.contentWindow&&Number.isInteger(e.data?.part))goto(e.data.part)});
+run();
+</script></body></html>
