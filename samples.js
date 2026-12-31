@@ -1,34 +1,66 @@
 'use strict';
-const icons={
- info:'M12 8h.01M10.8 11.7H12V17M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0',
- pc:'M4 4h16q2 0 2 2v10H2V6q0-2 2-2M12 17v3M8 20h8',
- mobile:'M7 2h10q1 0 1 2v16q0 2-1 2H7q-1 0-1-2V4q0-2 1-2M11 19h2',
- plus:'M5 12h14M12 5v14',check:'m4 12 5 5L20 6',x:'m5 5 14 14M19 5 5 19',
- expand:'M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5',external:'M14 4h6v6m0-6L10 14M10 5H4v15h15v-6',
- compare:'M3 4h7v16H3zM14 4h7v16h-7z',search:'M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 15l6 6',
- down:'m6 9 6 6 6-6',right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',arrow:'M3 12h17m-6-6 6 6-6 6',
- book:'M12 6c-4-3-7-2-10-1v14c3-1 6-2 10 1 4-3 7-2 10-1V5c-3-1-6-2-10 1v14',
- shelf:'M3 4v16h4V4zM10 4v16M14 5l4-1 4 15-4 1z',
- leaf:'M12 21V8M12 10C6 10 3 7 3 2c5 0 9 3 9 8Zm0 5c0-6 4-10 9-10 0 6-3 10-9 10Z',
- atlas:'m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17',
- dictionary:'M6 3h14v18H6q-3 0-3-3V6q0-3 3-3ZM4 18q0-2 3-2h12M9 12l2.5-6 2.5 6m-4-2h3',
- clock:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 6v6l4 2',
- home:'m2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9',user:'M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21a8 7 0 1 1 16 0',
- globe:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20Z',
- lang:'M2 5h12M8 2v3M12 5c-1 6-5 10-10 12M5 8c1 3 3 5 6 7M12 21l4.7-12 4.8 12M14 17h6',
- pen:'m4 15-1 6 6-1L21 8l-5-5Zm10-10 5 5M3 21h18',bell:'M4 17h16l-2-4V9a6 6 0 1 0-12 0v4zm6 3a2.2 2.2 0 0 0 4 0',
- menu:'M3 5h18M3 12h18M3 19h18',dots:'M4 12h.3m7.6 0h.3m7.6 0h.3',
- moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',sun:'M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
- mark:'M5 3h14v18l-7-5-7 5Z',list:'M3 5h.2M3 12h.2M3 19h.2M8 5h13M8 12h13M8 19h13',read:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 12h8',minus:'M5 12h14',
- compass:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M15.8 8.2l-2.6 5-5 2.6 2.6-5Z'
-};
-function ic(key,n=18,fill='none'){return `<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="${key==='dots'?3.6:1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[key]}"/></svg>`}
+/*! Bootstrap Icons 1.13.1 • https://icons.getbootstrap.com/
+The MIT License (MIT)
 
-Object.assign(icons,{
- copy:'M8 8h12v13H8zM4 16V3h12',reset:'M4 5v6h6M4 11a8 8 0 1 1 2 6',
- gallery:'M3 4h18v6H3zM3 14h18v6H3z',rule:'M3 6h18v12H3zM7 6v5m5-5v3m5-3v5',
- columns:'M3 3h18v18H3zM3 9h18M3 15h18M10 9v12',sliders:'M3 7h5m4 0h9M8 5h4v4H8zM3 17h10m4 0h4m-8-2h4v4h-4z'
-});
+Copyright (c) 2019-2024 The Bootstrap Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+const icons={
+  "home": "<path d=\"M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4z\"/>",
+  "shelf": "<path d=\"M2.5 3.5a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1zm2-2a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM0 13a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 16 13V6a1.5 1.5 0 0 0-1.5-1.5h-13A1.5 1.5 0 0 0 0 6zm1.5.5A.5.5 0 0 1 1 13V6a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5z\"/>",
+  "book": "<path d=\"M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783\"/>",
+  "atlas": "<path fill-rule=\"evenodd\" d=\"M15.817.113A.5.5 0 0 1 16 .5v14a.5.5 0 0 1-.402.49l-5 1a.5.5 0 0 1-.196 0L5.5 15.01l-4.902.98A.5.5 0 0 1 0 15.5v-14a.5.5 0 0 1 .402-.49l5-1a.5.5 0 0 1 .196 0L10.5.99l4.902-.98a.5.5 0 0 1 .415.103M10 1.91l-4-.8v12.98l4 .8zm1 12.98 4-.8V1.11l-4 .8zm-6-.8V1.11l-4 .8v12.98z\"/>",
+  "dictionary": "<path d=\"M5 10.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5m0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5\"/>  <path d=\"M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2\"/>  <path d=\"M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z\"/>",
+  "clock": "<path d=\"M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342zm1.37.71a7 7 0 0 0-.439-.27l.493-.87a8 8 0 0 1 .979.654l-.615.789a7 7 0 0 0-.418-.302zm1.834 1.79a7 7 0 0 0-.653-.796l.724-.69q.406.429.747.91zm.744 1.352a7 7 0 0 0-.214-.468l.893-.45a8 8 0 0 1 .45 1.088l-.95.313a7 7 0 0 0-.179-.483m.53 2.507a7 7 0 0 0-.1-1.025l.985-.17q.1.58.116 1.17zm-.131 1.538q.05-.254.081-.51l.993.123a8 8 0 0 1-.23 1.155l-.964-.267q.069-.247.12-.501m-.952 2.379q.276-.436.486-.908l.914.405q-.24.54-.555 1.038zm-.964 1.205q.183-.183.35-.378l.758.653a8 8 0 0 1-.401.432z\"/>  <path d=\"M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z\"/>  <path d=\"M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5\"/>",
+  "search": "<path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0\"/>",
+  "user": "<path d=\"M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z\"/>",
+  "pen": "<path d=\"M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z\"/>  <path fill-rule=\"evenodd\" d=\"M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z\"/>",
+  "lang": "<path d=\"M4.545 6.714 4.11 8H3l1.862-5h1.284L8 8H6.833l-.435-1.286zm1.634-.736L5.5 3.956h-.049l-.679 2.022z\"/>  <path d=\"M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zm7.138 9.995q.289.451.63.846c-.748.575-1.673 1.001-2.768 1.292.178.217.451.635.555.867 1.125-.359 2.08-.844 2.886-1.494.777.665 1.739 1.165 2.93 1.472.133-.254.414-.673.629-.89-1.125-.253-2.057-.694-2.82-1.284.681-.747 1.222-1.651 1.621-2.757H14V8h-3v1.047h.765c-.318.844-.74 1.546-1.272 2.13a6 6 0 0 1-.415-.492 2 2 0 0 1-.94.31\"/>",
+  "menu": "<path fill-rule=\"evenodd\" d=\"M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5\"/>",
+  "x": "<path d=\"M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z\"/>",
+  "right": "<path fill-rule=\"evenodd\" d=\"M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708\"/>",
+  "check": "<path d=\"M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z\"/>",
+  "reset": "<path fill-rule=\"evenodd\" d=\"M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2z\"/>  <path d=\"M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466\"/>",
+  "copy": "<path d=\"M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z\"/>  <path d=\"M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z\"/>",
+  "gallery": "<path d=\"M3 0h10a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2m0 1a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zm0 8h10a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2m0 1a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1z\"/>",
+  "compare": "<path d=\"M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm8.5-1v12H14a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zm-1 0H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h5.5z\"/>",
+  "note": "<path fill-rule=\"evenodd\" d=\"M6 8V1h1v6.117L8.743 6.07a.5.5 0 0 1 .514 0L11 7.117V1h1v7a.5.5 0 0 1-.757.429L9 7.083 6.757 8.43A.5.5 0 0 1 6 8\"/>  <path d=\"M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2\"/>  <path d=\"M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z\"/>",
+  "pc": "<path d=\"M0 4s0-2 2-2h12s2 0 2 2v6s0 2-2 2h-4q0 1 .25 1.5H11a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1h.75Q6 13 6 12H2s-2 0-2-2zm1.398-.855a.76.76 0 0 0-.254.302A1.5 1.5 0 0 0 1 4.01V10c0 .325.078.502.145.602q.105.156.302.254a1.5 1.5 0 0 0 .538.143L2.01 11H14c.325 0 .502-.078.602-.145a.76.76 0 0 0 .254-.302 1.5 1.5 0 0 0 .143-.538L15 9.99V4c0-.325-.078-.502-.145-.602a.76.76 0 0 0-.302-.254A1.5 1.5 0 0 0 13.99 3H2c-.325 0-.502.078-.602.145\"/>",
+  "mobile": "<path d=\"M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z\"/>  <path d=\"M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2\"/>",
+  "open": "<path fill-rule=\"evenodd\" d=\"M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344 0a.5.5 0 0 1 .707 0l4.096 4.096V11.5a.5.5 0 1 1 1 0v3.975a.5.5 0 0 1-.5.5H11.5a.5.5 0 0 1 0-1h2.768l-4.096-4.096a.5.5 0 0 1 0-.707m0-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707m-4.344 0a.5.5 0 0 1-.707 0L1.025 1.732V4.5a.5.5 0 0 1-1 0V.525a.5.5 0 0 1 .5-.5H4.5a.5.5 0 0 1 0 1H1.732l4.096 4.096a.5.5 0 0 1 0 .707\"/>",
+  "out": "<path fill-rule=\"evenodd\" d=\"M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5\"/>  <path fill-rule=\"evenodd\" d=\"M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z\"/>",
+  "down": "<path fill-rule=\"evenodd\" d=\"M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708\"/>",
+  "switch": "<path fill-rule=\"evenodd\" d=\"M11.5 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L11 2.707V14.5a.5.5 0 0 0 .5.5m-7-14a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L4 13.293V1.5a.5.5 0 0 1 .5-.5\"/>",
+  "pages": "<path d=\"M8.5 2.687c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783\"/>",
+  "star": "<path d=\"M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016m6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0\"/>  <path d=\"m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z\"/>",
+  "mark": "<path fill-rule=\"evenodd\" d=\"M2 15.5V2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.74.439L8 13.069l-5.26 2.87A.5.5 0 0 1 2 15.5M8.16 4.1a.178.178 0 0 0-.32 0l-.634 1.285a.18.18 0 0 1-.134.098l-1.42.206a.178.178 0 0 0-.098.303L6.58 6.993c.042.041.061.1.051.158L6.39 8.565a.178.178 0 0 0 .258.187l1.27-.668a.18.18 0 0 1 .165 0l1.27.668a.178.178 0 0 0 .257-.187L9.368 7.15a.18.18 0 0 1 .05-.158l1.028-1.001a.178.178 0 0 0-.098-.303l-1.42-.206a.18.18 0 0 1-.134-.098z\"/>",
+  "tune": "<path fill-rule=\"evenodd\" d=\"M10.5 1a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4H1.5a.5.5 0 0 1 0-1H10V1.5a.5.5 0 0 1 .5-.5M12 3.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5m-6.5 2A.5.5 0 0 1 6 6v1.5h8.5a.5.5 0 0 1 0 1H6V10a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5M1 8a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2A.5.5 0 0 1 1 8m9.5 2a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V13H1.5a.5.5 0 0 1 0-1H10v-1.5a.5.5 0 0 1 .5-.5m1.5 2.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5\"/>",
+  "motion": "<path d=\"M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103zM2.25 8.184l3.897 1.67a.5.5 0 0 1 .262.263l1.67 3.897L12.743 3.52z\"/>",
+  "reading": "<path d=\"M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783\"/>",
+  "detail": "<path d=\"m2.244 13.081.943-2.803H6.66l.944 2.803H8.86L5.54 3.75H4.322L1 13.081zm2.7-7.923L6.34 9.314H3.51l1.4-4.156zm9.146 7.027h.035v.896h1.128V8.125c0-1.51-1.114-2.345-2.646-2.345-1.736 0-2.59.916-2.666 2.174h1.108c.068-.718.595-1.19 1.517-1.19.971 0 1.518.52 1.518 1.464v.731H12.19c-1.647.007-2.522.8-2.522 2.058 0 1.319.957 2.18 2.345 2.18 1.06 0 1.716-.43 2.078-1.011zm-1.763.035c-.752 0-1.456-.397-1.456-1.244 0-.65.424-1.115 1.408-1.115h1.805v.834c0 .896-.752 1.525-1.757 1.525\"/>",
+  "arrow": "<path fill-rule=\"evenodd\" d=\"M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8\"/>",
+  "swipe": "<path d=\"M1.146 8.354a.5.5 0 0 1 0-.708l2-2a.5.5 0 1 1 .708.708L2.707 7.5h10.586l-1.147-1.146a.5.5 0 0 1 .708-.708l2 2a.5.5 0 0 1 0 .708l-2 2a.5.5 0 0 1-.708-.708L13.293 8.5H2.707l1.147 1.146a.5.5 0 0 1-.708.708z\"/>"
+};
+function ic(key,n=18){
+  return `<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 16 16" fill="currentColor">${icons[key]}</svg>`;
+}
 const labels={
  home:['ホーム','Home','home'],series:['シリーズ','Series','shelf'],story:['ストーリー','Stories','book'],
  setting:['設定集','Worldbuilding','atlas'],dict:['辞書','Dictionary','dictionary'],time:['年表','Timeline','clock'],
@@ -42,62 +74,50 @@ const label=(s,key)=>L(s,...labels[key]);
 const esc=str=>String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const smallScreen=w=>w<=1100;
 const navArea=w=>Math.min(1260,w);
-const gapFor=w=>Math.min(19.2,Math.max(6.4,w/100));
-const artStyle=(s,w)=>`--space:${gapFor(w)}px;--sample-width:${w}px`;
+const artStyle=(s,w)=>`--sample-width:${w}px;--space:${Math.min(19.2,w/100)}px`;
+const probe=s=>s.series==='no'?(s.active==='home'?'series':'home'):(s.active==='setting'?'story':'setting');
+const emblems={A:'pages',B:'book',D:'star',E:'mark'};
 
-function parts(s) {
+function parts(s,id='') {
   const link=(k,withIcon=false,cls='')=>{
     const disabled=s.series==='no'&&domain.includes(k);
-    return `<button data-act="${k}" class="item ${cls}" ${s.active===k?'aria-current="page"':''} ${disabled?'disabled':''}>${withIcon?ic(labels[k][2],19):''}<span>${label(s,k)}</span></button>`;
+    const lock=disabled?`disabled title="${L(s,'シリーズを選ぶと利用できます','Choose a series first')}"`:'';
+    const marker=id&&k===probe(s)&&s.state!=='idle'?`data-preview="${s.state}"`:'';
+    const icon=withIcon?ic(labels[k][2],id==='O'||!id?19:17):'';
+    return `<button data-act="${k}" class="item ${cls}" ${s.active===k?'aria-current="page"':''} ${lock} ${marker}>${icon}<span data-width="${label(s,k)}">${label(s,k)}</span></button>`;
   };
   const group=(body,cls='')=>`<div class="group ${cls}">${body}</div>`;
   const links=(ks,withIcon=false)=>ks.map(k=>link(k,withIcon)).join('');
-  const brand='<button data-act="home" class="brand">Eternalia</button>';
+  const brand=`<button data-act="home" class="brand">${emblems[id]?ic(emblems[id],id==='E'?23:26):''}<span>Eternalia</span></button>`;
   const divider='<i class="separator" aria-hidden="true"></i>';
   const switcher=`<label class="private"><input type="checkbox" data-private ${s.privacy?'checked':''}>${label(s,'privacy')}</label>`;
-  const auth=s.role==='author'?link('admin')+switcher+link('leave',false,'entry'):link('account',true,'entry');
-  const tool=(k,icon)=>`<button data-act="${k}" class="tool" aria-label="${label(s,k)}" title="${label(s,k)}" aria-expanded="false">${ic(icon,22)}</button>`;
+  const auth=s.role==='author'?link('admin')+switcher+link('leave',false,'entry'):link('account',id!=='C'&&id!=='E','entry');
+  const tool=(k,icon)=>`<button data-act="${k}" class="tool" aria-label="${label(s,k)}" title="${label(s,k)}" aria-expanded="false">${ic(icon,id==='O'||smallScreen(s.width)?22:20)}</button>`;
   const locale=tool('locale','lang');
   const find=link('find',true);
-  const tools=group(auth+locale,'tools');
-  return {link,links,brand,group,divider,auth,tool,locale,find,tools};
+  return {link,links,brand,group,divider,auth,tool,locale,find};
 }
-function bar(id,s) {
-  const {link,links,brand,group,divider,auth,tool,locale,find,tools}=parts(s);
-  const band=(body,kind='')=>`<div class="band ${kind}"><div class="bar-row">${body}</div></div>`;
-  const nav=group(links(site)+divider+links(domain),'nav');
+// Shared 01-A. No alternative desktop arrangement, regardless of available space.
+function bar(id,s,density='regular'){
+  const {links,brand,group,divider,auth,tool,locale,find}=parts(s,id);
+  const nav=group(links(site)+divider+links(domain,id==='B'),'nav');
   const right=group(find+divider+auth+locale,'tools push');
-  let html;
-  switch(id){
-    case '01-A':html=band(brand+nav+right);break;
-    case '01-B':html=band(brand+group(links(primary)+find,'push nav')+divider+tools);break;
-    case '01-C':html=band(group(links(site)+find+divider+auth)+brand+group(links(domain)+divider+locale,'end'),'center');break;
-    case '01-D':html=band(brand+group(links(primary)+find,'spread nav')+tools);break;
-    case '03-A':html=band(brand+link('home')+right,'short')+
-      band(link('series',true)+divider+group(links(domain,true),'even'),'sub subtle');break;
-    case '03-B':html=band(brand+right,'short')+band(group(links(primary),'spaced'),'sub paper');break;
-    case '03-C':html=band(group(auth+locale,'tools push'),'sub ocean')+band(brand+nav+group(find,'push'),'short');break;
-    case '03-D':html=band(brand+group(links(site))+right,'short')+band(group(links(domain),'even'),'sub night');break;
-    default:html=band(tool('updates','menu')+brand+group(locale+tool('main','menu'),'push'),'mobile');
-  }
-  const mark=id==='mobile'?'line':s.mark==='auto'?layouts[id][1]:s.mark;
-  return `<div class="bar mark-${mark}" data-bar="${id}">${html}</div>`;
+  const row=smallScreen(s.width)?tool('updates','menu')+brand+group(locale+tool('main','menu'),'push'):brand+nav+right;
+  return `<div class="bar ${smallScreen(s.width)?'mobile':'desktop'}" data-bar="${id}" data-density="${density}"><div class="bar-row">${row}</div></div>`;
 }
-// The hidden samples use the very same type, icons, padding and spacing as the visible ones.
-function measure(states,w){
+function measure(s){
   const box=document.getElementById('measure');
-  box.innerHTML=states.map(s=>`<div class="demo" lang="${s.lang}" style="${artStyle(s,w)}">${ids.map(id=>bar(id,s)).join('')}</div>`).join('');
-  const result=Array.from(box.children,node=>Object.fromEntries(Array.from(node.children,h=>{
-    const rows=Array.from(h.querySelectorAll('.bar-row'),r=>r.getBoundingClientRect().width);
-    return [h.dataset.bar,{need:Math.ceil(Math.max(...rows)),height:h.offsetHeight}];
-  })));
+  const levels=smallScreen(s.width)?['regular']:['regular','compact','tight'];
+  box.innerHTML=levels.map(level=>`<div class="demo" lang="${s.lang}" style="${artStyle(s,s.width)}">${ids.map(id=>bar(id,s,level)).join('')}</div>`).join('');
+  const stats={};
+  for(const level of box.children){
+    for(const el of level.children){
+      const id=el.dataset.bar,need=Math.ceil(el.firstElementChild.getBoundingClientRect().width);
+      if(!stats[id]||stats[id].need>navArea(s.width))stats[id]={need,height:el.offsetHeight,density:el.dataset.density};
+    }
+  }
   box.replaceChildren();
-  return result;
-}
-function resolve(id,s,stats) {
-  if(smallScreen(s.width))return 'mobile';
-  if(id.startsWith('01')&&stats[id].need>navArea(s.width)&&s.mode==='auto')return id.replace('01','03');
-  return id;
+  return stats;
 }
 function bodyText(s) {
   const text=(ja,en)=>L(s,ja,en);
@@ -144,14 +164,13 @@ function bodyText(s) {
   const sub=s.privacy&&s.role==='author'?`<p class="draft">${text('未公開　第二章　風の岬','Unpublished　Chapter II　Cape of Wind')}</p>`:'';
   return `<article><small>${category}</small><h3>${title}</h3>${search}${items.map(row).join('')}${s.active==='story'?passage.map(t=>`<p>${t}</p>`).join(''):''}${sub}${s.active==='find'?hint:''}</article>`;
 }
-function sample(id,s,stats,reader=false) {
-  const actual=resolve(id,s,stats),mobile=actual==='mobile';
-  const width=s.width;
-  const contentW=mobile?width:Math.max(width,stats[actual].need);
-  const story=mobile||reader;
-  return `<div class="window ${story?'reading':''} ${mobile?'phone':''}" data-id="${id}" data-actual="${actual}">
-    <div class="holder"><div class="demo" lang="${s.lang}" style="${artStyle(s,width)};--row-max:${mobile?1260:Math.max(1260,stats[actual].need)}px;width:${contentW}px">
-    ${bar(actual,s)}
+function sample(id,s,stats,reader=false){
+  const mobile=smallScreen(s.width);
+  const story=mobile||reader||page==='pair';
+  const width=Math.max(s.width,stats[id].need);
+  return `<div class="window ${story?'reading':''} ${mobile?'phone':''}" data-id="${id}">
+    <div class="holder"><div class="demo" lang="${s.lang}" style="${artStyle(s,width)};--row-max:${Math.max(1260,stats[id].need)}px;width:${width}px">
+    ${bar(id,s,stats[id].density)}
     ${story?`<div class="book" tabindex="0" aria-label="${L(s,'本文の見本','Sample content')}">${bodyText(s)}</div>`:''}
     </div></div></div>`;
 }

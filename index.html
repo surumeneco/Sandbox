@@ -5,40 +5,45 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>ヘッダーメニューの比較 ｜ Eternalia Sandbox</title>
-  <meta name="description" content="Eternalia の一列型と二段型を同じ条件で比較。配置別の見本、幅の検証、参考事例。">
+  <meta name="description" content="配置01-Aを共通にした5つのヘッダーデザイン。色・文字・余白・現在地の表現を、同じ画面と本文で比較。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23132d48'/%3E%3Cpath d='M6 8h20v4H6zM6 15h13v3H6zM6 21h20v3H6z' fill='%235edaff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="catalog.css?v=4b542084d4">
-  <script src="data.js?v=b0b4495dc0" defer></script>
-  <script src="samples.js?v=50daaf2ff8" defer></script>
-  <script src="catalog.js?v=2d4d061e54" defer></script>
+  <link rel="stylesheet" href="catalog.css?v=ff8b779c9d">
+  <script src="data.js?v=2b041dedd0" defer></script>
+  <script src="samples.js?v=65655a5b02" defer></script>
+  <script src="catalog.js?v=13afc2889a" defer></script>
 </head>
 <body>
   <a href="#content" class="skip">見本へ移動</a>
   <header class="mast">
     <div class="shell">
-      <a class="identity" href="#compare" aria-label="Eternalia Sandbox 比較へ">
-        <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#132d48"/><path d="M6 8h20v4H6zM6 15h13v3H6zM6 21h20v3H6z" fill="#5edaff"/></svg>
-        <span>Eternalia</span><small>Sandbox</small>
+      <a class="identity" data-page="compare" href="#compare" aria-label="Eternalia Sandbox 見本一覧へ">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h26v5H3zm0 9h16v4H3zm0 8h23v5H3z" fill="currentColor"/></svg>
+        Eternalia <small>Sandbox</small>
       </a>
       <nav id="tabs" aria-label="表示を切り替える"></nav>
       <button class="quiet" id="copy" title="現在の条件へのリンクをコピー">リンクをコピー</button>
     </div>
   </header>
   <main class="shell">
-    <div class="intro"><div><h1 id="title">ヘッダーメニューの比較</h1><p id="lead"></p></div><button id="reset" class="quiet">初期化</button></div>
+    <div class="intro"><div><h1><span>01-A</span><b id="title">ヘッダーのデザイン</b></h1><p id="lead"></p></div><button id="reset" class="quiet">初期化</button></div>
     <section class="controls" id="controls" aria-label="全ての見本の表示条件">
-      <div class="line widthline">
-        <label class="widthfield" for="num"><span id="device"></span>画面幅</label>
-        <span class="unit"><input id="num" type="number" inputmode="numeric" min="320" max="1920" value="1280" aria-label="想定する画面幅">px</span>
-        <input id="slider" type="range" min="320" max="1920" value="1280" aria-label="画面幅の調整">
-        <div id="presets" class="presets"></div>
-        <span class="vr"></span><div id="sizing"></div>
+      <div class="line">
+        <div id="interaction"></div><div id="sizing"></div>
+        <button class="quiet" aria-expanded="false" aria-controls="conditions" id="tune">表示条件<span id="currentWidth">1280px</span></button>
       </div>
-      <div class="line options" id="options"></div>
+      <div id="conditions" hidden>
+        <div class="line widthline">
+          <label class="widthfield" for="num"><span id="device"></span>画面幅</label>
+          <span class="unit"><input id="num" type="number" inputmode="numeric" min="320" max="1920" value="1280" aria-label="想定する画面幅">px</span>
+          <input id="slider" type="range" min="320" max="1920" value="1280" aria-label="画面幅の調整">
+          <div id="presets" class="presets"></div>
+        </div>
+        <div class="line" id="options"></div>
+      </div>
     </section>
     <section id="content" tabindex="-1" aria-label="見本と調査結果"></section>
     <noscript>見本の切り替えには JavaScript が必要です。</noscript>
-    <footer><span>Eternalia <b>Sandbox</b></span><span>操作はこの見本内に限られます。ログイン・本文・検索結果は架空です。</span></footer>
+    <footer><span>Eternalia　Sandbox</span><span>本文と認証は見本です。実際のアカウントや公開作品には影響しません。</span></footer>
   </main>
   <dialog id="reader" aria-labelledby="readerTitle"></dialog>
   <div id="language" hidden></div>

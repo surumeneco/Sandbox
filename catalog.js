@@ -2,19 +2,18 @@
 const $=id=>document.getElementById(id);
 const choices=(obj,val)=>Object.entries(obj).map(([k,name])=>`<option value="${k}" ${k===val?'selected':''}>${name}</option>`).join('');
 const seg=(key,obj,val,label)=>`<div class="seg" role="group" aria-label="${label}">${Object.entries(obj).map(([k,name])=>`<button data-option="${key}" data-val="${k}" aria-pressed="${k===val}">${name}</button>`).join('')}</div>`;
-const screenNames={compare:['比較','compare','ヘッダーメニューの比較','01 一列型と 03 二段型。上下の案を選び、同じ条件で配置と高さを比べられます。'],
-  patterns:['8つの見本','gallery','一列型と二段型の見本','一列型はロゴの位置と余白、二段型は上下の役割の違いを比べられます。'],
-  sources:['調査事例 '+examples.length+'件','book','ヘッダーの調査事例','公開ページのPC表示を確認し、上部の配置が一列型・二段型に当てはまる例を抽出しました。']};
-const defaults={width:1280,lang:'ja',role:'guest',series:'yes',active:'story',mark:'auto',mode:'auto',size:'fit',privacy:false,book:'0'};
-const groups={all:'すべて', '01':'01 一列型','03':'03 二段型'};
-const zooms={fit:'全体表示',real:'原寸'};
-const statStates=[['ja','guest','日本語・読者'],['ja','author','日本語・作者'],['en','guest','英語・読者'],['en','author','英語・作者']];
+const screenNames={
+  compare:['見本一覧','gallery','ヘッダーのデザイン','配置を01-Aに固定した5案です。メニューを選ぶと、全案の現在地が変わります。'],
+  pair:['2案を比較','compare','本文と見比べる','2つの見本に同じ内容を表示します。前回の01-Aも選べます。'],
+  sources:['調査ノート','note','ヘッダーの見た目を比べる','小説・漫画、公共機関、技術メディアの9サイトと、3つのデザインシステムを調査しました。']
+};
+const defaults={width:1280,lang:'ja',role:'guest',series:'yes',active:'story',state:'idle',size:'fit',privacy:false,book:'0'};
+const zooms={fit:'全体',real:'原寸'};
+const modes={idle:'通常',hover:'ホバー',focus:'フォーカス',press:'押下'};
 const reader=$('reader'),langMenu=$('language');
-let s={...defaults},pair=['01-A','03-A'],page='compare',group='all',filter='',stats,chart;
+let s={...defaults},pair=['A','D'],page='compare',stats;
 let pendingWidth=0,dialogId='',zoom='fit',drawer=null,langOpener=null,returnButton=null,timer,readerPosition=0;
-const menuIds=Object.fromEntries(ids.map(id=>[id,id+'　'+layouts[id][0]]));
-const cardCode=id=>`<span class="code ${id.startsWith('03')?'two':''}">${id}</span>`;
-
+const menuIds=Object.fromEntries(ids.map(id=>[id,(id==='O'?'':id+'　')+designs[id].name]));
 const presetList=[['390','390'],['1100','1100'],['1101','1101'],['1280','1280'],['1440','1440'],['device','端末幅']];
 const notice=message=>{clearTimeout(timer);$('status').textContent=message;timer=setTimeout(()=>$('status').textContent='',2800)};
 function clampWidth(n){return Math.max(320,Math.min(1920,Math.round(Number(n)||1280)))}
@@ -28,9 +27,7 @@ function cleanState(){
 function route(target=page,params={}){
   const q=new URLSearchParams();
   for(const k in defaults)if(s[k]!==defaults[k])q.set(k,s[k]);
-  if(pair.join(',')!=='01-A,03-A')q.set('ids',pair.join(','));
-  if(target==='patterns'&&group!=='all')q.set('group',group);
-  if(target==='sources'&&filter)q.set('filter',filter);
+  if(pair.join(',')!=='A,D')q.set('ids',pair.join(','));
   for(const [k,v] of Object.entries(params))if(v)q.set(k,v);else q.delete(k);
   return '#'+target+(q.toString()?'?'+q.toString().replaceAll('%2C',','):'');
 }
@@ -44,17 +41,13 @@ function readURL(){
   page=Object.hasOwn(screenNames,dest)?dest:'compare';
   const q=new URLSearchParams(data||'');
   const val=(k,values)=>values.includes(q.get(k))?q.get(k):defaults[k];
-  const old={'1':'01-A','3':'03-A','17':'01-B','18':'01-A','19':'03-A','20':'01-D'};
-  const found=[...new Set((q.get('ids')||'').split(',').map(id=>old[id]||id).filter(id=>ids.includes(id)))];
-  pair=found.length>=2?found.slice(0,2):['01-A','03-A'];
-  group=Object.hasOwn(groups,q.get('group'))?q.get('group'):'all';
-  const source=q.get('filter');
-  filter=ids.includes(source)||['01','03'].includes(source)?source:'';
+  const found=[...new Set((q.get('ids')||'').split(',').filter(id=>ids.includes(id)))];
+  pair=found.length>=2?found.slice(0,2):['A','D'];
   s={width:clampWidth(q.get('width')),lang:val('lang',['ja','en']),role:val('role',['guest','author']),
-    series:val('series',['yes','no']),active:val('active',[...primary,'find','admin']),mark:val('mark',Object.keys(activeNames)),
-    mode:val('mode',['auto','raw']),size:val('size',Object.keys(zooms)),privacy:q.get('privacy')==='true',book:val('book',['0','1'])};
+    series:val('series',['yes','no']),active:val('active',[...primary,'find','admin']),state:val('state',Object.keys(modes)),
+    size:val('size',Object.keys(zooms)),privacy:q.get('privacy')==='true',book:val('book',['0','1'])};
   cleanState();render();window.scrollTo(0,0);
-  if(ids.includes(q.get('item'))&&page==='patterns')document.getElementById('card-'+q.get('item'))?.scrollIntoView({block:'center'});
+  if(ids.includes(q.get('item'))&&page==='compare')document.getElementById('card-'+q.get('item'))?.scrollIntoView({block:'center'});
 }
 function header(){
   $('tabs').innerHTML=Object.entries(screenNames).map(([p,[title,icon]])=>`<a href="${route(p)}" data-page="${p}" ${p===page?'aria-current="page"':''}>${ic(icon,17)}${title}</a>`).join('');
@@ -65,138 +58,169 @@ function header(){
   document.title=screenNames[page][2]+' ｜ Eternalia Sandbox';
 }
 function controls(){
-  $('num').value=s.width;
-  $('slider').value=s.width;
-  $('device').innerHTML=ic(smallScreen(s.width)?'mobile':'pc',18);
+  const mobile=smallScreen(s.width);
+  $('num').value=$('slider').value=s.width;
+  $('currentWidth').textContent=s.width+'px';
+  $('device').innerHTML=ic(mobile?'mobile':'pc',18);
   $('presets').innerHTML=presetList.map(([k,n])=>`<button data-preset="${k}" aria-pressed="${String(s.width)===k}">${n}</button>`).join('');
   $('sizing').innerHTML=seg('size',zooms,s.size,'見本の表示倍率');
-  const setting=(k,label,obj)=>`<div class="setting switch"><span class="legend">${label}</span>${seg(k,obj,s[k],label)}</div>`;
-  const select=(k,label,obj)=>`<label class="setting">${label}<select data-select="${k}">${choices(obj,s[k])}</select></label>`;
+  $('interaction').innerHTML=mobile?'<button data-preset="1280" class="quiet">PCの01-Aに戻す</button>':
+    `<span class="legend">${ic('motion',15)}${label(s,probe(s))}</span>${seg('state',modes,s.state,'操作状態の見本')}`;
+  const setting=(k,name,obj)=>`<div class="setting"><span class="legend">${name}</span>${seg(k,obj,s[k],name)}</div>`;
+  const select=(k,name,obj)=>`<label class="setting">${name}<select data-select="${k}">${choices(obj,s[k])}</select></label>`;
   $('options').innerHTML=setting('lang','言語',{ja:'日本語',en:'English'})+setting('role','利用者',{guest:'読者',author:'作者'})+
     select('series','シリーズ',{yes:'選択済み',no:'未選択'})+
-    (smallScreen(s.width)?'':
-    select('mark','現在地',activeNames)+select('mode','幅不足時',{auto:'二段へ切替',raw:'元の案を維持'}))+
-    '<div class="phone-zoom">'+select('size','倍率',zooms)+'</div>';
+    select('active','現在地',Object.fromEntries([...primary,'find',...(s.role==='author'?['admin']:[])].filter(k=>s.series==='yes'||!domain.includes(k)).map(k=>[k,label(s,k)])));
 }
+// A narrow gallery always includes a legible slice of the same desktop row.
 function scale(node){
   if(!node||!node.isConnected||!node.clientWidth)return;
   const holder=node.firstElementChild,demo=holder.firstElementChild;
-  const full=!!node.closest('dialog');
-  const factor=(full?zoom:s.size)==='fit'?Math.min(1,node.clientWidth/s.width):1;
-  const h=full?Math.max(180,node.clientHeight):node.classList.contains('reading')?465:demo.querySelector('.bar').offsetHeight*factor;
+  const full=!!node.closest('dialog'),mobile=smallScreen(s.width);
+  const miniature=node.closest('.card')?.querySelector('.miniature');
+  const double=!!miniature&&node.clientWidth<875&&s.size==='fit';
+  const fit=(full?zoom:s.size)==='fit'&&!double;
+  const factor=fit?Math.min(1,node.clientWidth/demo.offsetWidth,s.width/demo.offsetWidth):1;
+  const h=full?Math.max(180,node.clientHeight):mobile?420:demo.querySelector('.bar').offsetHeight*factor+(node.classList.contains('reading')?172:0);
   holder.style.width=Math.ceil(demo.offsetWidth*factor)+'px';
   holder.style.height=Math.ceil(h)+'px';
   if(node.classList.contains('reading'))demo.style.height=h/factor+'px';
-  if(holder.offsetWidth>node.clientWidth+1){node.tabIndex=0;node.setAttribute('aria-label','見本を横にスクロール')}else node.removeAttribute('tabindex');
+  const wide=holder.offsetWidth>node.clientWidth+1;
+  if(wide){node.tabIndex=0;node.setAttribute('aria-label','原寸の見本。横にスクロールできます')}else node.removeAttribute('tabindex');
   demo.style.transform='scale('+factor+')';
-  const output=node.closest('.card')?.querySelector('.zoom-indicator');
-  if(output)output.textContent=Math.round(factor*100)+'%';
+  if(miniature){
+    miniature.hidden=!double;
+    if(double){
+      const mini=miniature.firstElementChild,ratio=miniature.clientWidth/demo.offsetWidth;
+      mini.style.transform='scale('+ratio+')';
+      miniature.style.height=Math.ceil(mini.offsetHeight*ratio)+'px';
+    }
+  }
+  const book=demo.querySelector('.book');
+  if(book){
+    book.style.width=wide?node.clientWidth+'px':'';
+    book.classList.toggle('slice',wide);
+  }
+  if(wide&&!mobile&&node.dataset.initial!==String(node.clientWidth)){
+    const main=demo.querySelector('.item[aria-current]')||demo.querySelector('.nav .item');
+    const offset=el=>el.getBoundingClientRect().left-demo.getBoundingClientRect().left;
+    const first=demo.querySelector('[data-act="story"]'),last=demo.querySelector('[data-act="time"]');
+    const groupWidth=offset(last)+last.offsetWidth-offset(first);
+    let start=offset(main)-(node.clientWidth-main.offsetWidth)*.4;
+    if(domain.includes(s.active)){
+      if(groupWidth+6<node.clientWidth&&groupWidth>node.clientWidth*.72)start=offset(first)-(node.clientWidth-groupWidth)/2;
+      else if(groupWidth+6>=node.clientWidth){
+        start=offset(first)-10;
+        if(offset(main)+main.offsetWidth-start>node.clientWidth-4)start=offset(last)+last.offsetWidth-node.clientWidth+10;
+      }
+    }
+    node.scrollLeft=Math.max(0,Math.round(start));
+    node.dataset.initial=String(node.clientWidth);
+  }
+  pinText(node);
   if(full&&$('scaleValue'))$('scaleValue').textContent=Math.round(factor*100)+'%';
+}
+function pinText(node){
+  const book=node.querySelector('.book');
+  if(book)book.style.marginLeft=book.classList.contains('slice')?node.scrollLeft+'px':'';
 }
 const sizeObserver=new ResizeObserver(entries=>entries.forEach(e=>scale(e.target)));
 const watch=root=>root.querySelectorAll('.window').forEach(node=>{scale(node);sizeObserver.observe(node)});
 const unwatch=root=>root.querySelectorAll('.window').forEach(node=>sizeObserver.unobserve(node));
-function metrics(id){
-  const actual=resolve(id,s,stats), {need}=stats[id],missing=need-navArea(s.width);
-  let info=`<span>必要幅 <b>${need}</b> px</span>`;
-  if(missing>0){
-    info=`<span class="warn">${missing} px 不足${id!==actual?' → '+actual:(stats[id].need>s.width?'・横スクロール':'・上限解除')}</span>`;
-  }
-  return `<div class="metrics">${info}<span>高さ <b>${stats[actual].height}</b> px</span><span class="zoom-indicator"></span></div>`;
-}
-function card(id,index=-1){
-  const [title,mark,desc,cost]=layouts[id],switchable=index>=0;
-  const actual=resolve(id,s,stats),changed=actual!==id;
-  const [name,,summary]=layouts[actual];
-  const names=Object.fromEntries(ids.map(x=>[x,x===id?layouts[x][0]:menuIds[x]]));
-  const head=switchable?`<select aria-label="${index?'下':'上'}の案" data-index="${index}">${choices(names,id)}</select>`:`<h2 class="card-head">${title}</h2>`;
-  const candidates=examples.filter(v=>v[2]===id);
-  const ref=candidates.length>1?candidates[0][0]+' ほか'+(candidates.length-1)+'件':candidates[0][0];
-  const marker=activeNames[s.mark==='auto'?mark:s.mark];
-  return `<section id="card-${id}" class="card" aria-label="${id} ${title}">
-    <div class="row-title"><div class="choice">${cardCode(id)}${head}</div>
-    <div class="actions">${metrics(id)}<button class="command" data-read="${id}">${ic('expand',16)}読書画面</button></div></div>
-    ${sample(id,s,stats)}
-    <div class="card-foot"><p>${changed?'幅不足のため '+actual+'「'+name+'」を表示。':''}${summary}</p>
-    <a class="ref" href="${route('sources',{filter:id})}">${ref}を参照 ${ic('right',14)}</a></div>
-    ${switchable?'':`<div class="detail"><b>${marker}</b>${cost}<div class="type-links">
-     ${[0,1].map(i=>`<a class="mini-link" href="${route('compare',{ids:replacePair(i,id).join(',')})}">比較の${i?'下':'上'}に置く ${ic('arrow',14)}</a>`).join('')}</div></div>`}
-    </section>`;
-}
 function replacePair(index,id){
   const p=pair.slice();if(id===p[1-index])p.reverse();else p[index]=id;
   return p;
 }
-function chartTable(){
-  const limit=navArea(s.width);
-  const rows=ids.map(id=>`<tr>
-    <th scope="row"><a href="${route('patterns',{item:id,group:'all'})}">${id}</a></th>
-    ${chart.map((v,i)=>{
-       const n=v[id].need,delta=limit-n;
-       return `<td class="${delta<0?'warn':'ok'} ${statStates[i][0]===s.lang&&statStates[i][1]===s.role?'current':''}">${n} px${delta<0?'（不足 '+(-delta)+'）':''}</td>`;
-    }).join('')}<td>${stats[id].height} px</td></tr>`).join('');
-  return `<section class="matrix"><div class="matrix-head"><div><h2>どこまで一列に収まるか</h2>
-    <p>画面幅 ${s.width} px で、内側に使える幅は最大 ${limit} px。表の数値は切替前の案の必要幅です。</p></div>
-    <button class="mini-link" data-test="worst">英語の作者表示を試す ${ic('arrow',15)}</button></div>
-    <div class="scroller" tabindex="0" aria-label="条件別の幅と高さ"><table class="sizes"><thead><tr><th scope="col">見本</th>
-    ${statStates.map(([lang,role,name])=>`<th scope="col" class="${s.lang===lang&&s.role===role?'current':''}">${name}</th>`).join('')}<th scope="col">高さ</th>
-    </tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="footnote">このブラウザーで、縮小前のラベル・余白・アイコンを含めて計測しています。二段型は長い方の段の幅です。内側の上限は 1260 px。フォントや表示環境により数値は変わります。</p></section>`;
+// WCAG relative luminance of the actual two colors in each pair.
+function contrast(a,b){
+  const y=hex=>hex.slice(1).match(/../g).reduce((sum,channel,i)=>{
+    const v=parseInt(channel,16)/255;
+    return sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));
+  },0);
+  const values=[y(a),y(b)];
+  return ((Math.max(...values)+.05)/(Math.min(...values)+.05)).toFixed(2);
 }
-function statement(){
-  const [one,two]=pair.map(id=>resolve(id,s,stats));
-  const diff=stats[two].height-stats[one].height;
-  if(one===two)return 'この条件では上下とも '+one+' です。「幅不足時」を「元の案を維持」にすると切替前も比べられます。';
-  if(pair.some(id=>stats[id].need>navArea(s.width))&&s.mode==='raw')return '内側の幅制限を外して表示中です。画面からはみ出す部分は見本内で横にスクロールできます。';
-  const label=diff===0?'上下のヘッダーは同じ高さです。':`${diff>0?'上':'下'}の ${diff>0?one:two} は、本文を ${Math.abs(diff)} px 広く表示できます。`;
-  return label+(s.size==='real'?'横スクロールは上下で連動します。':innerWidthPx()<701?'「倍率」で原寸にできます。':'各項目を押すと両方の現在地が切り替わります。');
+function colorPairs(id){
+  const barNode=$('card-'+id).querySelector('.window .bar');
+  const style=getComputedStyle(barNode);
+  const color=key=>{
+    const hex=style.getPropertyValue('--'+key).trim().toUpperCase();
+    return hex.length===4?hex.replace(/[0-9A-F]/g,c=>c+c):hex;
+  };
+  const pairs=[['通常','surface','text']];
+  if(!smallScreen(s.width)){
+    const current={A:['current-bg','current-fg'],B:['current-bg','current-fg'],C:['surface','text'],D:['surface','current-fg'],E:['current-bg','text'],O:['surface','text']};
+    pairs.push(['現在地',...current[id]],['ホバー','over','over-ink'],['押下','press','press-ink']);
+  }
+  return pairs.map(([name,back,ink])=>{
+    const bg=color(back),fg=color(ink);
+    return `<span><b style="background:${bg};color:${fg}">${name}</b>${bg} ／ ${fg}　${contrast(bg,fg)}:1</span>`;
+  }).join('');
+}
+const siteLink=k=>{
+  const [title,url]=(examples[k]||guides[k]);
+  return `<a class="external" href="${url}" target="_blank" rel="noopener noreferrer">${title} ${ic('out',12)}</a>`;
+};
+function notes(id){
+  const d=designs[id];
+  return `<div class="notes"><div class="palette"><h3>${smallScreen(s.width)?'ヘッダー':'メニューの文字'}の配色　<span>背景 ／ 文字　コントラスト比</span></h3><div data-colors="${id}"></div></div><div><h3>デザインの狙い</h3><p>${d.why}</p></div><div><h3>見比べるポイント</h3><p>${d.cost}</p></div>
+    <div><h3>標準幅での指定</h3><p>${d.spec}</p></div>${d.refs.length?`<div><h3>参考にした表現</h3><div class="links">${d.refs.map(siteLink).join('')}</div></div>`:''}</div>`;
+}
+function card(id,index=-1){
+  const d=designs[id],mobile=smallScreen(s.width),metric=stats[id];
+  const mini=mobile?'':`<div class="miniature" aria-hidden="true" inert hidden><div class="demo" lang="${s.lang}" style="${artStyle(s,s.width)};--row-max:${Math.max(1260,metric.need)}px;width:${Math.max(s.width,metric.need)}px">${bar(id,s,metric.density)}</div></div>`;
+  const label=index<0?`<h2><span class="letter">${id}</span>${d.name}</h2>`:
+    `<select data-index="${index}" aria-label="${index?'下':'上'}の案">${choices(menuIds,id)}</select>`;
+  const badge=id==='O'?'比較用':['D','E'].includes(id)?'配色変更':'空色を維持';
+  return `<section class="card" id="card-${id}" data-style="${id}">
+    <div class="row-title">${label}<span class="tag">${badge}</span>
+      <span class="one-liner">${d.headline}</span>
+      <div class="row-actions"><button class="note-btn" data-info="${id}" aria-expanded="false" aria-controls="notes-${id}">設計意図 ${ic('down',12)}</button>
+      <button class="read-btn" data-read="${id}">${ic('open',14)}読書画面</button></div>
+    </div>
+    <div class="stage">${mini}${sample(id,s,stats)}</div>
+    ${metric.need>s.width?`<p class="warn">この条件では一列に ${metric.need}px 必要です。${s.size==='fit'?'全体を縮小して表示します。':'右へスクロールできます。'}</p>`:''}
+    <div id="notes-${id}" hidden>${notes(id)}</div>
+  </section>`;
 }
 function gallery(){
-  const top=page==='compare'?`<p class="spec">${ic('rule',18)}<span>${statement()}</span></p><button class="mini-link" data-swap>上下を入れ替え</button>`:
-    seg('group',groups,group,'配置で絞り込む')+`<a class="mini-link" href="${route('compare')}">${pair.join(' と ')} を比較 ${ic('arrow',15)}</a>`;
-  const list=page==='compare'?pair.map((v,i)=>card(v,i)).join(''):`<div class="collection">${ids.filter(id=>group==='all'||id.startsWith(group)).map(id=>card(id)).join('')}</div>`;
-  return `<div class="content-top">${top}</div>${list}
-    <div class="note">${ic('info',16)}<span>読者は未ログイン、作者はログイン済みの想定です。シリーズ未選択時は作品内の4項目を取り消し線で示します。1100 px 以下では全案で共通のモバイル表示に切り替わります。</span></div>
-    ${chartTable()}`;
-}
-function phone(){
-  return `<div class="content-top"><p class="spec">${ic('mobile',18)}<span>1100 px 以下は全8案で共通です。左右のメニューを開閉できます。</span></p>
-    <button data-preset="1101" class="mini-link">1101 px でPC表示に戻す ${ic('arrow',14)}</button></div>
-    <section class="card"><div class="row-title"><h2 class="card-head">共通モバイル表示</h2><div class="actions"><div class="metrics">${s.width} px ・ 高さ 64 px <span class="zoom-indicator"></span></div><button data-read="${pair[0]}" class="command">${ic('expand',16)}読書画面</button></div></div>
-    ${sample(pair[0],s,stats)}<div class="card-foot"><p>左は更新情報、右は主メニューです。開いた側のボタン、背景、Esc キーのいずれかで閉じます。</p></div></section>`;
+  const compared=page==='pair',mobile=smallScreen(s.width);
+  const info=mobile?'1100px以下は左右のメニューを開いて確認できます。':
+    `<span class="small-tip">${ic('swipe',14)}${s.size==='fit'?'上は全体、下は原寸。横にスワイプできます。':'原寸で左右にスワイプできます。'}</span>`;
+  const top=compared?`<div class="pairbar"><span>${mobile?'モバイル表示':'同じ本文で比較'}</span><button data-swap class="quiet">${ic('switch',14)}上下を入れ替え</button></div>`:'';
+  return `<div class="gallery ${compared?'duo':''}"><div class="tips">${info}${s.series==='no'?'<span>取り消し線の4項目はシリーズ選択後に利用できます。</span>':''}</div>
+    ${top}${(compared?pair:previews).map((id,i)=>card(id,compared?i:-1)).join('')}
+    <div class="after"><p>${mobile?'左右のメニューは共通です。':'A～Cは既定の空色。DとEはヘッダーの背景も変える試案です。'}<br>見本の書体は端末の標準、アイコンはBootstrap Iconsを使用しています。</p>
+    <a class="next-page" href="${route(compared?'compare':'pair')}">${compared?'全案を見る':'2案を本文と比較'} ${ic('arrow',16)}</a></div></div>`;
 }
 function research(){
-  const result=examples.filter(v=>v[2].startsWith(filter));
-  const external=(url,txt)=>`<a class="case-link" href="${url}" rel="noopener noreferrer" target="_blank">${txt} ${ic('external',14)}</a>`;
-  const switchView=(id)=>route('patterns',{item:id,group:'all',width:smallScreen(s.width)?1280:s.width,mode:'raw'});
-  return `<div class="content-top">${seg('filter',{'':'すべて','01':'01 一列型','03':'03 二段型'},filter.slice(0,2),'形式')}
-    <label class="setting">見本別 <select data-select="filter">${choices({'':'全ての案','01':'一列型の全案','03':'二段型の全案',...menuIds},filter)}</select></label></div>
-    <section class="research">
-    <div class="matrix-head"><h2>実際のサービス　${result.length} 件</h2><p>確認期間　2026.12.31 – 2027.01.01</p></div>
-    <table class="sources"><thead><tr><th>サービス</th><th>PCで確認した配置</th><th>見本への応用</th><th>見本へ</th></tr></thead>
-    <tbody>${result.map(([name,url,id,observation,use])=>`<tr><th scope="row">${external(url,name)}</th><td>${observation}</td><td>${use}</td><td><a aria-label="${id} の見本へ" href="${switchView(id)}">${cardCode(id)}</a></td></tr>`).join('')}</tbody></table>
-    <p class="footnote">ロゴと主な操作が一列に並ぶものを 01、役割が異なる二つの帯を使うものを 03 としました。告知だけの帯は数えず、ナビゲーションに使う帯を対象にしています。見本は各サイトの配置の特徴をEternaliaに応用したものです。実際の表示は地域・ログイン状態・時期によって変わります。</p></section>
-    <section class="block"><div class="matrix-head"><h2>設計の参考資料</h2><p>右側の説明は、この見本での使い方です。</p></div>
-    ${guides.map(([org,title,url,note])=>`<div class="guide">${external(url,org+' / '+title)}<p>${note}</p></div>`).join('')}</section>
-    <section class="block"><div class="matrix-head"><h2>比較条件のそろえ方</h2></div>
-    <div class="copytext"><p>${external('https://github.com/surumeneco/Eternalia_Novel/blob/048e5838e5496f13b78d0cedd633064f57c2b699/apps/web/app/layouts/default.vue','Eternalia のヘッダー実装')} で使う項目・言語・基本配色に合わせ、配置と現在地の表示を変えています。PCの内側は最大 1260 px。ロゴの文字は 27.2 px、主要リンクは 16 px、各リンクの高さは 44 px 以上です。</p>
-    <p>幅が足りない一列型は、同じアルファベットの二段型にまとめて切り替える試作です。画面幅 1100 px 以下では、左に更新情報、右に主メニューを置きます。どの条件でも本体の設定は変更しません。</p></div></section>`;
+  const rows=Object.entries(examples).map(([key,[,,word,metric,observed,interpret]])=>{
+    const related=previews.filter(i=>designs[i].refs.includes(key));
+    const samples=related.map(id=>`<a class="letter" aria-label="${id}案の見本" href="${route('compare',{item:id,width:1280})}">${id}</a>`).join('');
+    const detail=key==='digital'?'<span>一般の方</span>':key==='zenn'?'<small>Timeline</small>':key==='kaku'?'<b>新規登録</b>':key==='novema'?'<b>ログイン</b>':key==='novelup'?'<b>新規登録</b>':key==='jump'?'<b>購読</b>':key==='qiita'?'<b>Login</b>':'';
+    return `<tr><th scope="row">${siteLink(key)}<div class="swatch ${key}" aria-hidden="true"><strong>${key==='ichigo'?ic('search',14):''}${word}</strong>${detail}</div><small>${word}　${metric}</small></th>
+      <td>${observed}</td><td><p>${interpret}</p><div class="related">${samples}</div></td></tr>`;
+  }).join('');
+  return `<section class="research"><div class="method"><b>見た目の観察と実測</b><p>公開トップのPC表示を確認し、対象リンクの文字サイズと太さをブラウザーの計算値から採取。数値はCSS pxとfont-weightです。図は比較した特徴だけを描いた模式図で、文字や色、間隔は一部簡略化しています。</p></div>
+    <table><thead><tr><th scope="col">参照先と文字の指定</th><th scope="col">実際の画面で見えた違い</th><th scope="col">今回の案への応用</th></tr></thead><tbody>${rows}</tbody></table>
+    <h2>操作状態の設計に使った資料</h2>${Object.entries(guides).map(([key,g])=>`<div class="guide">${siteLink(key)}<p>${g[2]}</p></div>`).join('')}
+    <p class="method">各社の色や書体をそのまま当てはめず、Eternaliaの配色と端末の標準書体で試作しました。しおりの切り込みや菱形は今回の提案です。</p>
+    <a class="next-page" href="${route('compare')}">見本一覧に戻る ${ic('arrow',15)}</a></section>`;
 }
-
 function paintContent(){
-  unwatch($('content'));
-  if(page==='sources')$('content').innerHTML=research();
-  else {
-    if(!smallScreen(s.width)){
-      const key=[s.width,s.series,s.mark,s.active,s.privacy].join('-');
-      if(!chart||chart.key!==key){
-        chart=measure(statStates.map(([lang,role])=>({...s,lang,role})),s.width);
-        chart.key=key;
-      }
-      stats=chart[statStates.findIndex(([lang,role])=>lang===s.lang&&role===s.role)];
+  const content=$('content');
+  const open=[...content.querySelectorAll('[data-info][aria-expanded="true"]')].map(x=>x.dataset.info);
+  unwatch(content);
+  if(page==='sources')content.innerHTML=research();
+  else{
+    stats=measure(s);
+    content.innerHTML=gallery();
+    for(const row of content.querySelectorAll('[data-colors]'))row.innerHTML=colorPairs(row.dataset.colors);
+    for(const id of open){
+      const btn=content.querySelector('[data-info="'+id+'"]');
+      if(btn){btn.setAttribute('aria-expanded','true');$(btn.getAttribute('aria-controls')).hidden=false}
     }
-    $('content').innerHTML=smallScreen(s.width)?phone():gallery();
-    watch($('content'));
+    watch(content);
   }
 }
 function render(complete=true){
@@ -211,23 +235,22 @@ function focusTarget(node){if(node&&!node.disabled)node.focus({preventScroll:tru
 function drawReader(onlyWindow=false){
   closeLang(false);closeDrawer(false);
   unwatch(reader);
-  const mid=smallScreen(s.width);
+
   const frame=sample(dialogId,s,stats,true);
   if(!onlyWindow){
     reader.innerHTML=`<div class="reader-head"><h2 id="readerTitle">読書画面</h2>
-      ${mid?'<span class="metric">共通モバイル</span>':`<select aria-label="読書画面の案" id="readerSelect">${choices(menuIds,dialogId)}</select>`}
+      <select aria-label="読書画面の案" id="readerSelect">${choices(menuIds,dialogId)}</select>
       <button class="quiet" data-close>${ic('x',18)}閉じる</button>
       </div><div class="reader-controls">
       <label><span id="sizeValue">${s.width} px</span><input type="range" id="readerWidth" aria-label="読書画面の幅" min="320" max="1920" value="${s.width}"></label>
       <span id="summary"></span><div class="spec"><span id="scaleValue"></span>${seg('zoom',zooms,zoom,'読書画面の倍率')}</div></div>${frame}`;
   }else reader.querySelector('.window').outerHTML=frame;
-  const actual=resolve(dialogId,s,stats);
-  $('summary').textContent=mid?'左に更新情報・右にメニュー':(actual===dialogId?dialogId:dialogId+' → '+actual)+'　高さ '+stats[actual].height+' px';
+  $('summary').textContent=smallScreen(s.width)?'左右のメニュー':'高さ '+stats[dialogId].height+' px';
   $('sizeValue').textContent=s.width+' px';
   watch(reader);reader.querySelector('.book').scrollTop=readerPosition;
 }
 function showReader(id){
-  dialogId=id;zoom=s.size;readerPosition=0;
+  dialogId=id;zoom=innerWidthPx()<875&&!smallScreen(s.width)?'real':s.size;readerPosition=0;
   closeDrawer(false);closeLang(false);
   returnButton=document.querySelector('[data-read="'+id+'"]');
   reader.showModal();drawReader();focusTarget(reader.querySelector('[data-close]'));
@@ -296,17 +319,20 @@ function act(btn){
   else if([...primary,'find','admin'].includes(key))s.active=key;
   readerPosition=0;
   const oldScroll=node.scrollLeft;
+  const oldPositions=new Map([...document.querySelectorAll('#content .window')].map(el=>[el.dataset.id,el.scrollLeft]));
   render(false);
+  if(!reader.open&&s.size==='real')document.querySelectorAll('#content .window').forEach(el=>el.scrollLeft=oldPositions.get(el.dataset.id)||0);
   const next=(reader.open?reader:$('content')).querySelector('.window[data-id="'+id+'"]');
   if(next){
-    next.scrollLeft=oldScroll;
+    if((reader.open?zoom:s.size)==='real')next.scrollLeft=oldScroll;
+    pinText(next);
     const target=next.querySelector('.query input')||next.querySelector('[data-act="'+restore+'"]')||next.querySelector('[data-act="'+(s.role==='author'?'admin':'account')+'"]')||next.querySelector('.brand');
     focusTarget(target);
   }
 }
 function setWidth(value){
   const w=clampWidth(value);if(w===s.width){$('num').value=w;return}
-  const changed=smallScreen(w)!==smallScreen(s.width);
+  const changed=smallScreen(w)!==smallScreen(s.width);$('currentWidth').textContent=w+'px';
   s.width=w;closeLang(false);closeDrawer(false);paintContent();
   if(changed)controls();
   else{
@@ -314,29 +340,19 @@ function setWidth(value){
     document.querySelectorAll('#presets button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.preset===String(w))));
   }
   if(reader.open){
-    if(changed){
-      if(smallScreen(w)){
-        $('readerSelect').outerHTML='<span id="readerMobile" class="metric">共通モバイル</span>';
-      }else{
-        reader.querySelector('.reader-head .metric').outerHTML=`<select aria-label="読書画面の案" id="readerSelect">${choices(menuIds,dialogId)}</select>`;
-      }
-    }
     drawReader(true);
   }
   syncURL();
 }
 function chooseOption(k,val){
   if(reader.open)readerPosition=reader.querySelector('.book')?.scrollTop||0;
-  if(k==='group')group=val;
-  else if(k==='filter')filter=val;
-  else if(k==='zoom')zoom=val;
+  if(k==='zoom')zoom=val;
   else {
     s[k]=val;
     if(k==='series'){s.active=val==='yes'?'story':'series';s.book='0'}
   }
   render(false);
   const owner=reader.open?reader:document;
-  if(k==='size'&&document.querySelector('.phone-zoom')?.offsetWidth){focusTarget(document.querySelector('[data-select="size"]'));return}
   focusTarget(owner.querySelector('[data-option="'+k+'"][data-val="'+val+'"]')||owner.querySelector('[data-select="'+k+'"]'));
 }
 async function copyUrl(){
@@ -363,9 +379,12 @@ document.addEventListener('click',e=>{
   if(d.read)return showReader(d.read);
   if('close'in d){reader.close();return}
   if('swap'in d){pair.reverse();render(false);focusTarget(document.querySelector('[data-swap]'));return}
-  if(d.test){s.role='author';s.lang='en';render(false);$('controls').scrollIntoView({block:'start'});return}
+  if(d.info||btn.id==='tune'){
+    const panel=$(btn.getAttribute('aria-controls'));
+    panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));return;
+  }
   if(btn.id==='copy')return copyUrl();
-  if(btn.id==='reset'){s={...defaults};pair=['01-A','03-A'];filter='';group='all';render(false);notice('表示条件を初期値に戻しました')}
+  if(btn.id==='reset'){s={...defaults};pair=['A','D'];render(false);notice('表示条件を初期値に戻しました')}
 });
 document.addEventListener('change',e=>{
   const el=e.target;
@@ -425,7 +444,8 @@ document.addEventListener('focusin',e=>{
 document.addEventListener('scroll',e=>{
   if(!langMenu.hidden&&!langMenu.contains(e.target))closeLang(false);
   const v=e.target;
-  if(page!=='compare'||s.size!=='real'||!v.matches?.('#content .window'))return;
+  if(v.matches?.('.window'))pinText(v);
+  if(page!=='pair'||s.size!=='real'||!v.matches?.('#content .window'))return;
   const other=Array.from($('content').querySelectorAll('.window')).find(node=>node!==v);
   if(!other)return;
   const overflow=v.scrollWidth-v.clientWidth;
@@ -440,5 +460,6 @@ window.addEventListener('resize',()=>{closeLang(false);document.querySelectorAll
 window.addEventListener('hashchange',readURL);
 $('reset').insertAdjacentHTML('afterbegin',ic('reset',15));
 $('copy').insertAdjacentHTML('afterbegin',ic('copy',16));
+$('tune').insertAdjacentHTML('afterbegin',ic('tune',15));
 readURL();
-if(document.fonts)document.fonts.ready.then(()=>{chart=null;if(page!=='sources')render(false)});
+if(document.fonts)document.fonts.ready.then(()=>{if(page!=='sources')render(false)});
