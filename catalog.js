@@ -90,15 +90,15 @@ function pinUI(){
  el('pinLink').setAttribute('aria-label',`比較する見本を表示。現在${pins.length}件`);
  document.querySelectorAll('[data-pin]').forEach(btn=>{
   const on=pins.includes(+btn.dataset.pin);btn.innerHTML=pinBtn(on);btn.setAttribute('aria-pressed',on);
-  btn.setAttribute('aria-label',patterns[+btn.dataset.pin-1][0]+'を比較'+(on?'から外す':'に追加'));btn.title=btn.getAttribute('aria-label');
+  btn.setAttribute('aria-label',(on?'比較から外す':'比較に追加')+'　'+patterns[+btn.dataset.pin-1][0]);btn.title=btn.getAttribute('aria-label');
  });
  document.querySelector('.dock')?.remove();
- if(pins.length&&page!=='compare'&&page!=='sources'&&!dialog.open){
+ if(pins.length&&page!=='compare'&&!dialog.open){
   document.body.insertAdjacentHTML('beforeend',`<div class="dock"><button class="del" data-action="clear" aria-label="選択を解除">${ic('x')}</button><span>${pins.length} / 4 件</span><button class="go" data-action="goCompare">選んだ見本を見る ${ic('arrow',16)}</button></div>`);
  }
 }
 let timer;
-function tell(s){el('live').textContent=s;clearTimeout(timer);timer=setTimeout(()=>{el('live').textContent=''},2600)}
+function tell(s){const live=dialog.open&&el('limitNote')||el('live');live.textContent=s;clearTimeout(timer);timer=setTimeout(()=>{live.textContent=''},3200)}
 function pick(id){
  if(pins.includes(id))pins=pins.filter(x=>x!==id);
  else if(pins.length<4)pins.push(id);else return tell('4件まで選べます。選択済みの見本を一つ外してください。');
@@ -106,7 +106,7 @@ function pick(id){
 }
 function refs(id,full=false){
  const a=patterns[id-1],n=related(id).length;
- return id<17?`<button class="sourceLink" data-refs="${id}" aria-label="${esc(a[0])}の参考事例${n}件"><span class="muted">${a[4]}、${a[5]} など</span>${full?'参考事例を確認':'事例'} ${n}件 ${ic('right',14)}</button>`:'';
+ return id<17?`<button class="sourceLink" data-refs="${id}" aria-label="参考事例${n}件　${esc(a[0])}"><span class="muted">${a[4]}、${a[5]} など</span>${full?'参考事例を確認':'事例'} ${n}件 ${ic('right',14)}</button>`:'';
 }
 function layoutPicker(id){
  return id===1?`<label class="selectLabel alignment">配置${selectInput('layout',[['start','左揃え'],['apart','左右に分離'],['center','ロゴ中央']],pref.layout,'一列型の配置')}</label>`:'';
@@ -120,7 +120,7 @@ function setLayout(name){
 function sampleRow(id){
  let [name,desc]=patterns[id-1];
  return `<article class="row" id="row${id}"><div class="topline"><div class="rowTitle"><span class="id">${number(id)}</span><h2>${name}</h2></div>
-  <div class="actions"><button class="openBtn" data-detail="${id}" aria-label="${name}を拡大して試す" title="拡大して試す">${ic('expand',17)}<span class="iconText">拡大</span></button><i></i><button class="pinBtn" data-pin="${id}"></button></div></div>
+  <div class="actions"><button class="openBtn" data-detail="${id}" aria-label="拡大して試す　${name}" title="拡大して試す">${ic('expand',17)}<span class="iconText">拡大</span></button><i></i><button class="pinBtn" data-pin="${id}"></button></div></div>
   <div class="sample" data-demo="${id}"></div><div class="brief">${layoutPicker(id)}<p>${device==='mobile'&&id===1?'下段を横にスクロールすると、すべての行き先が見えます。':desc}</p>${refs(id)}</div></article>`;
 }
 function sourceTable(){
@@ -176,7 +176,7 @@ function detail(id,d=device){
  <div class="modalTools">${screenType(d,'detailDevice')}${items.length>1?`<div class="stepper"><button data-step="${step(-1)}" aria-label="前の見本">${ic('left',16)}</button><button data-step="${step(1)}" aria-label="次の見本">${ic('right',16)}</button></div>`:''}</div>
  <div class="sample ${d==='mobile'?'devicePhone':''}" id="large"></div>
  ${layoutPicker(id)}<div class="explain"><div><h3>使いどころ</h3><p>${plus}</p></div><div><h3>確認したい点</h3><p>${minus}</p></div></div>
- <div class="linksRow">${refs(id,true)}<button class="pinBtn" data-pin="${id}"></button></div></div>`);
+ <p id="limitNote" class="hint" role="status"></p><div class="linksRow">${refs(id,true)}<button class="pinBtn" data-pin="${id}"></button></div></div>`);
  mountDemo(el('large'),id,d,true);pinUI();
 }
 function about(){
