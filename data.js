@@ -17,7 +17,7 @@ const designs={
     name:'細線と菱形',headline:'細い罫線の中央に小さな菱形。文字と余白を主役に。',short:'細い下線と菱形',
     spec:'60px ／ 15px・400 ／ 現在地 700 ／ 字間 0.06em ／ 下線 2px',
     why:'ブランド名の字間は広めにし、本文と同じ標準書体を使った。メニューの絵を省き、現在地には文字幅の罫線と菱形を付けた。',
-    cost:'空色を保つ3案で最も低い。細い印は縮小表示で見落としやすいので原寸でも見比べたい。',refs:['kaku','novema','zenn','primer']
+    cost:'空色を保つ案で最も低い。細い印は縮小表示で見落としやすいので原寸でも見比べたい。',refs:['kaku','novema','zenn','primer']
   },
   D:{
     name:'夜の航路',headline:'濃紺の帯に白い文字。現在地の下辺だけに空色を残す。',short:'濃紺に空色の下線',
@@ -31,17 +31,64 @@ const designs={
     why:'上端の空色でブランドを残し、現在地の淡い面に短い縦線を足した。タイトルとログインを濃色にして、左右の端をはっきりさせた。',
     cost:'細かい文字にも濃い色を使える。暗い読書面では白い帯の境界とログインが強く目に入る。',refs:['ndl','novema','qiita']
   },
+  F:{
+    name:'章のタブ',headline:'開いている項目の下辺を消し、暗い本文からタブが立ち上がる形に。',short:'本文につながるタブ',
+    spec:'68px ／ 15px・500 ／ 現在地 700 ／ 上の角 10px ／ 下の曲線 8px',
+    why:'Berry’s Cafeで選ばれた「小説」の下辺が白い本文に溶け込む点に注目。Eternaliaでは本文色をそのままタブに使い、根元を左右に広げた。',
+    cost:'どの項目の本文を開いているか、帯と本文の境目で分かる。暗い背景が途切れる画面では、このつながりが弱くなる。',refs:['berry','shincho','cms','gov']
+  },
+  G:{
+    name:'四つの索引',headline:'作品内の4項目を一つの枠に収め、現在地の区画だけを濃紺に。',short:'細い仕切りと反転',
+    spec:'64px ／ 15px・500 ／ 現在地 700 ／ 枠 1px ／ 外側の角 7px',
+    why:'KADOKAWAの短い区切りと、コミックシーモアの選択区画を組み合わせた。作品内の4項目は隙間をなくし、両端だけに丸みを付けた。',
+    cost:'ホーム・シリーズと作品内の行き先を、枠の有無でも区別できる。枠が強いぶん、設定を切り替える操作にも見えやすい。',refs:['cmoa','kadokawa','walker','apple']
+  },
+  H:{
+    name:'絵入り目次',headline:'6つの絵の下に名前を並べ、選択中の絵だけ丸い印で抜く。',short:'絵の下に項目名',
+    spec:'80px ／ 14px・500 ／ 現在地 700 ／ 線画 22px ／ 文字まで 6px',
+    why:'JR東日本のように、項目名を隠さず絵の中心をそろえた。検索やログインは小さな絵を横に添え、移動と操作で見た目を変えた。',
+    cost:'短い「辞書」「年表」にも目印が残る。Bの横並びより高さが8px増えるので、読書画面の一行目まで含めて比べたい。',refs:['jr','nintendo','narou','cmoa','material']
+  },
+  I:{
+    name:'かぎ括弧',headline:'淡い水色にゆったり組んだ文字。現在地だけを「　」で囲む。',short:'文字を囲むかぎ括弧',
+    spec:'66px ／ 16px・500 ／ 現在地 700 ／ 字間 0.07em ／ 括弧の線 2px',
+    why:'博物館や書店で見た、余白で独立させた見出しを参考にした。メニューから絵と塗りを引き、文章の一節のように左上と右下へ括弧を添えた。',
+    cost:'見出しを順に読みやすく、文字の長さが変わっても印の大きさは一定。離れて見ると、面で示すFより現在地が控えめ。',refs:['tnm','kyohaku','yurindo','shincho']
+  },
+  J:{
+    name:'星空の帯',headline:'夜空に空色の斜め帯を差し込み、文字は水平に保つ。',short:'星の地紋と斜めの帯',
+    spec:'72px ／ 15px・600 ／ 現在地 700 ／ 帯の傾き 12度 ／ 添え線 2px',
+    why:'背景に絵を通す表現を、濃紺の上下に散らした小さな星で試した。文字の後ろは無地に保ち、現在地の帯と短い斜線に空色を使った。',
+    cost:'暗い本文のまま、選択中の一語に空色を集められる。長い語を選んだときは帯が広がり、静かな読書面では装飾が強く感じられる。',refs:['pokemon','nippon','narou','walker']
+  },
   O:{
-    name:'前回の見本',headline:'前回の01-Aの外観を比較用に再現。',short:'比較用の従来案',
+    name:'初期の見本',headline:'初期の01-Aの外観を比較用に再現。',short:'比較用の従来案',
     spec:'68px ／ 16px・650 ／ 下線 3px ／ 言語ボタン 44px',
     why:'ロゴの右にリンクを置き、現在地に太い下線、言語ボタンに濃色の四角を置いた。',
-    cost:'比較条件をそろえるため、書体は端末の標準、図記号はBootstrap Iconsに統一。前回のスクリーンショットとは差がある。',refs:[]
+    cost:'比較条件をそろえるため、書体は端末の標準、図記号はBootstrap Iconsに統一。初期のスクリーンショットとは差がある。',refs:[]
   }
 };
 const ids=Object.keys(designs);
 const previews=ids.filter(id=>id!=='O');
+const fresh=previews.slice(previews.indexOf('F'));
+const previous=previews.slice(0,previews.indexOf('F'));
+const sets={new:fresh,previous,all:[...fresh,...previous]};
+const counterparts={F:'A',G:'B',H:'B',I:'C',J:'D',A:'F',B:'H',C:'I',D:'J',E:'I'};
 // Observed first-party PC pages. Miniatures show selected visual cues, not captured pixels.
 const examples={
+  berry:['Berry’s Cafe','https://www.berrys-cafe.jp/','小説','約20px / 700','「小説」は白、「コミック」は灰色。上の角だけが丸く、選んだ区画の下辺が消えて白い本文と一続きに見える。','現在地と本文に同じ背景色を使い、二つの間の線をなくす。'],
+  shincho:['新潮社','https://www.shinchosha.co.jp/','会社情報','16px / 500','上段の黒文字は枠なし。下段の「本・雑誌・ウェブ」だけが上下の線まで届く黒い長方形に白い文字。','上下の余白を塗る範囲で、文字を大きくせず強弱を付ける。'],
+  cmoa:['コミックシーモア','https://www.cmoa.jp/','はじめて','12px / 400','右上は線画の下に短い名前。ジャンル列は上端の色と縦線で区切り、「総合」だけ橙色の面に白い文字。','縦に絵と文字を組む方法と、区画を丸ごと反転する方法を別々に試す。'],
+  kadokawa:['KADOKAWA','https://www.kadokawa.co.jp/','文芸書','13px / 700','白地のジャンル列に短い縦線が並ぶ。「文芸書」の字間は−0.65px、「文庫」は6.5px。短い語の見かけの幅を広げている。','短い語が詰まって見えないよう、仕切りの内側に余白を確保する。'],
+  walker:['BOOK☆WALKER','https://bookwalker.jp/','総合','14px / 700','「総合」と隣の「読み放題」はどちらも太さ700。現在地の紺の丸形と白い文字が、ほかの灰色の文字から浮き上がる。','太さの差が出にくい書体でも、背景と文字の明暗を入れ替えて現在地を示す。'],
+  jr:['JR東日本','https://www.jreast.co.jp/','鉄道・きっぷ','14px / 600','上に緑の絵、中央に黒い文字、下に小さな下向きの印。短い語も長い語も絵の中心がそろう。','絵とラベルを縦にそろえる。開閉しないリンクには下向きの印を付けない。'],
+  nintendo:['任天堂','https://www.nintendo.com/jp/','本体・グッズ','14px / 700','中央は字間0.84pxの文字だけ。右端は細い縦線で分け、淡い絵の下に10pxの名前を添える。','同じ帯でも、移動先と補助操作で絵の位置や大きさを変える。'],
+  narou:['小説家になろう','https://syosetu.com/','ブックマーク','14px / 400','青緑の帯に白い絵と文字が横並び。右のユーザ登録は帯と同じ高さの橙色の長方形。','絵と文字の色を合わせ、強い色面を一か所だけに置く。'],
+  tnm:['東京国立博物館','https://www.tnm.jp/','展示・催し物','16px / 700','白地に黒に近い太字で、字間は1px。大きな項目間の余白に対し、補助リンクは縦線と小さな絵で細かく区切る。','主な項目は字間と余白で区切り、印は現在地に絞る。'],
+  kyohaku:['京都国立博物館','https://www.kyohaku.go.jp/jp/','ご利用案内','14px / 700','主な見出しは黒の太字だけ。上の観覧料・アクセスは同じ14pxでも太さ400で、小さな絵と薄い仕切りがある。','項目の重要度を文字の太さで分け、補助操作にだけ絵を添える。'],
+  yurindo:['有隣堂','https://www.yurindo.co.jp/','よくあるご質問','15px / 500','生成りの背景に、緑のロゴと補助リンク。主な見出しには黒い文字を使い、横の間隔を広く取っている。','背景を白から少しだけ色の付いた紙色へ寄せる。主な文字には濃い色を残す。'],
+  pokemon:['ポケットモンスター','https://www.pokemon.co.jp/','図鑑','12px / 400','背景の絵柄がメニューの下まで連続する。中央の白い大文字には影があり、右端の「図鑑」は白い絵の下に文字が付く。','背景の絵を上下の余白へ限定し、文字の後ろの明るさを一定にする。'],
+  nippon:['nippon.com','https://www.nippon.com/ja/','JAPAN LIFE','16px / 700','濃紺の細い帯の下に、明るい青の帯が続く。中央の太い英字も、右端の線画も白で統一。','同じ青の明暗で面を分け、暗い部分では文字と絵を白にそろえる。'],
   kaku:['カクヨム','https://kakuyomu.jp/','マイページ','12.6px / 400','白に濃い小さな文字。ログインは文字だけで、新規登録だけが青い丸形。','強い塗りを一か所に絞る。'],
   novema:['ノベマ！','https://novema.jp/','読む・探す','約13px / 900','太い文字に短い細線。ログインは白文字で、黒に近い面の角は6px。','同じ小ささでも、太さと下線で存在感を変える。'],
   jump:['少年ジャンプ＋','https://shonenjumpplus.com/','連載一覧','15px / 700','赤い帯と白い文字。購読の白い丸形だけは文字と背景の色が逆転する。','色面を反転させ、帯の中に視線の行き先を作る。'],
@@ -53,6 +100,10 @@ const examples={
   qiita:['Qiita','https://qiita.com/','Trend','14px / 600','現在地は太めの緑の下線。認証の2操作は同じ角丸8pxで枠と塗りを使い分ける。','選択の印と実行ボタンの形に別の役割を持たせる。']
 };
 const guides={
+  cms:['CMS Design System','https://design.cms.gov/v/9.0.0/components/tabs/','選んだフォルダーが手前に来るという視覚表現を、Fの本文とつながる形に応用した。'],
+  gov:['GOV.UK Design System','https://design-system.service.gov.uk/components/tabs/','タブをページ移動に使わないという区別を踏まえ、Fもほかの案と同じく移動先を選ぶ見本とした。現在地には aria-current を使っている。'],
+  apple:['Apple Human Interface Guidelines','https://developer.apple.com/design/human-interface-guidelines/segmented-controls','関連する選択肢をつないで一つの枠に入れる考え方をGへ。英語と日本語で文字数が違うため、区画幅は内容に合わせた。'],
+  material:['Material Design 3','https://m3.material.io/components/tabs','アイコンと文字の組を中央に配置する考え方を、Hの絵と見出しの縦位置に使った。'],
   dads:['デジタル庁 デザインシステム','https://design.digital.go.jp/dads/components/horizontal-menu/','水平メニューの例は現在地を青い文字と下罫で示す。デジタル庁サイト自体の丸枠とは別の表現。'],
   primer:['GitHub Primer','https://primer.style/product/components/underline-nav/guidelines/','UnderlineNavの下線で現在の項目を知らせる考え方を、文字幅に合わせた印に使用。'],
   carbon:['IBM Carbon','https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-header/specifications','ヘッダーのリンクは選択中の下罫、ホバーの背景、フォーカスの枠、押下時の背景を分けて指定。']

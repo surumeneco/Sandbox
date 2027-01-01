@@ -3,15 +3,15 @@ const $=id=>document.getElementById(id);
 const choices=(obj,val)=>Object.entries(obj).map(([k,name])=>`<option value="${k}" ${k===val?'selected':''}>${name}</option>`).join('');
 const seg=(key,obj,val,label)=>`<div class="seg" role="group" aria-label="${label}">${Object.entries(obj).map(([k,name])=>`<button data-option="${key}" data-val="${k}" aria-pressed="${k===val}">${name}</button>`).join('')}</div>`;
 const screenNames={
-  compare:['見本一覧','gallery','ヘッダーのデザイン','配置を01-Aに固定した5案です。メニューを選ぶと、全案の現在地が変わります。'],
-  pair:['2案を比較','compare','本文と見比べる','2つの見本に同じ内容を表示します。前回の01-Aも選べます。'],
-  sources:['調査ノート','note','ヘッダーの見た目を比べる','小説・漫画、公共機関、技術メディアの9サイトと、3つのデザインシステムを調査しました。']
+  compare:['見本一覧','gallery','ヘッダーのデザイン','全10案で配置は共通です。メニューを選ぶと、すべての見本の現在地が変わります。'],
+  pair:['2案を比較','compare','本文と見比べる','2つの見本に同じ内容を表示します。追加案と前回の案を組み合わせられます。'],
+  sources:['調査ノート','note','ヘッダーの調査ノート','今回の13サイトと前回の9サイト、計22サイトの比較です。下部に7件の設計資料を掲載しています。']
 };
-const defaults={width:1280,lang:'ja',role:'guest',series:'yes',active:'story',state:'idle',size:'fit',privacy:false,book:'0'};
+const defaults={set:'new',width:1280,lang:'ja',role:'guest',series:'yes',active:'story',state:'idle',size:'fit',privacy:false,book:'0'};
 const zooms={fit:'全体',real:'原寸'};
 const modes={idle:'通常',hover:'ホバー',focus:'フォーカス',press:'押下'};
 const reader=$('reader'),langMenu=$('language');
-let s={...defaults},pair=['A','D'],page='compare',stats;
+let s={...defaults},pair=['F','I'],page='compare',stats;
 let pendingWidth=0,dialogId='',zoom='fit',drawer=null,langOpener=null,returnButton=null,timer,readerPosition=0;
 const menuIds=Object.fromEntries(ids.map(id=>[id,(id==='O'?'':id+'　')+designs[id].name]));
 const presetList=[['390','390'],['1100','1100'],['1101','1101'],['1280','1280'],['1440','1440'],['device','端末幅']];
@@ -27,7 +27,7 @@ function cleanState(){
 function route(target=page,params={}){
   const q=new URLSearchParams();
   for(const k in defaults)if(s[k]!==defaults[k])q.set(k,s[k]);
-  if(pair.join(',')!=='A,D')q.set('ids',pair.join(','));
+  if(pair.join(',')!=='F,I')q.set('ids',pair.join(','));
   for(const [k,v] of Object.entries(params))if(v)q.set(k,v);else q.delete(k);
   return '#'+target+(q.toString()?'?'+q.toString().replaceAll('%2C',','):'');
 }
@@ -42,10 +42,12 @@ function readURL(){
   const q=new URLSearchParams(data||'');
   const val=(k,values)=>values.includes(q.get(k))?q.get(k):defaults[k];
   const found=[...new Set((q.get('ids')||'').split(',').filter(id=>ids.includes(id)))];
-  pair=found.length>=2?found.slice(0,2):['A','D'];
-  s={width:clampWidth(q.get('width')),lang:val('lang',['ja','en']),role:val('role',['guest','author']),
+  pair=found.length>=2?found.slice(0,2):['F','I'];
+  s={set:val('set',Object.keys(sets)),width:clampWidth(q.get('width')),lang:val('lang',['ja','en']),role:val('role',['guest','author']),
     series:val('series',['yes','no']),active:val('active',[...primary,'find','admin']),state:val('state',Object.keys(modes)),
     size:val('size',Object.keys(zooms)),privacy:q.get('privacy')==='true',book:val('book',['0','1'])};
+  const target=q.get('item');
+  if(previews.includes(target)&&!sets[s.set].includes(target))s.set=fresh.includes(target)?'new':'previous';
   cleanState();render();window.scrollTo(0,0);
   if(ids.includes(q.get('item'))&&page==='compare')document.getElementById('card-'+q.get('item'))?.scrollIntoView({block:'center'});
 }
@@ -149,8 +151,13 @@ function colorPairs(id){
   };
   const pairs=[['通常','surface','text']];
   if(!smallScreen(s.width)){
-    const current={A:['current-bg','current-fg'],B:['current-bg','current-fg'],C:['surface','text'],D:['surface','current-fg'],E:['current-bg','text'],O:['surface','text']};
+    const current={A:['current-bg','current-fg'],B:['current-bg','current-fg'],C:['surface','text'],D:['surface','current-fg'],E:['current-bg','text'],
+      F:['current-bg','current-fg'],G:['current-bg','current-fg'],H:['surface','text'],I:['surface','current-fg'],J:['current-bg','current-fg'],O:['surface','text']};
     pairs.push(['現在地',...current[id]],['ホバー','over','over-ink'],['押下','press','press-ink']);
+  }
+  if(id==='H'&&!smallScreen(s.width)){
+    if(primary.includes(s.active))pairs.push(['選択中の絵','current-bg','current-fg']);
+    else pairs[1]=['現在地','current-bg','current-fg'];
   }
   return pairs.map(([name,back,ink])=>{
     const bg=color(back),fg=color(ink);
@@ -163,15 +170,17 @@ const siteLink=k=>{
 };
 function notes(id){
   const d=designs[id];
+  const other=counterparts[id];
+  const compareLink=other&&page==='compare'?`<div><h3>本文と並べて確認</h3><a class="external" href="${route('pair',{ids:id+','+other})}">${id} と ${other}「${designs[other].name}」を比較 ${ic('arrow',14)}</a></div>`:'';
   return `<div class="notes"><div class="palette"><h3>${smallScreen(s.width)?'ヘッダー':'メニューの文字'}の配色　<span>背景 ／ 文字　コントラスト比</span></h3><div data-colors="${id}"></div></div><div><h3>デザインの狙い</h3><p>${d.why}</p></div><div><h3>見比べるポイント</h3><p>${d.cost}</p></div>
-    <div><h3>標準幅での指定</h3><p>${d.spec}</p></div>${d.refs.length?`<div><h3>参考にした表現</h3><div class="links">${d.refs.map(siteLink).join('')}</div></div>`:''}</div>`;
+    <div><h3>標準幅での指定</h3><p>${d.spec}</p></div>${d.refs.length?`<div><h3>参考にした表現</h3><div class="links">${d.refs.map(siteLink).join('')}</div></div>`:''}${compareLink}</div>`;
 }
 function card(id,index=-1){
   const d=designs[id],mobile=smallScreen(s.width),metric=stats[id];
   const mini=mobile?'':`<div class="miniature" aria-hidden="true" inert hidden><div class="demo" lang="${s.lang}" style="${artStyle(s,s.width)};--row-max:${Math.max(1260,metric.need)}px;width:${Math.max(s.width,metric.need)}px">${bar(id,s,metric.density)}</div></div>`;
   const label=index<0?`<h2><span class="letter">${id}</span>${d.name}</h2>`:
     `<select data-index="${index}" aria-label="${index?'下':'上'}の案">${choices(menuIds,id)}</select>`;
-  const badge=id==='O'?'比較用':['D','E'].includes(id)?'配色変更':'空色を維持';
+  const badge=id==='O'?'比較用':['D','E','I','J'].includes(id)?'配色変更':'空色を維持';
   return `<section class="card" id="card-${id}" data-style="${id}">
     <div class="row-title">${label}<span class="tag">${badge}</span>
       <span class="one-liner">${d.headline}</span>
@@ -188,23 +197,40 @@ function gallery(){
   const info=mobile?'1100px以下は左右のメニューを開いて確認できます。':
     `<span class="small-tip">${ic('swipe',14)}${s.size==='fit'?'上は全体、下は原寸。横にスワイプできます。':'原寸で左右にスワイプできます。'}</span>`;
   const top=compared?`<div class="pairbar"><span>${mobile?'モバイル表示':'同じ本文で比較'}</span><button data-swap class="quiet">${ic('switch',14)}上下を入れ替え</button></div>`:'';
-  return `<div class="gallery ${compared?'duo':''}"><div class="tips">${info}${s.series==='no'?'<span>取り消し線の4項目はシリーズ選択後に利用できます。</span>':''}</div>
-    ${top}${(compared?pair:previews).map((id,i)=>card(id,compared?i:-1)).join('')}
-    <div class="after"><p>${mobile?'左右のメニューは共通です。':'A～Cは既定の空色。DとEはヘッダーの背景も変える試案です。'}<br>見本の書体は端末の標準、アイコンはBootstrap Iconsを使用しています。</p>
-    <a class="next-page" href="${route(compared?'compare':'pair')}">${compared?'全案を見る':'2案を本文と比較'} ${ic('arrow',16)}</a></div></div>`;
+  const filter=compared?'':`<div class="showset">${seg('set',{new:'追加 5案',previous:'前回 5案',all:'全10案'},s.set,'見本を絞り込む')}
+    <a class="round-link" href="${route('sources')}">${ic('note',15)}${s.set==='previous'?'前回の9サイト':s.set==='all'?'22サイトの調査':'追加の13サイト'} ${ic('arrow',14)}</a></div>`;
+  return `<div class="gallery ${compared?'duo':''}">${filter}<div class="tips">${info}${s.series==='no'?'<span>取り消し線の4項目はシリーズ選択後に利用できます。</span>':''}</div>
+    ${top}${(compared?pair:sets[s.set]).map((id,i)=>card(id,compared?i:-1)).join('')}
+    <div class="after"><p>${mobile?'左右のメニューは共通です。':'A〜C・F〜Hは既定の空色。D・E・I・Jは背景色も変更した試案です。'}<br>見本の書体は端末の標準、アイコンはBootstrap Iconsを使用しています。</p>
+    <a class="next-page" href="${route(compared?'compare':'pair')}">${compared?'見本一覧に戻る':'2案を本文と比較'} ${ic('arrow',16)}</a></div></div>`;
 }
 function research(){
-  const rows=Object.entries(examples).map(([key,[,,word,metric,observed,interpret]])=>{
+  const details={
+    berry:'<b>コミック</b>',shincho:'<b>本・雑誌・ウェブ</b>',cmoa:`<b>${ic('basket',21)}カート</b>`,
+    kadokawa:'<b>文庫</b>',walker:'<span>読み放題</span>',jr:`<b>${ic('bag',18)}おでかけ</b>`,
+    nintendo:`<b>${ic('search',15)}さがす</b>`,narou:'<b>ユーザ登録</b>',tnm:'<span>来館案内</span>',
+    kyohaku:`<b>${ic('note',14)}観覧料</b>`,yurindo:'<b>お知らせ</b>',pokemon:`<b>${ic('search',16)}検索</b>`,nippon:'<span>CULTURE</span>',
+    digital:'<span>一般の方</span>',zenn:'<small>Timeline</small>',kaku:'<b>新規登録</b>',novema:'<b>ログイン</b>',novelup:'<b>新規登録</b>',jump:'<b>購読</b>',qiita:'<b>Login</b>'
+  };
+  const glyphs={ichigo:'search',jr:'train',narou:'shelf',cmoa:'pages',pokemon:'star'};
+  const rows=entries=>entries.map(([key,[,,word,metric,observed,interpret]])=>{
     const related=previews.filter(i=>designs[i].refs.includes(key));
-    const samples=related.map(id=>`<a class="letter" aria-label="${id}案の見本" href="${route('compare',{item:id,width:1280})}">${id}</a>`).join('');
-    const detail=key==='digital'?'<span>一般の方</span>':key==='zenn'?'<small>Timeline</small>':key==='kaku'?'<b>新規登録</b>':key==='novema'?'<b>ログイン</b>':key==='novelup'?'<b>新規登録</b>':key==='jump'?'<b>購読</b>':key==='qiita'?'<b>Login</b>':'';
-    return `<tr><th scope="row">${siteLink(key)}<div class="swatch ${key}" aria-hidden="true"><strong>${key==='ichigo'?ic('search',14):''}${word}</strong>${detail}</div><small>${word}　${metric}</small></th>
+    const samples=related.map(id=>`<a class="letter" aria-label="${id}案の見本" href="${route('compare',{item:id,width:1280,set:fresh.includes(id)?null:'previous',series:null,state:null,active:null})}">${id}</a>`).join('');
+    const detail=details[key]||'';
+    return `<tr><th scope="row">${siteLink(key)}<div class="swatch ${key}" aria-hidden="true"><strong>${glyphs[key]?ic(glyphs[key],key==='jr'?18:key==='cmoa'?21:15):''}${word}</strong>${detail}</div><small>${word}　${metric}</small></th>
       <td>${observed}</td><td><p>${interpret}</p><div class="related">${samples}</div></td></tr>`;
   }).join('');
-  return `<section class="research"><div class="method"><b>見た目の観察と実測</b><p>公開トップのPC表示を確認し、対象リンクの文字サイズと太さをブラウザーの計算値から採取。数値はCSS pxとfont-weightです。図は比較した特徴だけを描いた模式図で、文字や色、間隔は一部簡略化しています。</p></div>
-    <table><thead><tr><th scope="col">参照先と文字の指定</th><th scope="col">実際の画面で見えた違い</th><th scope="col">今回の案への応用</th></tr></thead><tbody>${rows}</tbody></table>
-    <h2>操作状態の設計に使った資料</h2>${Object.entries(guides).map(([key,g])=>`<div class="guide">${siteLink(key)}<p>${g[2]}</p></div>`).join('')}
-    <p class="method">各社の色や書体をそのまま当てはめず、Eternaliaの配色と端末の標準書体で試作しました。しおりの切り込みや菱形は今回の提案です。</p>
+  const entries=Object.entries(examples);
+  const boundary=entries.findIndex(([k])=>k==='kaku');
+  const table=(id,title,items)=>`<h2 id="${id}">${title}</h2><table aria-labelledby="${id}"><thead><tr><th scope="col">参照先と文字の指定</th><th scope="col">実際の画面で見えた違い</th><th scope="col">各案への応用</th></tr></thead><tbody>${rows(items)}</tbody></table>`;
+  const section=(key,title)=>`<button class="quiet" data-jump="${key}">${title} ${ic('down',12)}</button>`;
+  const parts=[table('newSites','追加調査　13サイト',entries.slice(0,boundary)),table('oldSites','前回の調査　9サイト',entries.slice(boundary))];
+  if(s.set==='previous')parts.reverse();
+  return `<section class="research"><div class="method"><b>見た目の観察と実測</b><p>公開トップのPC表示から、対象の文字サイズ（CSS px）と太さ（font-weight）を取得。図は配色と形を簡略化しています。英字を押すと対応する案が開きます。</p></div>
+    <div class="links">${section('newSites','追加の13サイト')}${section('oldSites','前回の9サイト')}${section('references','設計資料')}</div>
+    ${parts.join('')}
+    <h2 id="references">形と操作状態の参考資料</h2>${Object.entries(guides).map(([key,g])=>`<div class="guide">${siteLink(key)}<p>${g[2]}</p></div>`).join('')}
+    <p class="method">見本にはEternaliaの配色と端末の標準書体を使用しました。かぎ括弧や星の地紋、斜めの帯などは、この画面に合わせて考えた表現です。</p>
     <a class="next-page" href="${route('compare')}">見本一覧に戻る ${ic('arrow',15)}</a></section>`;
 }
 function paintContent(){
@@ -368,6 +394,7 @@ document.addEventListener('click',e=>{
   const btn=target.closest('button');
   if(!btn||btn.disabled)return;
   const d=btn.dataset;
+  if(d.jump){const heading=$(d.jump);heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView();return}
   if(d.act)return act(btn);
   if(d.option)return chooseOption(d.option,d.val);
   if(d.lang){
@@ -384,7 +411,7 @@ document.addEventListener('click',e=>{
     panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));return;
   }
   if(btn.id==='copy')return copyUrl();
-  if(btn.id==='reset'){s={...defaults};pair=['A','D'];render(false);notice('表示条件を初期値に戻しました')}
+  if(btn.id==='reset'){s={...defaults};pair=['F','I'];render(false);notice('表示条件を初期値に戻しました')}
 });
 document.addEventListener('change',e=>{
   const el=e.target;
