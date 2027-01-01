@@ -46,27 +46,8 @@ h1 { font-size:clamp(25px,2.6vw,34px); letter-spacing:.015em; line-height:1.4; f
 .seg button[aria-pressed=true],.solid { color:white; background:var(--ink) }
 .solid { display:inline-flex; align-items:center; justify-content:center; padding:10px 18px; font-size:14px; font-weight:600; gap:12px; border-radius:7px; white-space:nowrap }
 .seg button:focus-visible { z-index:1 }
-.narrow { display:none }
-.sheet, .panel,.insights,.sources,.observations,.rec { border-radius:14px; background:var(--white); border:1px solid var(--rule); box-shadow:0 2px 4px #182f4105 }
-.sheet { padding:0 8px 8px }
-.matrix { display:grid; grid-template-columns:218px 1fr; gap:6px; align-items:stretch }
-.matrix+.matrix { margin-top:6px }
-.matrix.ruler { margin:0; padding:0; min-height:52px; color:var(--muted); font-size:13px; font-weight:600; align-items:center }
-.legend { margin-left:14px; display:flex; align-items:center; gap:9px }
-.legend small { font-size:11px; padding:1px 6px; border:1px solid var(--rule); border-radius:4px }
-.rowlink { display:flex; align-items:center; gap:12px; padding:9px 10px 9px 14px; font-size:16px; font-weight:680; height:100%; border-radius:7px }
-.rowlink small { display:block; margin-top:2px; font-size:12px; font-weight:400; color:var(--muted) }
-.rowlink em { display:inline-block; font-size:11px; margin-left:8px; font-weight:640; border-radius:4px; padding:1px 6px; color:var(--accent); background:var(--tint); font-style:normal; vertical-align:2px }
+.panel,.insights,.sources,.observations,.rec { border-radius:14px; background:var(--white); border:1px solid var(--rule); box-shadow:0 2px 4px #182f4105 }
 .code,.plan b { font:650 13px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace; font-variant-numeric:tabular-nums; letter-spacing:.04em; color:var(--accent) }
-.go { margin-left:auto; color:var(--muted); display:flex; align-items:center; font-size:12px; font-weight:500; gap:4px }
-.go span { display:none }
-.columns { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)) }
-.col { display:flex; align-items:center; justify-content:center; min-width:0 }
-.ruler .col { flex-direction:column; line-height:1.4 }
-.matrix .strip { border-radius:5px; min-height:75px }
-.strip a.col { position:relative; z-index:0 }
-.strip a.col:focus-visible { outline:3px dashed var(--focus); outline-offset:-4px }
-.mobile-label { display:none }
 .footnote,.hint,#pin-note,.scrollhint { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:13px }
 .footnote { margin:14px 0 0 2px; align-items:flex-start }
 .footnote svg { margin-top:2px }
@@ -74,7 +55,7 @@ h1 { font-size:clamp(25px,2.6vw,34px); letter-spacing:.015em; line-height:1.4; f
 .rec p { max-width:52em }
 .rec h2,.observations h2,.insights h2 { font-size:18px; line-height:1.5 }
 .panel { padding:14px 18px }
-.plan { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; border:0; padding:0 }
+.plan { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; border:0; padding:0 }
 .plan button,.phase button { border:1px solid var(--rule); padding:8px }
 .plan [aria-pressed=true] b { color:var(--white) }
 .options { display:flex; gap:15px; align-items:center; flex-wrap:wrap; border-top:1px solid var(--rule); margin-top:14px; padding-top:14px }
@@ -144,19 +125,19 @@ h1 { font-size:clamp(25px,2.6vw,34px); letter-spacing:.015em; line-height:1.4; f
 .tones .strip { gap:30px; padding:14px; min-height:104px }
 .tones small { display:block }
 @media(hover:hover) {
-  #share:hover,#reset:hover,.seg button[aria-pressed=false]:hover,.rowlink:hover { background:var(--soft); color:var(--ink) }
+  #share:hover,#reset:hover,.seg button[aria-pressed=false]:hover { background:var(--soft); color:var(--ink) }
   .solid:hover { background:var(--accent) }
-  #views a:hover,.rowlink:hover .go { color:var(--accent) }
+  #views a:hover { color:var(--accent) }
   .text-link-out:hover { text-decoration:underline }
-  .strip a.col:hover::after { content:""; position:absolute; inset:auto calc(50% - 6px) 0; border:6px solid transparent; border-bottom:6px solid currentColor }
 }
 
-/* Eternalia. All samples use the same hit area and the same current-page mark. */
+/* Eternalia • 01-A / C */
 .sample {
   --header:#00bfff; --header-text:#001c26; --navigation:#005f7f; --reverse:#fff;
   --menu:#00394c; --bright:#7fdfff; --hover:#99e5ff; --press:#72dbff; --pressed:#004c66;
   --focus:#002a33; --dark-focus:#7fe9ff; --panel:#262626; --soft-panel:#333;
   --line:#666; --copy:#e5e5e5; --note:#b2b2b2; --top:#3f6f7f; --bottom:#003f15;
+  --nav-shade:#00ace5; --nav-shade-down:#00a2d8;
   --inset:12.8px; --width:2px; --offset:2px;
   color:var(--header-text); font:initial; font-size:1rem; line-height:1.75; text-align:left;
 }
@@ -183,58 +164,60 @@ h1 { font-size:clamp(25px,2.6vw,34px); letter-spacing:.015em; line-height:1.4; f
 .v0 .text-link:is(.h,.point,.p) { --fillet:var(--navigation); color:var(--reverse); border-color:var(--header-text) }
 .v0 .icon:is(.h,.point,.p) { box-shadow:inset 0 0 0 1px currentColor }
 .v0 .icon:is(.p,:active) { --fillet:var(--menu); color:var(--reverse) }
-/* C1 • pale fill */
-.v1 .item:is(.h,.point) { --fillet:var(--hover) }
-.v1 .item:is(.p,:active) { --fillet:var(--press) }
 
-/* C2 • top rule */
-.v2 .item:is(.h,.point,.p,:active)::before {
-  content:""; position:absolute; top:2px; left:18%; right:18%; height:3px; background:currentColor;
+/* The single header row controls the height. The links stretch with it. */
+.stage:not(.v0) .rail { padding-block:0 }
+.stage:not(.v0) .links { align-self:stretch; align-items:stretch; gap:0; margin-inline:-2px }
+.stage:not(.v0) .links .divider { align-self:center; margin-inline:calc(var(--inset) + 2px) }
+.stage:not(.v0) .langwrap { align-self:stretch }
+:is(.sample:not(.v0) .rail,.sample.full-strip) .item {
+  align-self:stretch; padding:0 calc(var(--inset) + 3px); border:0; background:transparent;
+  min-height:44px; box-shadow:none; height:auto; --edge:transparent; --edge-w:0px;
 }
-.v2 .item:is(.f,:focus-visible)::after { content:""; position:absolute; top:-6px; left:-5px; right:-5px; height:3px; background:var(--focus) }
-.v2 .item:is(.p,:active) { --fillet:var(--bright); box-shadow:none }
-.v2 .item:is(.p,:active)::before { top:0; inset-inline:0; height:5px }
-/* C3 • corner marks and a continuous chamfered focus ring */
-.v3 .item:is(.h,.point,.p,:active)::before {
-  content:""; position:absolute; inset:2px 1px; --arm:10px; --tick:linear-gradient(currentColor 0 0);
-  background:var(--tick) left top / var(--arm) 2px, var(--tick) left top / 2px var(--arm),
-    var(--tick) right bottom / var(--arm) 2px, var(--tick) right bottom / 2px var(--arm);
-  background-repeat:no-repeat;
+.sample:not(.v0) .rail .item.icon { padding:0 }
+.sample:not(.v0) .rail .icon .ink {
+  width:44px; height:44px; justify-content:center; border:1px solid currentColor;
 }
-
-.v3 .item:is(.p,:active) { --fillet:var(--bright); box-shadow:none }
-.v3 .item:is(.p,:active)::before { --arm:16px }
-@supports (clip-path:polygon(evenodd,0 0,100% 0,0 100%)) {
-  .v3 .item:is(.f,:focus-visible) { outline-color:transparent }
-  .v3 .item:is(.f,:focus-visible)::after {
-    content:""; pointer-events:none; position:absolute; inset:-5px; background:var(--focus);
-    clip-path:polygon(evenodd, 8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px,8px 0,
-      9px 2px,calc(100% - 9px) 2px,calc(100% - 2px) 9px,calc(100% - 2px) calc(100% - 9px),calc(100% - 9px) calc(100% - 2px),9px calc(100% - 2px),2px calc(100% - 9px),2px 9px,9px 2px);
-  }
+.sample:not(.v0) .rail .icon:is(.h,.point,.f,:focus-visible,.p,:active,.opened,[aria-expanded=true]) .ink { border-color:transparent }
+:is(.sample:not(.v0) .rail,.sample.full-strip) .here .ink::before {
+  inset:auto calc(var(--inset) + 3px) calc(50% - 17px);
 }
-/* C4 • reverse only the label. The diamond stays on the header. */
-.v4 { --offset:1px }
-.v4 .item:is(.h,.point,.p,:active)::before {
-  content:""; position:absolute; inset:7px 4px; background:var(--navigation);
+:is(.sample:not(.v0) .rail,.sample.full-strip) .here .ink::after { bottom:calc(50% - 19px) }
+:is(.sample:not(.v0) .rail,.sample.full-strip) .item::before {
+  content:""; position:absolute; inset:0; pointer-events:none; background:var(--fillet);
+  border-inline:var(--edge-w) solid var(--edge);
 }
-.v4 .icon:is(.h,.point,.p,:active)::before { inset:4px }
-.v4 .item:is(.h,.point,.p,:active) .ink { color:var(--reverse) }
-.v4 .here .ink::before,.v4 .here .ink::after { color:var(--header-text) }
-.v4 .item:is(.p,:active) { box-shadow:none }
-.v4 .item:is(.p,:active)::before { inset:4px 1px 6px; background:var(--pressed) }
-.v4 .icon:is(.p,:active)::before { inset:1px }
-/* C5 • lower highlight */
-.v5 .item:is(.f,:focus-visible) { --fillet:var(--hover) }
-.v5 .item:is(.h,.point,.p,:active)::before {
-  content:""; position:absolute; inset:auto 10% 10px; height:10px; background:var(--hover);
+/* Reserve the two outside pixels for the focus outline. The target includes that perimeter. */
+:is(.sample:not(.v0) .rail,.sample.full-strip) .item:is(.f,:focus-visible) { outline:none }
+:is(.sample:not(.v0) .rail,.sample.full-strip) .item:is(.f,:focus-visible)::after {
+  content:""; position:absolute; pointer-events:none; inset:2px;
+  outline:2px solid var(--focus); outline-offset:0; z-index:2;
 }
-.v5 .item:is(.h,.point):is(.f,:focus-visible)::before { background:var(--header) }
-.v5 .item:is(.p,:active) { box-shadow:none }
-.v5 .item:is(.p,:active)::before { height:20px; background:var(--bright) }
-.sample:not(.v0) .icon:is(.opened,[aria-expanded=true]) { --fillet:var(--menu); color:var(--reverse) }
-.v1 .item.icon:is(.opened,[aria-expanded=true]):is(.h,.point) { --fillet:var(--navigation) }
-.v5 .item.icon:is(.opened,[aria-expanded=true])::before { background:var(--navigation) }
-.v3 .item.icon:is(.h,.point,.p,:active)::before { inset:3px }
+:is(.v1 .rail,.v1.full-strip) .item:is(.f,:focus-visible) { --fillet:var(--bright) }
+:is(.v1 .rail,.v1.full-strip) .item:is(.h,.point) { --fillet:var(--hover) }
+:is(.v1 .rail,.v1.full-strip) .item:is(.p,:active) { --fillet:var(--press) }
+.v2 .rail .item:is(.h,.point,.f,:focus-visible,.p,:active) {
+  --fillet:var(--navigation); --focus:var(--dark-focus); color:var(--reverse)
+}
+.v2 .rail .item:is(.p,:active) { --fillet:var(--pressed) }
+.v3 .rail .item:is(.h,.point,.f,:focus-visible,.p,:active) {
+  --fillet:var(--nav-shade); --edge:var(--navigation); --edge-w:1px;
+}
+.v3 .rail .item:is(.p,:active) { --edge-w:3px; --fillet:var(--nav-shade-down); --edge:var(--header-text) }
+.v4 .rail .item:is(.h,.point,.f,:focus-visible) { --fillet:var(--bright); --slant-inset:clamp(0px,calc(var(--inset) - 6px),4px); z-index:2 }
+.sample.v4 .rail .item:is(.h,.point,.f,:focus-visible):not(:is(.p,:active,[aria-expanded=true],.opened))::before {
+  inset-inline:var(--slant-inset); transform:skewX(-8deg);
+}
+.sample.v4 .rail .item:is(.f,:focus-visible):not(:is(.p,:active,[aria-expanded=true],.opened))::after {
+  inset-inline:calc(var(--slant-inset) + 2px); transform:skewX(-8deg);
+}
+.v4 .rail .item:is(.p,:active) { --fillet:var(--press) }
+.sample:not(.v0) .rail .item.icon:is(.opened,[aria-expanded=true]) {
+  --fillet:var(--menu); --focus:var(--dark-focus); color:var(--reverse); --edge-w:0;
+}
+.sample:not(.v0) .rail .item.icon:is(.opened,[aria-expanded=true]):is(.point,.h) { --fillet:var(--navigation) }
+.sample:not(.v0) .rail .item.icon:is(.opened,[aria-expanded=true]):is(.p,:active) { --fillet:var(--pressed) }
+.insights .sample.full-strip { min-height:68px; height:68px }
 .sample.dark,.sample .drawer,.sample .pop,.sample .context { --focus:var(--dark-focus); color:var(--copy); background:var(--panel); --fillet:var(--panel) }
 .dark .item { --fillet:var(--panel) }
 /* Full-size previews */
@@ -282,19 +265,23 @@ h1 { font-size:clamp(25px,2.6vw,34px); letter-spacing:.015em; line-height:1.4; f
 .drawer .item.point { --fillet:var(--navigation); color:var(--reverse); border-color:var(--header-text) }
 .stage:not(.v0) .drawer .item.point:not(.here) { --fillet:var(--soft-panel); border-color:transparent }
 .stage:not(.v0) .drawer .item.here.point { box-shadow:inset 0 0 0 1px currentColor }
-.stage.v5 .drawer .item.point::before { background:var(--navigation) }
-.stage.v5 .drawer .item.here.point::before { background:var(--pressed) }
 .stage .drawer .item:active { --fillet:var(--pressed); color:var(--reverse) }
 @container (width < 320px) {
+  .phone .rail { padding-inline:6px; gap:5px }
+}
+@container (width < 290px) {
   .phone .rail { display:grid; grid-template-columns:repeat(3,1fr); justify-items:center; padding:0 0 7px; gap:0 }
   .phone .brand { grid-area:1 / 1 / 2 / -1; font-size:1.7rem; line-height:1.2 }
   .phone .langwrap { margin:0 }
   .phone .pop { left:50%; right:auto; transform:translateX(-50%) }
   .phone .scrim,.phone .drawer { top:86px }
+  .phone:not(.v0) .rail { padding-bottom:0; grid-template-rows:auto 52px }
+  .phone:not(.v0) .rail .item.icon { margin:0; width:100%; height:auto }
+  .phone:not(.v0) .langwrap { justify-self:stretch; width:100% }
+  .phone:not(.v0) :is(.scrim,.drawer) { top:calc(2.04rem + 54px) }
 }
 @media(forced-colors:active) {
-  .sample .item:is(.f,:focus-visible) { outline-color:Highlight!important }
-  .v3 .item::after { display:none }
+  .sample .item:is(.f,:focus-visible),.sample .item:is(.f,:focus-visible)::after { outline-color:Highlight!important }
   .sample .item:is(.point,.h,.p,:active) .ink { text-decoration:underline }
   .sample .here .ink::before,.sample .here .ink::after { forced-color-adjust:none; background:CanvasText }
   .seg button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-4px }
@@ -303,16 +290,12 @@ h1 { font-size:clamp(25px,2.6vw,34px); letter-spacing:.015em; line-height:1.4; f
 @media (max-width:1175px) {
   .scrollhint { display:flex }
   .viewport { container-type:inline-size }
-  .stage.pc { container-type:normal; min-height:198px }
+  .stage.pc { container-type:normal; min-height:198px; min-width:1366px }
+  .stage.pc .rail { --inset:11.38px; gap:13.66px }
   .stage.pc .context { position:sticky; left:0; width:100cqw; margin:0; padding:12px }
   .pc .paper { min-height:104px; padding:10px 14px }
   .pc .paper h3 { margin:1px 0; font-size:17px }
   .pc .paper p { font-size:14px }
-  .matrix { grid-template-columns:182px 1fr }
-  .rowlink { padding-inline:6px; gap:8px; font-size:15px }
-  .rowlink em { margin-left:6px; padding-inline:4px }
-  .rowlink small { font-size:11.5px }
-  .ruler .col { font-size:12px }
   .check { margin:0 }
   .options { gap:10px }
   .phase button { padding-inline:7px }
@@ -323,15 +306,8 @@ h1 { font-size:clamp(25px,2.6vw,34px); letter-spacing:.015em; line-height:1.4; f
   #views { gap:14px; margin-left:auto }
   #share { padding:8px; margin-left:4px }
   #share span { display:none }
-  .subject button { padding-inline:10px; font-size:13px }
-  .narrow { display:flex; margin-bottom:12px }
-  .matrix { grid-template-columns:208px 1fr }
-  .columns { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  .sheet .col0,.simple :is(.col4,.col5,.col6),.combo :is(.col1,.col2,.col3) { display:none }
-  .ruler .col { font-size:13px }
-  .rowlink { padding-inline:12px }
   .lead { margin-bottom:16px }
-  .plan { grid-template-columns:repeat(3,1fr) }
+  .plan { grid-template-columns:repeat(5,minmax(0,1fr)) }
   .phase { order:3; width:100% }
   .phase button { flex:auto }
   .check { margin-left:auto }
@@ -365,31 +341,18 @@ h1 { font-size:clamp(25px,2.6vw,34px); letter-spacing:.015em; line-height:1.4; f
   .sources article div p { display:inline }
   .tones { grid-template-columns:1fr; gap:8px }
   .plays.mini.paired { grid-template-columns:minmax(0,390px) }
-  .matrix { grid-template-columns:1fr; gap:0 }
-  .matrix.ruler,.rowlink small { display:none }
-  .rowlink { padding:8px 4px; gap:10px; min-height:44px }
-  .go span,.mobile-label { display:block }
-  .sheet { padding:0 8px 8px }
-  .matrix+.matrix { margin-top:1px }
-  .matrix .strip { min-height:68px }
-  .strip .col { flex-direction:column }
-  .mobile-label { font:550 11px/1.4 var(--ui); white-space:nowrap; margin-bottom:9px }
-  .strip a.col { padding:8px 0 11px }
-  .combo .mobile-label { font-size:11px; line-height:1.35 }
   .lead { gap:13px; margin-bottom:12px }
   .lead p { font-size:13px; line-height:1.65; margin-top:5px }
-  .subject,.size { width:100% }
-  .subject button,.size button { flex:1; padding:6px 3px; gap:4px }
-  .group { padding:0; background:none; border:none; width:100% }
-  .group button { flex:auto; font-size:13px; padding:6px; background:white; border:1px solid var(--rule) }
-  .group [aria-pressed=true] { background:var(--tint); border-color:var(--accent); color:var(--accent) }
-  .narrow { margin-bottom:10px }
-  .plan button { font-size:13px; flex-wrap:wrap; padding:6px; gap:3px }
+  .size { width:100% }
+  .size button { flex:1; padding:6px 3px; gap:4px }
+  .plan button { font-size:12px; flex-direction:column; padding:5px 0; gap:3px; white-space:normal; line-height:1.2 }
   .panel { padding:10px }
   .plan b { font-size:12px }
   .options { gap:7px; padding-top:10px; margin-top:10px }
   .check,.field { font-size:13px; gap:5px }
-  .check.expand { order:4; margin:0 }
+  .panel .check.expand { order:4; margin:0 }
+  .panel .check:has(#together) { order:4; margin:0 }
+  .panel .check:has(#together)+.check { margin-left:auto }
   .check.expand+.check { margin-left:auto }
   .scrollhint { display:flex }
   .hint { font-size:12px }
@@ -411,10 +374,8 @@ h1 { font-size:clamp(25px,2.6vw,34px); letter-spacing:.015em; line-height:1.4; f
 @media (max-width:470px) {
   .plan button { flex-direction:column }
   .sample.strip:not(.dark) { --inset:9px }
-  .sheet .matrix .strip { --inset:8px }
   .kicker { margin-bottom:4px; font-size:11px }
-  .combo .mobile-label { text-align:center; line-height:1.35; min-height:2.7em }
-  .combo .mobile-label span,.phase button>span span { display:block }
+  .phase button>span span { display:block }
   .paper { padding:15px }
   .notes .tones .strip { gap:16px }
 }
@@ -422,14 +383,73 @@ h1 { font-size:clamp(25px,2.6vw,34px); letter-spacing:.015em; line-height:1.4; f
   .wrap { width:calc(100% - 20px) }
   #views svg { display:none }
   #views a { font-size:12.5px }
-  .sheet .matrix .strip { --inset:6px }
-  .subject button { font-size:12px }
+  .stage.pc { min-width:1200px }
+  .stage.pc .rail { --inset:6.4px; gap:12px }
+  .panel .plan { gap:3px }
+  .panel .plan button { font-size:11px }
   .sheet { padding:0 4px 4px }
-  .ruler .col { font-size:11px }
   .check,.field { font-size:12px }
   .phase button,.plan button { font-size:12px }
   .insights { padding:8px }
   .insights>div { grid-template-columns:106px 1fr }
   .detail .observed { font-size:12px; padding-left:1px }
   .tones small { font-size:11px }
+}
+
+/* Compare the actual bars, keeping their horizontal scroll positions together. */
+main:has(.examples) { padding-top:23px }
+main:has(.examples) .lead { margin-bottom:16px }
+main:has(.examples) h1 { font-size:clamp(24px,2.4vw,30px) }
+.toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; border-block:1px solid var(--rule); padding:13px 0; margin-bottom:14px }
+.toolbar .check { margin-left:auto; margin-right:4px }
+.toolbar .phase { background:transparent }
+.toolbar .phase button[aria-pressed=false] { background:var(--white) }
+.examples { display:grid; grid-template-columns:minmax(0,1fr); gap:13px }
+.row { min-width:0 }
+.rowhead { display:flex; gap:16px; align-items:center; min-height:36px; padding:0 2px }
+.rowhead h2 { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:650 }
+.rowhead>span { font-size:13px; color:var(--muted) }
+.rowhead .pan-hint { display:none }
+.rowhead .pan-hint svg { transform:rotate(90deg) }
+.rowhead a { font-size:13px; color:var(--accent); font-weight:600; margin-left:auto; display:inline-flex; gap:6px; align-items:center; min-height:36px; padding:0 4px }
+.rowhead a:hover { text-decoration:underline }
+.rowhead .code { font-size:14px }
+.row:last-child .code { color:var(--muted) }
+.examples .stage { min-height:0; background:none }
+.examples .viewport { border-radius:0; scrollbar-width:none }
+.examples .viewport::-webkit-scrollbar { display:none }
+.examples.handsets { grid-template-columns:repeat(2,minmax(0,390px)); gap:16px 32px; justify-content:center }
+.examples.handsets .rowhead>span { display:none }
+@media (max-width:1060px) {
+  .toolbar { gap:10px }
+  .toolbar .phase { order:3; width:100% }
+  .toolbar .phase button { flex:auto }
+}
+@media (max-width:760px) {
+  .examples.handsets { grid-template-columns:minmax(0,390px) }
+  main:has(.examples) { padding-top:12px }
+  main:has(.examples) .lead { display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px; margin-bottom:10px; position:relative }
+  main:has(.examples) .lead>div:first-child { display:contents }
+  main:has(.examples) .lead p { grid-column:1 / -1; grid-row:3; margin-top:1px; font-size:12px }
+  main:has(.examples) .kicker { grid-column:1; margin-bottom:0; font-size:10px }
+  main:has(.examples) .lead h1 { grid-column:1; font-size:clamp(18px,5.3vw,24px); white-space:nowrap; letter-spacing:0 }
+  main:has(.examples) .size { grid-column:2; grid-row:1 / span 2; gap:1px; padding:3px }
+  main:has(.examples) .size button { padding-inline:9px; font-size:12px; min-height:34px }
+  main:has(.examples) .size button svg { display:none }
+  .toolbar { padding:8px 0; gap:8px; margin-bottom:5px }
+  .toolbar .field select { min-width:100px; height:36px; font-size:13px }
+  .toolbar .check { margin-left:auto; order:0; margin-right:0 }
+  .toolbar .phase button { min-height:37px }
+  .examples.bars .rowhead>.pan-hint { display:flex; align-items:center; gap:3px; font-size:11px }
+  .rowhead { min-height:40px }
+  .rowhead h2 { font-size:15px }
+  .rowhead a { min-height:40px }
+  .rowhead>span { display:none }
+  .examples { gap:4px }
+  .examples.handsets { gap:5px }
+}
+@media (max-width:380px) {
+  main:has(.examples) .size button { padding-inline:7px }
+  main:has(.examples) .lead p { font-size:11.5px }
+  .toolbar .check { font-size:12px }
 }

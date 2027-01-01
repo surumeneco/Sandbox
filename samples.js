@@ -57,27 +57,28 @@ function face(id,lang=0) {
   if(id==='nav'||id==='aside')return '<span class="hamb" aria-hidden="true"><i></i></span>';
   return (id==='search'?ic('search',16):'')+navItems[id][lang];
 }
-function control(id,{current=false,lang=0,phase='',still=false,uid=''}={}) {
+function control(id,{current=false,lang=0,phase='',still=false,uid='',pick=false}={}) {
   const action=actKeys[id];
-  const tag=still?'span':action?'button':'a';
+  const tag=still?'span':action||pick?'button':'a';
   const look=Array.from(phase==='free'?'':phase).join(' ');
   let attrs='';
-  if (!still) attrs=action?
+  if(pick)attrs=`type="button" aria-label="${(action||navItems[id])[lang]}を比較"`;
+  else if (!still) attrs=action?
     `type="button" aria-label="${action[lang]}" aria-controls="${uid}${id}" aria-expanded="false"`:
     `href="${link('preview',{current:id})}"${current?' aria-current="page"':''}`;
   return `<${tag} class="item ${action?'icon':'text-link'} ${current?(action?'opened':'here'):''} ${look}" data-id="${id}" ${attrs}><span class="ink">${face(id,lang)}</span></${tag}>`;
 }
-function navLinks(lang,uid) {
+function navLinks(lang,uid,pick=false) {
   return Object.keys(navItems).map(id=>
     (id==='story'||id==='login'?'<span class="divider" aria-hidden="true"></span>':'')+
-    control(id,{lang,uid,current:id===s.current})
+    control(id,{lang,uid,pick,current:id===s.current})
   ).join('');
 }
 function example(n,uid) {
   const phone=s.size==='phone', en=s.en, lang=Number(en);
   const icon=id=>control(id,{lang,uid});
   return `<section class="example">
-    <div class="cap"><h2><span class="code">C${n}</span>${variants[n].name}</h2>
+    <div class="cap"><h2><span class="code">${variants[n].code}</span>${variants[n].name}</h2>
       <span>${n===0?'基準':phone?'スマホ':'PC'}<span class="extra">　/　${phone?'390pxまで':'1,101px以上'}</span></span>
     </div>
     <div class="viewport">
@@ -149,7 +150,22 @@ function alignStage(stage) {
   const el=stage.querySelector(`.rail [data-id="${s.target}"]`);
   if(!el)return;
   const a=el.getBoundingClientRect(), v=outer.getBoundingClientRect();
-  outer.scrollLeft+=a.x+a.width/2-(v.x+v.width/2);
+  let shift=a.x+a.width/2-(v.x+v.width/2);
+  // Show a complete group on a narrow screen instead of starting midway through a label.
+  if(['story','settings','dict','timeline'].includes(s.target)){
+    const bounds=id=>stage.querySelector(`.rail [data-id="${id}"] .ink`).getBoundingClientRect();
+    const left=bounds('story').left, right=bounds('timeline').right;
+    if(right-left+12<v.width){
+      const gap=bounds('series').right+4;
+      const middle=(left+right-v.width)/2;
+      const from=right-bounds('home').left+32<=v.width?bounds('home').left-14:
+        right-bounds('series').left+28<=v.width?bounds('series').left-12:Math.max(middle,gap);
+      shift=(right-stage.getBoundingClientRect().left+20<v.width?stage.getBoundingClientRect().left:from)-v.x;
+    }
+  }
+  if(['home','series'].includes(s.target))shift=stage.getBoundingClientRect().left-v.left;
+  if(['login','globe','search'].includes(s.target))shift=stage.getBoundingClientRect().right-v.right;
+  outer.scrollLeft+=shift;
 }
 function refreshCurrent(){
   document.querySelectorAll('.stage').forEach(stage=>{
