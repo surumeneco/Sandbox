@@ -3,15 +3,15 @@ const $=id=>document.getElementById(id);
 const choices=(obj,val)=>Object.entries(obj).map(([k,name])=>`<option value="${k}" ${k===val?'selected':''}>${name}</option>`).join('');
 const seg=(key,obj,val,label)=>`<div class="seg" role="group" aria-label="${label}">${Object.entries(obj).map(([k,name])=>`<button data-option="${key}" data-val="${k}" aria-pressed="${k===val}">${name}</button>`).join('')}</div>`;
 const screenNames={
-  compare:['見本一覧','gallery','ヘッダーのデザイン','全10案で配置は共通です。メニューを選ぶと、すべての見本の現在地が変わります。'],
-  pair:['2案を比較','compare','本文と見比べる','2つの見本に同じ内容を表示します。追加案と前回の案を組み合わせられます。'],
+  compare:['見本一覧','gallery','ヘッダーのデザイン','採用案はC「細線と菱形」です。メニューを選ぶと現在地が移り、地球儀から表示言語を切り替えられます。'],
+  pair:['2案を比較','compare','本文と見比べる','2つの見本に同じ内容を表示します。初期表示は採用したC案と最初の見本です。'],
   sources:['調査ノート','note','ヘッダーの調査ノート','今回の13サイトと前回の9サイト、計22サイトの比較です。下部に7件の設計資料を掲載しています。']
 };
-const defaults={set:'new',width:1280,lang:'ja',role:'guest',series:'yes',active:'story',state:'idle',size:'fit',privacy:false,book:'0'};
+const defaults={set:'adopted',width:1280,lang:'ja',role:'guest',series:'yes',active:'story',state:'idle',size:'fit',privacy:false,book:'0'};
 const zooms={fit:'全体',real:'原寸'};
 const modes={idle:'通常',hover:'ホバー',focus:'フォーカス',press:'押下'};
 const reader=$('reader'),langMenu=$('language');
-let s={...defaults},pair=['F','I'],page='compare',stats;
+let s={...defaults},pair=['C','O'],page='compare',stats;
 let pendingWidth=0,dialogId='',zoom='fit',drawer=null,langOpener=null,returnButton=null,timer,readerPosition=0;
 const menuIds=Object.fromEntries(ids.map(id=>[id,(id==='O'?'':id+'　')+designs[id].name]));
 const presetList=[['390','390'],['1100','1100'],['1101','1101'],['1280','1280'],['1440','1440'],['device','端末幅']];
@@ -27,7 +27,7 @@ function cleanState(){
 function route(target=page,params={}){
   const q=new URLSearchParams();
   for(const k in defaults)if(s[k]!==defaults[k])q.set(k,s[k]);
-  if(pair.join(',')!=='F,I')q.set('ids',pair.join(','));
+  if(pair.join(',')!=='C,O')q.set('ids',pair.join(','));
   for(const [k,v] of Object.entries(params))if(v)q.set(k,v);else q.delete(k);
   return '#'+target+(q.toString()?'?'+q.toString().replaceAll('%2C',','):'');
 }
@@ -42,7 +42,7 @@ function readURL(){
   const q=new URLSearchParams(data||'');
   const val=(k,values)=>values.includes(q.get(k))?q.get(k):defaults[k];
   const found=[...new Set((q.get('ids')||'').split(',').filter(id=>ids.includes(id)))];
-  pair=found.length>=2?found.slice(0,2):['F','I'];
+  pair=found.length>=2?found.slice(0,2):['C','O'];
   s={set:val('set',Object.keys(sets)),width:clampWidth(q.get('width')),lang:val('lang',['ja','en']),role:val('role',['guest','author']),
     series:val('series',['yes','no']),active:val('active',[...primary,'find','admin']),state:val('state',Object.keys(modes)),
     size:val('size',Object.keys(zooms)),privacy:q.get('privacy')==='true',book:val('book',['0','1'])};
@@ -83,7 +83,7 @@ function scale(node){
   const double=!!miniature&&node.clientWidth<875&&s.size==='fit';
   const fit=(full?zoom:s.size)==='fit'&&!double;
   const factor=fit?Math.min(1,node.clientWidth/demo.offsetWidth,s.width/demo.offsetWidth):1;
-  const h=full?Math.max(180,node.clientHeight):mobile?420:demo.querySelector('.bar').offsetHeight*factor+(node.classList.contains('reading')?172:0);
+  const h=full?Math.max(180,node.clientHeight):mobile?420:demo.querySelector('.bar').offsetHeight*factor+(node.classList.contains('reading')?(page==='compare'&&s.set==='adopted'?360:172):0);
   holder.style.width=Math.ceil(demo.offsetWidth*factor)+'px';
   holder.style.height=Math.ceil(h)+'px';
   if(node.classList.contains('reading'))demo.style.height=h/factor+'px';
@@ -180,11 +180,11 @@ function card(id,index=-1){
   const mini=mobile?'':`<div class="miniature" aria-hidden="true" inert hidden><div class="demo" lang="${s.lang}" style="${artStyle(s,s.width)};--row-max:${Math.max(1260,metric.need)}px;width:${Math.max(s.width,metric.need)}px">${bar(id,s,metric.density)}</div></div>`;
   const label=index<0?`<h2><span class="letter">${id}</span>${d.name}</h2>`:
     `<select data-index="${index}" aria-label="${index?'下':'上'}の案">${choices(menuIds,id)}</select>`;
-  const badge=id==='O'?'比較用':['D','E','I','J'].includes(id)?'配色変更':'空色を維持';
+  const badge=id==='C'?'採用案':id==='O'?'比較用':['D','E','I','J'].includes(id)?'配色変更':'空色を維持';
   return `<section class="card" id="card-${id}" data-style="${id}">
     <div class="row-title">${label}<span class="tag">${badge}</span>
       <span class="one-liner">${d.headline}</span>
-      <div class="row-actions"><button class="note-btn" data-info="${id}" aria-expanded="false" aria-controls="notes-${id}">設計意図 ${ic('down',12)}</button>
+      <div class="row-actions">${index<0&&s.set==='adopted'?`<button class="note-btn switch-size" data-preset="${mobile?'1280':'390'}">${ic(mobile?'pc':'mobile',14)}${mobile?'PC':'スマホ'}</button>`:''}<button class="note-btn" data-info="${id}" aria-expanded="false" aria-controls="notes-${id}">設計意図 ${ic('down',12)}</button>
       <button class="read-btn" data-read="${id}">${ic('open',14)}読書画面</button></div>
     </div>
     <div class="stage">${mini}${sample(id,s,stats)}</div>
@@ -197,11 +197,11 @@ function gallery(){
   const info=mobile?'1100px以下は左右のメニューを開いて確認できます。':
     `<span class="small-tip">${ic('swipe',14)}${s.size==='fit'?'上は全体、下は原寸。横にスワイプできます。':'原寸で左右にスワイプできます。'}</span>`;
   const top=compared?`<div class="pairbar"><span>${mobile?'モバイル表示':'同じ本文で比較'}</span><button data-swap class="quiet">${ic('switch',14)}上下を入れ替え</button></div>`:'';
-  const filter=compared?'':`<div class="showset">${seg('set',{new:'追加 5案',previous:'前回 5案',all:'全10案'},s.set,'見本を絞り込む')}
-    <a class="round-link" href="${route('sources')}">${ic('note',15)}${s.set==='previous'?'前回の9サイト':s.set==='all'?'22サイトの調査':'追加の13サイト'} ${ic('arrow',14)}</a></div>`;
+  const filter=compared?'':`<div class="showset">${seg('set',{adopted:'採用 C',previous:'A〜E',new:'F〜J',all:'全10案'},s.set,'見本を絞り込む')}
+    <a class="round-link" href="${route('sources')}">${ic('note',15)}${s.set==='previous'?'前回の9サイト':s.set==='all'||s.set==='adopted'?'22サイトの調査':'追加の13サイト'} ${ic('arrow',14)}</a></div>`;
   return `<div class="gallery ${compared?'duo':''}">${filter}<div class="tips">${info}${s.series==='no'?'<span>取り消し線の4項目はシリーズ選択後に利用できます。</span>':''}</div>
     ${top}${(compared?pair:sets[s.set]).map((id,i)=>card(id,compared?i:-1)).join('')}
-    <div class="after"><p>${mobile?'左右のメニューは共通です。':'A〜C・F〜Hは既定の空色。D・E・I・Jは背景色も変更した試案です。'}<br>見本の書体は端末の標準、アイコンはBootstrap Iconsを使用しています。</p>
+    <div class="after"><p>${!compared&&s.set==='adopted'?(mobile?'左の三本線は更新情報、右は主メニューです。':'1,100px以下では左右のメニューに切り替わります。'):mobile?'左右のメニューは共通です。':'A〜C・F〜Hは既定の空色。D・E・I・Jは背景色も変更した試案です。'}<br>見本の書体は端末の標準、アイコンはBootstrap Iconsを使用しています。</p>
     <a class="next-page" href="${route(compared?'compare':'pair')}">${compared?'見本一覧に戻る':'2案を本文と比較'} ${ic('arrow',16)}</a></div></div>`;
 }
 function research(){
@@ -215,7 +215,7 @@ function research(){
   const glyphs={ichigo:'search',jr:'train',narou:'shelf',cmoa:'pages',pokemon:'star'};
   const rows=entries=>entries.map(([key,[,,word,metric,observed,interpret]])=>{
     const related=previews.filter(i=>designs[i].refs.includes(key));
-    const samples=related.map(id=>`<a class="letter" aria-label="${id}案の見本" href="${route('compare',{item:id,width:1280,set:fresh.includes(id)?null:'previous',series:null,state:null,active:null})}">${id}</a>`).join('');
+    const samples=related.map(id=>`<a class="letter" aria-label="${id}案の見本" href="${route('compare',{item:id,width:1280,set:id==='C'?null:fresh.includes(id)?'new':'previous',series:null,state:null,active:null})}">${id}</a>`).join('');
     const detail=details[key]||'';
     return `<tr><th scope="row">${siteLink(key)}<div class="swatch ${key}" aria-hidden="true"><strong>${glyphs[key]?ic(glyphs[key],key==='jr'?18:key==='cmoa'?21:15):''}${word}</strong>${detail}</div><small>${word}　${metric}</small></th>
       <td>${observed}</td><td><p>${interpret}</p><div class="related">${samples}</div></td></tr>`;
@@ -301,6 +301,7 @@ function openLang(btn){
   if(replace)return;
   langOpener=btn;
   (reader.open?reader:document.body).append(langMenu);
+  langMenu.classList.toggle('adopted',!!btn.closest('[data-bar=C]'));
   langMenu.hidden=false;
   langMenu.innerHTML=`<button data-lang="ja" lang="ja" aria-pressed="${s.lang==='ja'}">日本語 ${s.lang==='ja'?ic('check'):''}</button>
     <button data-lang="en" lang="en" aria-pressed="${s.lang==='en'}">English ${s.lang==='en'?ic('check'):''}</button>`;
@@ -316,7 +317,8 @@ function closeDrawer(restore=true){
   const {demo,opener}=drawer;
   demo.querySelector('.shade')?.remove();
   demo.querySelector('.book').inert=false;
-  opener.innerHTML=ic('menu',22);opener.setAttribute('aria-expanded','false');
+  if(!opener.querySelector('.menu-glyph'))opener.innerHTML=ic('menu',22);
+  opener.setAttribute('aria-expanded','false');
   const txt=label(s,opener.dataset.act);
   opener.setAttribute('aria-label',txt);opener.title=txt;
   drawer=null;if(restore)focusTarget(opener);
@@ -326,11 +328,12 @@ function toggleDrawer(btn){
   closeDrawer(false);closeLang(false);
   if(same)return;
   drawer={opener:btn,demo};
-  btn.innerHTML=ic('x',22);btn.setAttribute('aria-expanded','true');
+  if(!btn.querySelector('.menu-glyph'))btn.innerHTML=ic('x',22);
+  btn.setAttribute('aria-expanded','true');
   const text=L(s,label(s,key)+'を閉じる','Close '+label(s,key));
   btn.setAttribute('aria-label',text);btn.title=text;
   demo.querySelector('.book').inert=true;
-  demo.insertAdjacentHTML('beforeend',drawerContent(key,s));
+  demo.insertAdjacentHTML('beforeend',drawerContent(key,s,demo.querySelector('.bar').dataset.bar));
   focusTarget(demo.querySelector('.drawer button:enabled')||btn);
 }
 function act(btn){
@@ -411,7 +414,7 @@ document.addEventListener('click',e=>{
     panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));return;
   }
   if(btn.id==='copy')return copyUrl();
-  if(btn.id==='reset'){s={...defaults};pair=['F','I'];render(false);notice('表示条件を初期値に戻しました')}
+  if(btn.id==='reset'){s={...defaults};pair=['C','O'];render(false);notice('表示条件を初期値に戻しました')}
 });
 document.addEventListener('change',e=>{
   const el=e.target;

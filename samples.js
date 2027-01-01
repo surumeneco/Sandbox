@@ -37,7 +37,7 @@ const icons={
   "search": "<path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0\"/>",
   "user": "<path d=\"M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z\"/>",
   "pen": "<path d=\"M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z\"/>  <path fill-rule=\"evenodd\" d=\"M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z\"/>",
-  "lang": "<path d=\"M4.545 6.714 4.11 8H3l1.862-5h1.284L8 8H6.833l-.435-1.286zm1.634-.736L5.5 3.956h-.049l-.679 2.022z\"/>  <path d=\"M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zm7.138 9.995q.289.451.63.846c-.748.575-1.673 1.001-2.768 1.292.178.217.451.635.555.867 1.125-.359 2.08-.844 2.886-1.494.777.665 1.739 1.165 2.93 1.472.133-.254.414-.673.629-.89-1.125-.253-2.057-.694-2.82-1.284.681-.747 1.222-1.651 1.621-2.757H14V8h-3v1.047h.765c-.318.844-.74 1.546-1.272 2.13a6 6 0 0 1-.415-.492 2 2 0 0 1-.94.31\"/>",
+  "lang": "<path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855A8 8 0 0 0 5.145 4H7.5zM4.09 4a9.3 9.3 0 0 1 .64-1.539 7 7 0 0 1 .597-.933A7.03 7.03 0 0 0 2.255 4zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a7 7 0 0 0-.656 2.5zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5zM8.5 5v2.5h2.99a12.5 12.5 0 0 0-.337-2.5zM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5zM5.145 12q.208.58.468 1.068c.552 1.035 1.218 1.65 1.887 1.855V12zm.182 2.472a7 7 0 0 1-.597-.933A9.3 9.3 0 0 1 4.09 12H2.255a7 7 0 0 0 3.072 2.472M3.82 11a13.7 13.7 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5zm6.853 3.472A7 7 0 0 0 13.745 12H11.91a9.3 9.3 0 0 1-.64 1.539 7 7 0 0 1-.597.933M8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855q.26-.487.468-1.068zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.7 13.7 0 0 1-.312 2.5m2.802-3.5a7 7 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7 7 0 0 0-3.072-2.472c.218.284.418.598.597.933M10.855 4a8 8 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4z\"/>",
   "menu": "<path fill-rule=\"evenodd\" d=\"M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5\"/>",
   "x": "<path d=\"M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z\"/>",
   "right": "<path fill-rule=\"evenodd\" d=\"M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708\"/>",
@@ -64,7 +64,7 @@ const icons={
   "swipe": "<path d=\"M1.146 8.354a.5.5 0 0 1 0-.708l2-2a.5.5 0 1 1 .708.708L2.707 7.5h10.586l-1.147-1.146a.5.5 0 0 1 .708-.708l2 2a.5.5 0 0 1 0 .708l-2 2a.5.5 0 0 1-.708-.708L13.293 8.5H2.707l1.147 1.146a.5.5 0 0 1-.708.708z\"/>"
 };
 function ic(key,n=18){
-  return `<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 16 16" fill="currentColor">${icons[key]}</svg>`;
+  return `<svg${key==='lang'?' class="bi bi-globe"':''} aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 16 16" fill="currentColor">${icons[key]}</svg>`;
 }
 const labels={
  home:['ホーム','Home','home'],series:['シリーズ','Series','shelf'],story:['ストーリー','Stories','book'],
@@ -88,7 +88,7 @@ function parts(s,id='') {
     const disabled=s.series==='no'&&domain.includes(k);
     const lock=disabled?`disabled title="${L(s,'シリーズを選ぶと利用できます','Choose a series first')}"`:'';
     const marker=id&&k===probe(s)&&s.state!=='idle'?`data-preview="${s.state}"`:'';
-    const iconSize=id==='H'&&primary.includes(k)?22:id==='O'||!id?19:17;
+    const iconSize=id==='C'?16:id==='H'&&primary.includes(k)?22:id==='O'||!id?19:17;
     const icon=withIcon?ic(labels[k][2],iconSize):'';
     return `<button data-act="${k}" class="item ${cls}" ${s.active===k?'aria-current="page"':''} ${lock} ${marker}>${icon}<span data-width="${label(s,k)}">${label(s,k)}</span></button>`;
   };
@@ -96,9 +96,10 @@ function parts(s,id='') {
   const links=(ks,withIcon=false)=>ks.map(k=>link(k,withIcon)).join('');
   const brand=`<button data-act="home" class="brand">${emblems[id]?ic(emblems[id],id==='E'?23:26):''}<span>Eternalia</span></button>`;
   const divider='<i class="separator" aria-hidden="true"></i>';
-  const switcher=`<label class="private"><input type="checkbox" data-private ${s.privacy?'checked':''}>${label(s,'privacy')}</label>`;
+  const switcher=`<label class="private"><input type="checkbox" role="switch" data-private ${s.privacy?'checked':''}>${label(s,'privacy')}</label>`;
   const auth=s.role==='author'?link('admin')+switcher+link('leave',false,'entry'):link('account',!['C','E','G','I'].includes(id),'entry');
-  const tool=(k,icon)=>`<button data-act="${k}" class="tool" aria-label="${label(s,k)}" title="${label(s,k)}" aria-expanded="false">${ic(icon,id==='O'||smallScreen(s.width)?22:20)}</button>`;
+  const glyph=icon=>id==='C'&&icon==='menu'?'<span class="menu-glyph" aria-hidden="true"><span></span></span>':ic(icon,id==='C'||id==='O'||smallScreen(s.width)?22:20);
+  const tool=(k,icon)=>`<button data-act="${k}" class="tool" aria-label="${label(s,k)}" title="${label(s,k)}" aria-expanded="false">${glyph(icon)}</button>`;
   const locale=tool('locale','lang');
   const find=link('find',true);
   return {link,links,brand,group,divider,auth,tool,locale,find};
@@ -172,7 +173,7 @@ function bodyText(s) {
 }
 function sample(id,s,stats,reader=false){
   const mobile=smallScreen(s.width);
-  const story=mobile||reader||page==='pair';
+  const story=mobile||reader||page==='pair'||s.set==='adopted';
   const width=Math.max(s.width,stats[id].need);
   return `<div class="window ${story?'reading':''} ${mobile?'phone':''}" data-id="${id}">
     <div class="holder"><div class="demo" lang="${s.lang}" style="${artStyle(s,width)};--row-max:${Math.max(1260,stats[id].need)}px;width:${width}px">
@@ -180,8 +181,9 @@ function sample(id,s,stats,reader=false){
     ${story?`<div class="book" tabindex="0" aria-label="${L(s,'本文の見本','Sample content')}">${bodyText(s)}</div>`:''}
     </div></div></div>`;
 }
-function drawerContent(key,s) {
-  const {link,links,auth}=parts(s);
+function drawerContent(key,s,id) {
+  const adopted=id==='C';
+  const {link,links,auth}=parts(s,adopted?'C':'');
   const title=key==='main'?label(s,'main'):L(s,'更新情報','Recent updates');
   const changes=[
     ['story','第一章　遠い灯','Chapter I　A Distant Light'],['setting','北岬の灯台','North Cape Lighthouse'],
@@ -189,7 +191,7 @@ function drawerContent(key,s) {
   ];
   const updates=changes.map(([k,ja,en])=>`<button class="change" data-act="${k}" ${s.series==='no'?'disabled':''}><small>${label(s,k)}</small>${L(s,ja,en)}</button>`).join('');
   return `<div class="shade"><div class="drawer ${key}" role="region" aria-label="${title}"><strong>${title}</strong>
-    ${key==='main'?links(site,true)+'<hr>'+links(domain,true)+'<hr>'+link('find',true)+'<hr>'+auth:
+    ${key==='main'?links(site,!adopted)+'<hr>'+links(domain,!adopted)+'<hr>'+link('find',true)+'<hr>'+auth:
     (s.series==='no'?`<button class="item" data-act="choose">${L(s,'シリーズを選択','Select series')}</button>`:updates)}
     </div></div>`;
 }

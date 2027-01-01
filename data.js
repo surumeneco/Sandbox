@@ -14,10 +14,10 @@ const designs={
     cost:'文字以外にも目印が増える。4つの絵が並ぶため、ほかの案より横幅を使う。',refs:['ichigo','digital','kaku']
   },
   C:{
-    name:'細線と菱形',headline:'細い罫線の中央に小さな菱形。文字と余白を主役に。',short:'細い下線と菱形',
-    spec:'60px ／ 15px・400 ／ 現在地 700 ／ 字間 0.06em ／ 下線 2px',
-    why:'ブランド名の字間は広めにし、本文と同じ標準書体を使った。メニューの絵を省き、現在地には文字幅の罫線と菱形を付けた。',
-    cost:'空色を保つ案で最も低い。細い印は縮小表示で見落としやすいので原寸でも見比べたい。',refs:['kaku','novema','zenn','primer']
+    name:'細線と菱形',headline:'現在地は細線と菱形で、キーボードのフォーカスは輪郭で示します。',short:'細い下線と菱形',
+    spec:'高さ 70px（下端の罫線を含む）／ 文字 16px・400 ／ 現在地 700 ／ 下線 2px ／ 菱形は一辺 6px の正方形を回転 ／ 言語切替 44px 四方',
+    why:'空色の背景と標準書体を保ち、文字の下に線と菱形を置きました。章や設定の詳細でも、所属するメニューに印が残ります。',
+    cost:'地球儀（bi-globe）で表示言語を選べます。1,100px以下では左から更新情報、右から主メニューを開けます。英語の作者メニューは文字と余白を調整しています。',refs:['kaku','novema','zenn','primer']
   },
   D:{
     name:'夜の航路',headline:'濃紺の帯に白い文字。現在地の下辺だけに空色を残す。',short:'濃紺に空色の下線',
@@ -72,8 +72,8 @@ const ids=Object.keys(designs);
 const previews=ids.filter(id=>id!=='O');
 const fresh=previews.slice(previews.indexOf('F'));
 const previous=previews.slice(0,previews.indexOf('F'));
-const sets={new:fresh,previous,all:[...fresh,...previous]};
-const counterparts={F:'A',G:'B',H:'B',I:'C',J:'D',A:'F',B:'H',C:'I',D:'J',E:'I'};
+const sets={adopted:['C'],previous,new:fresh,all:previews};
+const counterparts={F:'A',G:'B',H:'B',I:'C',J:'D',A:'F',B:'H',C:'O',D:'J',E:'I'};
 // Observed first-party PC pages. Miniatures show selected visual cues, not captured pixels.
 const examples={
   berry:['Berry’s Cafe','https://www.berrys-cafe.jp/','小説','約20px / 700','「小説」は白、「コミック」は灰色。上の角だけが丸く、選んだ区画の下辺が消えて白い本文と一続きに見える。','現在地と本文に同じ背景色を使い、二つの間の線をなくす。'],
