@@ -3,51 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>ヘッダーメニューの比較 ｜ Eternalia Sandbox</title>
-  <meta name="description" content="Eternaliaの共通ヘッダー。配置01-A、採用案C「細線と菱形」と地球儀の言語切替を、PC・スマホの幅で確認できます。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23132d48'/%3E%3Cpath d='M6 8h20v4H6zM6 15h13v3H6zM6 21h20v3H6z' fill='%235edaff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="catalog.css?v=7e0237633f">
-  <script src="data.js?v=1bb330e64c" defer></script>
-  <script src="samples.js?v=bd7c9d017a" defer></script>
-  <script src="catalog.js?v=85007c6850" defer></script>
+  <meta name="robots" content="noindex">
+  <title>ヘッダーの操作状態 | Eternalia Sandbox</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23002a33' d='M16 0 32 16 16 32 0 16Z'/%3E%3Cpath fill='%2300bfff' d='M16 9 23 16 16 23 9 16Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="catalog.css?v=784369784c">
+  <script src="data.js?v=e7dc9c1c52" defer></script>
+  <script src="samples.js?v=399e57c104" defer></script>
+  <script src="catalog.js?v=939f80f51a" defer></script>
 </head>
 <body>
-  <a href="#content" class="skip">見本へ移動</a>
+  <a href="#main" id="skip">見本へ移動</a>
   <header class="mast">
-    <div class="shell">
-      <a class="identity" data-page="compare" href="#compare" aria-label="Eternalia Sandbox 見本一覧へ">
-        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h26v5H3zm0 9h16v4H3zm0 8h23v5H3z" fill="currentColor"/></svg>
-        Eternalia <small>Sandbox</small>
-      </a>
-      <nav id="tabs" aria-label="表示を切り替える"></nav>
-      <button class="quiet" id="copy" title="現在の条件へのリンクをコピー">リンクをコピー</button>
+    <div class="wrap top">
+      <div class="wordmark"><span class="gem" aria-hidden="true"></span>Eternalia <span>Sandbox</span></div>
+      <nav id="views" aria-label="見本の表示"></nav>
+      <button id="share" type="button" aria-label="今の表示のリンクをコピー"></button>
     </div>
   </header>
-  <main class="shell">
-    <div class="intro"><div><h1><span>01-A</span><b id="title">ヘッダーのデザイン</b></h1><p id="lead"></p></div><button id="reset" class="quiet">初期化</button></div>
-    <section class="controls" id="controls" aria-label="全ての見本の表示条件">
-      <div class="line">
-        <div id="interaction"></div><div id="sizing"></div>
-        <button class="quiet" aria-expanded="false" aria-controls="conditions" id="tune">表示条件<span id="currentWidth">1280px</span></button>
-      </div>
-      <div id="conditions" hidden>
-        <div class="line widthline">
-          <label class="widthfield" for="num"><span id="device"></span>画面幅</label>
-          <span class="unit"><input id="num" type="number" inputmode="numeric" min="320" max="1920" value="1280" aria-label="想定する画面幅">px</span>
-          <input id="slider" type="range" min="320" max="1920" value="1280" aria-label="画面幅の調整">
-          <div id="presets" class="presets"></div>
-        </div>
-        <div class="line" id="options"></div>
-      </div>
-    </section>
-    <section id="content" tabindex="-1" aria-label="見本と調査結果"></section>
-    <noscript>見本の切り替えには JavaScript が必要です。</noscript>
-    <footer><span>Eternalia　Sandbox</span><span>本文と認証は見本です。実際のアカウントや公開作品には影響しません。</span></footer>
+  <main id="main" tabindex="-1" class="wrap">
+    <noscript>見本を操作するには JavaScript を有効にしてください。</noscript>
   </main>
-  <dialog id="reader" aria-labelledby="readerTitle"></dialog>
-  <div id="language" hidden></div>
-  <div id="status" role="status" aria-live="polite"></div>
-  <div id="measure" aria-hidden="true" inert></div>
+  <div id="notice" role="status"></div>
+  <dialog aria-label="共有用リンク"><label>今の表示のリンク<input readonly type="text"></label><form method="dialog"><button class="solid">閉じる</button></form></dialog>
 </body>
 </html>

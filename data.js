@@ -1,110 +1,65 @@
 'use strict';
-// Keys are the finish, never the layout. The desktop placement is always 01-A.
-const designs={
-  A:{
-    name:'しおり',headline:'上端から下げた濃紺のしおりに、現在地だけを白抜きで。',short:'しおり形の現在地',
-    spec:'68px ／ 15px・500 ／ 現在地 700 ／ 字間 0.04em ／ ログインの角 4px',
-    why:'本の見開きと、下端に切り込みを入れたしおりを一組にした。ホームと作品内の境には短い線を置き、右側のログインは細い枠に抑えた。',
-    cost:'形だけでも現在地を判別できる。長い英語の項目を選ぶと濃紺の面積が増える。',refs:['jump','novelup','qiita']
+const variants = [
+  {
+    name:'現行', sub:'濃い面と枠',
+    cue:'ホバーで白抜きにし、フォーカスは外側の太い線で囲みます。',
+    trade:'両方が重なると内外の枠が並び、現在地の細い線が埋もれやすくなります。',
+    style:['濃い面＋1px枠','3px・間隔3px','内側に2pxの枠']
   },
-  B:{
-    name:'アイコンと丸み',headline:'作品内の4項目に絵を添え、選んだ項目を丸く塗る。',short:'丸い選択面と線画',
-    spec:'72px ／ 15px・600 ／ 現在地 700 ／ 線画 17px ／ 選択面の高さ 40px',
-    why:'本・地図・辞書・時計の線画を、文字から6px離して並べた。ログインは輪郭だけにして、塗りのある現在地と区別した。',
-    cost:'文字以外にも目印が増える。4つの絵が並ぶため、ほかの案より横幅を使う。',refs:['ichigo','digital','kaku']
+  {
+    name:'淡い面', sub:'文字色を保つ',
+    cue:'ホバーで水色の面を敷き、キーボードで移った先だけ細い外枠を付けます。',
+    trade:'白黒が反転しないため、隣の項目を横切っても視線が菱形に戻りやすい案です。小さいアイコンでは外周の枠も残ります。',
+    style:['淡い面を全面に','2px・間隔2px','面を沈めて内枠']
   },
-  C:{
-    name:'細線と菱形',headline:'現在地は細線と菱形で、キーボードのフォーカスは輪郭で示します。',short:'細い下線と菱形',
-    spec:'高さ 70px（下端の罫線を含む）／ 文字 16px・400 ／ 現在地 700 ／ 下線 2px ／ 菱形は一辺 6px の正方形を回転 ／ 言語切替 44px 四方',
-    why:'空色の背景と標準書体を保ち、文字の下に線と菱形を置きました。章や設定の詳細でも、所属するメニューに印が残ります。',
-    cost:'地球儀（bi-globe）で表示言語を選べます。1,100px以下では左から更新情報、右から主メニューを開けます。英語の作者メニューは文字と余白を調整しています。',refs:['kaku','novema','zenn','primer']
+  {
+    name:'上の一線', sub:'上下で役割を分ける',
+    cue:'ホバーで文字の上に短い線を出し、キーボードの枠は上辺を太くします。',
+    trade:'現在地は下、操作の予告は上に分かれます。文字から離れた細い変化は見落とすことがあります。',
+    style:['上辺の短い線','2px・上辺のみ太線','上の線を広げて着色']
   },
-  D:{
-    name:'夜の航路',headline:'濃紺の帯に白い文字。現在地の下辺だけに空色を残す。',short:'濃紺に空色の下線',
-    spec:'64px ／ 15px・500 ／ 現在地 700 ／ 下線 3px ／ ログインの角 4px',
-    why:'暗い本文から視線を戻したときに、方位磁針と現在地だけが明るく見えるようにした。ホバーは紺色の面、フォーカスは水色の輪郭で示す。',
-    cost:'本文と明るさが近くなる。ヘッダー全面を使ったブランドカラーの印象は弱まる。',refs:['zenn','dads','carbon']
+  {
+    name:'対角の飾り', sub:'両隅で示す',
+    cue:'ホバーで左上と右下にかぎ形の印を置き、フォーカスの枠は四隅を斜めに切ります。',
+    trade:'菱形と斜めの輪郭が呼応します。枠のある言語ボタンでは線が多く見えやすい案です。',
+    style:['対角にかぎ形','角を落とした2px枠','かぎ形を伸ばして着色']
   },
-  E:{
-    name:'白い索引',headline:'白地に淡い水色の見出し。ログインは角を立てた濃色ボタン。',short:'淡色の見出しと角形ボタン',
-    spec:'72px ／ 16px・500 ／ 現在地 700 ／ 選択面の角 4px ／ 上罫 3px',
-    why:'上端の空色でブランドを残し、現在地の淡い面に短い縦線を足した。タイトルとログインを濃色にして、左右の端をはっきりさせた。',
-    cost:'細かい文字にも濃い色を使える。暗い読書面では白い帯の境界とログインが強く目に入る。',refs:['ndl','novema','qiita']
+  {
+    name:'小さな反転', sub:'文字の周りだけ濃く',
+    cue:'ホバーで文字の周囲だけを濃く塗り、フォーカスは近い位置の外枠で示します。',
+    trade:'濃い色の面積を抑えながら、文字を強く目立たせます。現在地の印は青地に残します。',
+    style:['文字の周りを反転','2px・間隔1px','濃い面を少し広げる']
   },
-  F:{
-    name:'章のタブ',headline:'開いている項目の下辺を消し、暗い本文からタブが立ち上がる形に。',short:'本文につながるタブ',
-    spec:'68px ／ 15px・500 ／ 現在地 700 ／ 上の角 10px ／ 下の曲線 8px',
-    why:'Berry’s Cafeで選ばれた「小説」の下辺が白い本文に溶け込む点に注目。Eternaliaでは本文色をそのままタブに使い、根元を左右に広げた。',
-    cost:'どの項目の本文を開いているか、帯と本文の境目で分かる。暗い背景が途切れる画面では、このつながりが弱くなる。',refs:['berry','shincho','cms','gov']
-  },
-  G:{
-    name:'四つの索引',headline:'作品内の4項目を一つの枠に収め、現在地の区画だけを濃紺に。',short:'細い仕切りと反転',
-    spec:'64px ／ 15px・500 ／ 現在地 700 ／ 枠 1px ／ 外側の角 7px',
-    why:'KADOKAWAの短い区切りと、コミックシーモアの選択区画を組み合わせた。作品内の4項目は隙間をなくし、両端だけに丸みを付けた。',
-    cost:'ホーム・シリーズと作品内の行き先を、枠の有無でも区別できる。枠が強いぶん、設定を切り替える操作にも見えやすい。',refs:['cmoa','kadokawa','walker','apple']
-  },
-  H:{
-    name:'絵入り目次',headline:'6つの絵の下に名前を並べ、選択中の絵だけ丸い印で抜く。',short:'絵の下に項目名',
-    spec:'80px ／ 14px・500 ／ 現在地 700 ／ 線画 22px ／ 文字まで 6px',
-    why:'JR東日本のように、項目名を隠さず絵の中心をそろえた。検索やログインは小さな絵を横に添え、移動と操作で見た目を変えた。',
-    cost:'短い「辞書」「年表」にも目印が残る。Bの横並びより高さが8px増えるので、読書画面の一行目まで含めて比べたい。',refs:['jr','nintendo','narou','cmoa','material']
-  },
-  I:{
-    name:'かぎ括弧',headline:'淡い水色にゆったり組んだ文字。現在地だけを「　」で囲む。',short:'文字を囲むかぎ括弧',
-    spec:'66px ／ 16px・500 ／ 現在地 700 ／ 字間 0.07em ／ 括弧の線 2px',
-    why:'博物館や書店で見た、余白で独立させた見出しを参考にした。メニューから絵と塗りを引き、文章の一節のように左上と右下へ括弧を添えた。',
-    cost:'見出しを順に読みやすく、文字の長さが変わっても印の大きさは一定。離れて見ると、面で示すFより現在地が控えめ。',refs:['tnm','kyohaku','yurindo','shincho']
-  },
-  J:{
-    name:'星空の帯',headline:'夜空に空色の斜め帯を差し込み、文字は水平に保つ。',short:'星の地紋と斜めの帯',
-    spec:'72px ／ 15px・600 ／ 現在地 700 ／ 帯の傾き 12度 ／ 添え線 2px',
-    why:'背景に絵を通す表現を、濃紺の上下に散らした小さな星で試した。文字の後ろは無地に保ち、現在地の帯と短い斜線に空色を使った。',
-    cost:'暗い本文のまま、選択中の一語に空色を集められる。長い語を選んだときは帯が広がり、静かな読書面では装飾が強く感じられる。',refs:['pokemon','nippon','narou','walker']
-  },
-  O:{
-    name:'初期の見本',headline:'初期の01-Aの外観を比較用に再現。',short:'比較用の従来案',
-    spec:'68px ／ 16px・650 ／ 下線 3px ／ 言語ボタン 44px',
-    why:'ロゴの右にリンクを置き、現在地に太い下線、言語ボタンに濃色の四角を置いた。',
-    cost:'比較条件をそろえるため、書体は端末の標準、図記号はBootstrap Iconsに統一。初期のスクリーンショットとは差がある。',refs:[]
+  {
+    name:'マーカー', sub:'文字の下半分に色',
+    cue:'ホバーで文字の下半分に淡い帯を敷き、フォーカスで面全体を明るくして囲みます。',
+    trade:'輪郭と明るさの両方でTabの移動を追えます。現在地と重なった時は文字の下に印が集まります。',
+    style:['文字に重なる帯','明るい面＋2px枠','帯を上へ広げる']
   }
+];
+
+const services = [
+  ['野いちご','https://www.no-ichigo.jp/','小説を探す','文字色を保ったまま、ホバーで下線が現れる。','C2','下には現在地の印があるので、ホバーの線を上へ移した。'],
+  ['Zenn','https://zenn.dev/','Timeline','ホバーで文字が濃くなる。隣の Trending の下線はそのまま残る。','C1','文字と菱形の色を固定し、面だけ明るくした。'],
+  ['カクヨム','https://kakuyomu.jp/','小説を探す','ホバーでは目立つ面の変化がなく、Tabで1pxの点線が現れた。','C3','面を塗らずに操作の予告を見せる。小さい線を見失わないよう、Tabでは外周も囲んだ。']
+];
+const systems = [
+  ['IBM Carbon','https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-header/specifications','UI shell header','濃いヘッダーで、ホバーと押下は面の明るさ、フォーカスは白い枠、現在地は下の青い線。','C1・C4','面、外枠、下の印に役割を分け、C4では反転する範囲を狭めた。','状態の図','https://cdn.carbondesignsystem.com/cxp-prod-payload-cms/header-style-6.png'],
+  ['GitHub Primer','https://primer.style/product/components/underline-nav/guidelines/','UnderlineNav','現在地は太字と下線。実装ではホバーできる環境で淡い面を出し、キーボード操作時に枠を出す。','C1','面と下線を分ける考えを採用。枠はEternaliaの方針に沿って外側に置いた。','実装','https://github.com/primer/react/blob/main/packages/react/src/internal/components/UnderlineTabbedInterface.module.css#L55-L154'],
+  ['USWDS','https://designsystem.digital.gov/components/header/','Basic header','広い画面の基本ヘッダーでは、現在地とホバーに同じ下端の線が使われる。','C2','同じ線でも、上下に振り分けると現在地と移動候補の関係を読み分けられる。','実装','https://github.com/uswds/uswds/blob/develop/packages/usa-header/src/styles/_usa-header.scss#L163-L170'],
+  ['デジタル庁','https://design.digital.go.jp/dads/foundations/link-text/','リンクテキスト','ホバーで下線が太くなり、フォーカスには黄色い面と黒い輪郭が加わる。','C3・C5','状態ごとに線の形や面積を変える。色は既存の sky と flow にそろえた。','状態の図','https://design.digital.go.jp/dads/images/foundations/link-text/link_text_states.png'],
+  ['GOV.UK','https://design-system.service.gov.uk/get-started/focus-states/','Focus states','テキストリンクのフォーカスに、黄色い面と太い黒の下線を組み合わせる。','C5','明暗の境界を作る考えを取り入れ、下線の代わりに一周する枠を使った。','状態の図','https://design-system.service.gov.uk/get-started/focus-states/link-focus.png']
+];
+const guidance = [
+  ['W3C · 2.4.7 Focus Visible（AA）','https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html','キーボードで移った先が常に分かるよう、ホバーや押下が重なっても外枠を残す。'],
+  ['W3C · 1.4.11 Non-text Contrast（AA）','https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html','状態を識別するのに必要な印は、隣り合う色とのコントラストを確認する。'],
+  ['W3C · 2.4.13 Focus Appearance（AAA）','https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html','2 CSS px幅の外周に相当する面積と、変化する同じ位置の画素の3対1以上の差を参考にした。'],
+  ['MDN · :focus-visible','https://developer.mozilla.org/ja/docs/Web/CSS/Reference/Selectors/:focus-visible','見本の実操作では、ブラウザーがフォーカスを示す必要があると判断したときに枠が出る。'],
+  ['MDN · :hover','https://developer.mozilla.org/ja/docs/Web/CSS/Reference/Selectors/:hover','タッチでホバーが残らないよう、実操作ではポインターの種類を判別。指でも比較できるよう状態の固定を用意した。']
+];
+const navItems = {
+  home:['ホーム','Home'], series:['シリーズ','Series'], story:['ストーリー','Story'],
+  settings:['設定集','Settings'], dict:['辞書','Dictionary'], timeline:['年表','Timeline'],
+  search:['検索','Search'], login:['ログイン','Log in']
 };
-const ids=Object.keys(designs);
-const previews=ids.filter(id=>id!=='O');
-const fresh=previews.slice(previews.indexOf('F'));
-const previous=previews.slice(0,previews.indexOf('F'));
-const sets={adopted:['C'],previous,new:fresh,all:previews};
-const counterparts={F:'A',G:'B',H:'B',I:'C',J:'D',A:'F',B:'H',C:'O',D:'J',E:'I'};
-// Observed first-party PC pages. Miniatures show selected visual cues, not captured pixels.
-const examples={
-  berry:['Berry’s Cafe','https://www.berrys-cafe.jp/','小説','約20px / 700','「小説」は白、「コミック」は灰色。上の角だけが丸く、選んだ区画の下辺が消えて白い本文と一続きに見える。','現在地と本文に同じ背景色を使い、二つの間の線をなくす。'],
-  shincho:['新潮社','https://www.shinchosha.co.jp/','会社情報','16px / 500','上段の黒文字は枠なし。下段の「本・雑誌・ウェブ」だけが上下の線まで届く黒い長方形に白い文字。','上下の余白を塗る範囲で、文字を大きくせず強弱を付ける。'],
-  cmoa:['コミックシーモア','https://www.cmoa.jp/','はじめて','12px / 400','右上は線画の下に短い名前。ジャンル列は上端の色と縦線で区切り、「総合」だけ橙色の面に白い文字。','縦に絵と文字を組む方法と、区画を丸ごと反転する方法を別々に試す。'],
-  kadokawa:['KADOKAWA','https://www.kadokawa.co.jp/','文芸書','13px / 700','白地のジャンル列に短い縦線が並ぶ。「文芸書」の字間は−0.65px、「文庫」は6.5px。短い語の見かけの幅を広げている。','短い語が詰まって見えないよう、仕切りの内側に余白を確保する。'],
-  walker:['BOOK☆WALKER','https://bookwalker.jp/','総合','14px / 700','「総合」と隣の「読み放題」はどちらも太さ700。現在地の紺の丸形と白い文字が、ほかの灰色の文字から浮き上がる。','太さの差が出にくい書体でも、背景と文字の明暗を入れ替えて現在地を示す。'],
-  jr:['JR東日本','https://www.jreast.co.jp/','鉄道・きっぷ','14px / 600','上に緑の絵、中央に黒い文字、下に小さな下向きの印。短い語も長い語も絵の中心がそろう。','絵とラベルを縦にそろえる。開閉しないリンクには下向きの印を付けない。'],
-  nintendo:['任天堂','https://www.nintendo.com/jp/','本体・グッズ','14px / 700','中央は字間0.84pxの文字だけ。右端は細い縦線で分け、淡い絵の下に10pxの名前を添える。','同じ帯でも、移動先と補助操作で絵の位置や大きさを変える。'],
-  narou:['小説家になろう','https://syosetu.com/','ブックマーク','14px / 400','青緑の帯に白い絵と文字が横並び。右のユーザ登録は帯と同じ高さの橙色の長方形。','絵と文字の色を合わせ、強い色面を一か所だけに置く。'],
-  tnm:['東京国立博物館','https://www.tnm.jp/','展示・催し物','16px / 700','白地に黒に近い太字で、字間は1px。大きな項目間の余白に対し、補助リンクは縦線と小さな絵で細かく区切る。','主な項目は字間と余白で区切り、印は現在地に絞る。'],
-  kyohaku:['京都国立博物館','https://www.kyohaku.go.jp/jp/','ご利用案内','14px / 700','主な見出しは黒の太字だけ。上の観覧料・アクセスは同じ14pxでも太さ400で、小さな絵と薄い仕切りがある。','項目の重要度を文字の太さで分け、補助操作にだけ絵を添える。'],
-  yurindo:['有隣堂','https://www.yurindo.co.jp/','よくあるご質問','15px / 500','生成りの背景に、緑のロゴと補助リンク。主な見出しには黒い文字を使い、横の間隔を広く取っている。','背景を白から少しだけ色の付いた紙色へ寄せる。主な文字には濃い色を残す。'],
-  pokemon:['ポケットモンスター','https://www.pokemon.co.jp/','図鑑','12px / 400','背景の絵柄がメニューの下まで連続する。中央の白い大文字には影があり、右端の「図鑑」は白い絵の下に文字が付く。','背景の絵を上下の余白へ限定し、文字の後ろの明るさを一定にする。'],
-  nippon:['nippon.com','https://www.nippon.com/ja/','JAPAN LIFE','16px / 700','濃紺の細い帯の下に、明るい青の帯が続く。中央の太い英字も、右端の線画も白で統一。','同じ青の明暗で面を分け、暗い部分では文字と絵を白にそろえる。'],
-  kaku:['カクヨム','https://kakuyomu.jp/','マイページ','12.6px / 400','白に濃い小さな文字。ログインは文字だけで、新規登録だけが青い丸形。','強い塗りを一か所に絞る。'],
-  novema:['ノベマ！','https://novema.jp/','読む・探す','約13px / 900','太い文字に短い細線。ログインは白文字で、黒に近い面の角は6px。','同じ小ささでも、太さと下線で存在感を変える。'],
-  jump:['少年ジャンプ＋','https://shonenjumpplus.com/','連載一覧','15px / 700','赤い帯と白い文字。購読の白い丸形だけは文字と背景の色が逆転する。','色面を反転させ、帯の中に視線の行き先を作る。'],
-  ichigo:['野いちご','https://www.no-ichigo.jp/','小説を探す','約14px / 400','通常の文字に小さな絵を添え、ピンクの登録ボタンは文字も大きい。','並びの中で絵だけを追っても探せるようにする。'],
-  novelup:['ノベルアップ＋','https://novelup.plus/','ランキング','14px / 700','緑の帯に白い文字。ログインは透過、登録は角を6px丸めた白い面。','背景が鮮やかなときは、枠と塗りで操作の強弱を付ける。'],
-  digital:['デジタル庁','https://www.digital.go.jp/','ホーム','14px / 800','現在地は細い黒の丸枠と太字。隣は400。マウスを重ねると淡い灰色の面と下線が付いた。','現在地とホバーを同時に見分けられる形にする。'],
-  ndl:['国立国会図書館','https://www.ndl.go.jp/','ホーム','18px / 500','淡い水色の面と黒文字。角は4pxで、小さな丸みだけを残している。','淡い面を使い、差が小さい場合は線も添える。'],
-  zenn:['Zenn','https://zenn.dev/','Trending','16px / 600','隣のTimelineも同じ太さ。濃い文字と文字幅に沿った下線を重ね、ログインは青い丸形。','補助線の長さを文字幅に合わせる。'],
-  qiita:['Qiita','https://qiita.com/','Trend','14px / 600','現在地は太めの緑の下線。認証の2操作は同じ角丸8pxで枠と塗りを使い分ける。','選択の印と実行ボタンの形に別の役割を持たせる。']
-};
-const guides={
-  cms:['CMS Design System','https://design.cms.gov/v/9.0.0/components/tabs/','選んだフォルダーが手前に来るという視覚表現を、Fの本文とつながる形に応用した。'],
-  gov:['GOV.UK Design System','https://design-system.service.gov.uk/components/tabs/','タブをページ移動に使わないという区別を踏まえ、Fもほかの案と同じく移動先を選ぶ見本とした。現在地には aria-current を使っている。'],
-  apple:['Apple Human Interface Guidelines','https://developer.apple.com/design/human-interface-guidelines/segmented-controls','関連する選択肢をつないで一つの枠に入れる考え方をGへ。英語と日本語で文字数が違うため、区画幅は内容に合わせた。'],
-  material:['Material Design 3','https://m3.material.io/components/tabs','アイコンと文字の組を中央に配置する考え方を、Hの絵と見出しの縦位置に使った。'],
-  dads:['デジタル庁 デザインシステム','https://design.digital.go.jp/dads/components/horizontal-menu/','水平メニューの例は現在地を青い文字と下罫で示す。デジタル庁サイト自体の丸枠とは別の表現。'],
-  primer:['GitHub Primer','https://primer.style/product/components/underline-nav/guidelines/','UnderlineNavの下線で現在の項目を知らせる考え方を、文字幅に合わせた印に使用。'],
-  carbon:['IBM Carbon','https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-header/specifications','ヘッダーのリンクは選択中の下罫、ホバーの背景、フォーカスの枠、押下時の背景を分けて指定。']
-};
+const phaseNames = {free:'実際に操作',h:'ホバー',f:'フォーカス',p:'押下',hf:'ホバー＋フォーカス',hfp:'すべて重ねる'};
